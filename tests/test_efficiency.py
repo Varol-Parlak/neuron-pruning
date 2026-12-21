@@ -8,7 +8,7 @@ import torch
 from transformers import Qwen3Config, Qwen3ForCausalLM
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from efficiency import (benchmark, checkpoint_bytes, compare_validation, masking_overhead,
+from efficiency import (benchmark, checkpoint_bytes, compact_fresh_copy, compare_validation, masking_overhead,
                         model_parameters, validation_probe)
 from pruning import masked, physical_copy
 
@@ -34,6 +34,10 @@ class Efficiency(unittest.TestCase):
         self.assertEqual(model.config.intermediate_size, 28)
         self.assertLess(compact_size, original_size)
         self.assertEqual(model_parameters(baseline) - model_parameters(model), 2 * 4 * 16 * 3)
+        import copy
+        streamed = compact_fresh_copy(copy.deepcopy(baseline), removed)
+        self.assertEqual(streamed.config.intermediate_size, 28)
+        torch.testing.assert_close(streamed(**batch).logits, compact(**batch).logits)
 
         with patch("efficiency.EOS", [2]), patch("efficiency.VALIDATION_TOKENS", 3):
             with masked(baseline, removed):

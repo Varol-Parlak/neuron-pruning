@@ -4,11 +4,12 @@ from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter
+from types import SimpleNamespace
 
 import torch
 from transformers import GenerationConfig
 
-from common import DATA, RESULTS, digest, fingerprint, write
+from common import DATA, RESULTS, WORK, digest, fingerprint, write
 from engine import CONTEXT, CONTROL, EOS, encode, environment, load, verify
 from pruning import intervention, masked, physical_copy, rank
 
@@ -78,6 +79,24 @@ def checkpoint_bytes(model, directory):
 def measure_checkpoint(model):
     with TemporaryDirectory(prefix="neuron-pruning-efficiency-", dir=DATA) as directory:
         return checkpoint_bytes(model, Path(directory))
+
+
+def compact_fresh_copy(model, removed):
+    """Compact a separately loaded model with at most one MLP copy in host RAM."""
+    if len(set(map(len, removed))) != 1:
+        raise ValueError("Physical copy requires uniform width")
+    for block, ids in zip(model.model.layers, removed, strict=True):
+        layer = torch.nn.Module()
+        layer.mlp = block.mlp.cpu()
+        unit = torch.nn.Module()
+        unit.model = torch.nn.Module()
+        unit.model.layers = torch.nn.ModuleList([layer])
+        unit.config = SimpleNamespace()
+        tiny = physical_copy(unit, [ids])
+        block.mlp = tiny.model.layers[0].mlp.to(model.device)
+        block.mlp.config = model.config
+    model.config.intermediate_size = block.mlp.intermediate_size
+    return model.eval()
 
 
 def benchmark_trial(model, batches, config, idle_bytes, trial):
@@ -153,28 +172,31 @@ def run():
             raise ValueError("Efficiency prompt exceeds frozen context")
         prompts.append(dict(prompt_id=i, prompt=prompt, input_ids_sha256=fingerprint(input_ids),
                             prompt_tokens=len(input_ids)))
-    intervention_meta, removed = intervention(SPEC, rank(baseline, "magnitude"))
+    order = rank(baseline, "magnitude")
+    write(WORK / "magnitude-ranking.json", [r.tolist() for r in order])
+    intervention_meta, removed = intervention(SPEC, order)
     with masked(baseline, removed):
         references = [validation_probe(baseline, batch) for batch in batches]
-    baseline.to("cpu")
+    baseline_size = measure_checkpoint(baseline)
+    del baseline
     torch.cuda.empty_cache()
-    compact = physical_copy(baseline, removed)
-    compact.to("cuda")
+    fresh, _ = load()
+    compact = compact_fresh_copy(fresh, removed)
+    del fresh
     equivalence = compare_validation(compact, batches, references)
     del references
+    write(RESULTS / "full" / "equivalence.json", equivalence)
     if not equivalence["passed"]:
         raise RuntimeError(f"Masked and physical validation failed: {equivalence}")
     print("Masked and physical logits and greedy tokens passed validation", flush=True)
 
     variants = {"physical": benchmark(compact, batches, idle_bytes)}
-    compact.to("cpu")
     # Save each variant separately under the data drive using the same writer and sharding.
     variants["physical"]["checkpoint_bytes"] = measure_checkpoint(compact)
     del compact
-    baseline_size = measure_checkpoint(baseline)
     torch.cuda.empty_cache()
 
-    baseline.to("cuda")
+    baseline, _ = load()
     variants["baseline"] = benchmark(baseline, batches, idle_bytes)
     variants["masked"] = benchmark(baseline, batches, idle_bytes, masked(baseline, removed))
     for name in ("baseline", "masked"):
