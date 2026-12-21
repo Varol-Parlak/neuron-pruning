@@ -1,0 +1,25 @@
+[
+  {
+    "attention_exact": true,
+    "batch": 24,
+    "context": 512,
+    "enabled": true,
+    "reference_seconds": [
+      2.4383778999908827,
+      2.438385900022695
+    ],
+    "grouped_seconds": [
+      1.2523240000009537,
+      1.2516655000217725
+    ],
+    "token_ids_exact": true,
+    "compared_tokens": 1152,
+    "speedup": 1.947597543827287,
+    "controls_exact": true,
+    "started_utc": "2026-12-21T14:18:34.061590+00:00",
+    "prior_records": 4499,
+    "prior_ids_hash": "027f55cbf4b92633d41ef84742b5446230e86aba03dbb5e5d596b134b77f2d1f",
+    "code_sha256": "79c568b05f785a59b8e186ce81e1efa9f1a96d3d9c4c6be8f1db20a85fe93f84",
+    "scope": "Single-token graph only. Same model, batch IDs, BF16, masks, attention window and scores."
+  }
+]

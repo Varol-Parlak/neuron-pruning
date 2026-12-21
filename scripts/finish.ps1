@@ -1,5 +1,5 @@
 # Complete reporting after an existing full study process exits.
-param([int]$WaitFor, [switch]$CommitResults)
+param([int]$WaitFor, [switch]$CommitResults, [switch]$Accelerate)
 $ErrorActionPreference = "Stop"
 Set-Location "$PSScriptRoot\.."
 $python = ".\.venv\Scripts\python.exe"
@@ -13,7 +13,15 @@ function Invoke-FullStep([string]$Script, [string]$Argument) {
 $expected = 34 * 805
 $observed = (Get-Content -LiteralPath .work/full/answers.jsonl | Measure-Object -Line).Lines
 if ($observed -lt $expected) {
-    Invoke-FullStep "study" "full"
+    if ($Accelerate) {
+        & $python -u "scripts/accelerate.py"
+        if ($LASTEXITCODE) {
+            Write-Warning "Accelerated process failed. Resuming the original engine at the latest checkpoint."
+            Invoke-FullStep "study" "full"
+        }
+    } else {
+        Invoke-FullStep "study" "full"
+    }
 }
 Invoke-FullStep "review" "full"
 Invoke-FullStep "analysis" "full"
