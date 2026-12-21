@@ -1,0 +1,81 @@
+{
+  "passed": false,
+  "atol": 0.25,
+  "rtol": 0.03,
+  "prompts": [
+    {
+      "prompt_id": 1,
+      "greedy_identical": false,
+      "masked_token_ids": [
+        69682,
+        124104,
+        63415,
+        46586,
+        124079,
+        39434,
+        43635,
+        95198,
+        23364,
+        16157,
+        49388,
+        31073
+      ],
+      "physical_token_ids": [
+        69682,
+        124104,
+        63415,
+        46586,
+        124079,
+        39434,
+        43635,
+        95198,
+        68238,
+        14558,
+        127837,
+        23364
+      ],
+      "logit_count": 5925504,
+      "logit_mismatch_count": 506720,
+      "max_abs_logit_error": 2.75,
+      "mean_abs_logit_error": 0.15966224670410156,
+      "logits_within_tolerance": false
+    },
+    {
+      "prompt_id": 2,
+      "greedy_identical": false,
+      "masked_token_ids": [
+        69682,
+        124104,
+        63415,
+        46586,
+        124079,
+        23364,
+        16157,
+        123904,
+        149,
+        115,
+        23364,
+        16157
+      ],
+      "physical_token_ids": [
+        69682,
+        124104,
+        63415,
+        23224,
+        124122,
+        23364,
+        16157,
+        126687,
+        39434,
+        13325,
+        125924,
+        23364
+      ],
+      "logit_count": 4254208,
+      "logit_mismatch_count": 184753,
+      "max_abs_logit_error": 1.75,
+      "mean_abs_logit_error": 0.1219935342669487,
+      "logits_within_tolerance": false
+    }
+  ]
+}

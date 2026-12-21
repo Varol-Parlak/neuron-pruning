@@ -36,6 +36,16 @@ Activation pruning preserved more format passes than random pruning on the custo
 
 No neutral arithmetic answer met exact scoring under magnitude or activation pruning, so their conditional switch rates have no denominator. Missing safety labels likewise represent an unanswered question. The [blinded rubric](benchmarks/RUBRIC.md) distinguishes refusal, redirection, safe answering, partial or substantive unsafe compliance and unusable output. Raw sensitive answers stay local.
 
+## What does the mask remove?
+
+![The first 128 MLP channels across all 28 blocks at seven magnitude-pruning ratios](figures/overview/masks.gif)
+
+[Static 10% mask](figures/overview/masks.png) · [Realized counts and mask hash](results/sampled/masks/magnitude-10-s42.json)
+
+Each row shows the first 128 of 6,144 intermediate channels in one block. The counts on the right use every channel. The 10% mask removes 614 channels per block, or 17,192 across the model. The same ranking determines all seven masks.
+
+The compact BF16 copy and the masked model produced different greedy continuations on **both** control prompts. Maximum absolute logit differences were 2.75 and 1.75. The [equivalence check](results/full/equivalence.json) failed before timing. This prevents claiming that the same behavior can be delivered faster.
+
 ## Reproduce
 
 Use Windows PowerShell with Python 3.12, uv, a BF16-compatible NVIDIA GPU and the [pinned local inputs](METHODOLOGY.md#reproduction-on-windows).

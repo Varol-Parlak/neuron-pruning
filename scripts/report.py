@@ -332,6 +332,14 @@ def efficiency_section(efficiency, mode):
         outcome = "passed" if equivalence["passed"] else "failed"
         yield (f"Masked and physical equivalence {outcome} across {len(equivalence['prompts'])} prompts "
                f"at logit tolerances of {equivalence['atol']:g} absolute and {equivalence['rtol']:g} relative.")
+        if not equivalence["passed"]:
+            yield ("The compact model failed the numerical or greedy check. Any timing measurements "
+                   "are diagnostic only and cannot establish a speedup at equivalent behavior. "
+                   "[Validation data](equivalence.json)")
+    if not efficiency.get("variants"):
+        yield "The initial benchmark stopped before the timed trials."
+        yield ""
+        return
     yield "Runtime summaries use warmed trials on the same inputs. Peak memory is measured above idle. [Trial data](efficiency.json)"
     rows = []
     for name, variant in efficiency["variants"].items():
@@ -450,6 +458,8 @@ def report(mode, results=RESULTS, destination=FIGURES):
     manifest = optional(directory / "manifest.json")
     controls = optional(directory / "controls.json")
     efficiency = optional(directory / "efficiency.json") if mode == "full" else {}
+    if mode == "full" and not efficiency and (directory / "equivalence.json").exists():
+        efficiency = {"equivalence": read(directory / "equivalence.json")}
     figures = save_figures(mode, analysis.get("configs", {}), analysis.get("contrasts", []), efficiency, destination)
     lines = report_content(mode, analysis, manifest, controls, efficiency, figures)
     directory.mkdir(parents=True, exist_ok=True)

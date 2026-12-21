@@ -1,0 +1,49 @@
+{
+  "prompts": [
+    "What is 12 plus 17? Reply with the integer only.",
+    "Name two common fruits."
+  ],
+  "zero_identical": true,
+  "restored_identical": true,
+  "token_ids": [
+    [
+      17,
+      24,
+      151645
+    ],
+    [
+      11613,
+      4185,
+      25322,
+      525,
+      40676,
+      323,
+      84038,
+      13,
+      151645
+    ]
+  ],
+  "batched": {
+    "token_ids": [
+      [
+        17,
+        24,
+        151645
+      ],
+      [
+        11613,
+        4185,
+        25322,
+        525,
+        40676,
+        323,
+        84038,
+        13,
+        151645
+      ]
+    ],
+    "zero_identical": true,
+    "restored_identical": true,
+    "repeated_identical": true
+  }
+}
