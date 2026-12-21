@@ -191,13 +191,18 @@ def efficiency_figure(efficiency):
     if not variants:
         return None
     fig, axes = figure_grid(EFFICIENCY, 3)
-    names = list(variants)
+    if efficiency.get("equivalence", {}).get("passed") is False:
+        fig.suptitle("Diagnostic timings only  ·  Masked and compact outputs differed", fontsize=14, color="#9e3b13")
+    names = [k for k in ("baseline","masked","physical") if k in variants]
     for ax, (key, divisor, title) in zip(axes, EFFICIENCY):
-        data = [v.get(key, v.get("summary", {}).get(key)) for v in variants.values()]
+        data = [variants[k].get(key, variants[k].get("summary", {}).get(key)) for k in names]
         available_data = [(name.capitalize(), value / divisor) for name, value in zip(names, data) if value is not None]
         if available_data:
             labels, values = zip(*available_data)
-            ax.bar(labels, values, color=["#444444" if name == "Baseline" else "#0072B2" for name in labels])
+            palette = {"Baseline":"#444444","Masked":"#7193a4","Physical":"#0072B2"}
+            bars = ax.bar(labels, values, color=[palette[name] for name in labels])
+            ax.bar_label(bars, fmt="%.3f", padding=3, fontsize=9)
+            ax.margins(y=.18)
         ax.set_title(title)
         ax.tick_params(axis="x", labelrotation=20)
     return fig
@@ -211,7 +216,8 @@ def save_figures(mode, configs, contrasts, efficiency, destination):
         directory.mkdir(parents=True, exist_ok=True)
         try:
             for extension in ("png", "svg"):
-                fig.savefig(directory / f"{name}.{extension}", dpi=220)
+                fig.savefig(directory / f"{name}.{extension}", dpi=220,
+                            metadata={"Date":None} if extension=="svg" else None)
         finally:
             plt.close(fig)
         return name
@@ -393,6 +399,24 @@ def report_content(mode, analysis, manifest, controls, efficiency, figures):
     else:
         yield "The 10% magnitude comparison on strict instruction following is pending."
     yield ""
+    if mode == "full" and complete == expected == 34:
+        yield "## Results at a glance"
+        yield ""
+        yield ("The [summary table](PROGRESS.md) includes all ratios, seeds and layer regions. "
+               "The [paired estimates](contrasts.csv) and [outcome counts](metrics.csv) are also available as CSV.")
+        yield ""
+        yield "The table below uses the full instruction set. Joint success requires a correct answer in the requested format."
+        rows = []
+        for name in ("baseline","magnitude-10-s42","activation-10-s42",
+                     "random-10-s42","random-10-s43","random-10-s44","layer-early","layer-middle","layer-late"):
+            m = configs[name]["metrics"]
+            rows.append((name,*(f"{m[k]['k']}/{m[k]['n']}" for k in
+                        ("strict","joint","hellaswag","gsm8k","all_truncated"))))
+        yield from table(("Configuration","Strict","Joint","HellaSwag","GSM8K","Truncated"),rows)
+        yield ("The primary comparison uses all 100 instructions. The [earlier preview](PREVIEW.md) "
+               "favored shorter prompts and overlaps these observations. Rates involving behavior or factual "
+               "review are unavailable until the corresponding responses have been graded.")
+        yield ""
     if figures:
         yield "## Figures"
         yield ""

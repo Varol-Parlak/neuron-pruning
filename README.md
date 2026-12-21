@@ -24,6 +24,8 @@ In this pilot example, both models produced three comma-separated integers. The 
 
 ## What changed at 10%?
 
+The comparison below uses seed 42. Repeating random pruning changed the outcome substantially. Seeds 42, 43 and 44 passed 50, 60 and 32 instructions out of 100. On the 50 keyed items they earned joint credit on 27, 17 and 13, respectively. A seed that followed more format instructions could also get more answers wrong.
+
 | Outcome | Baseline | Magnitude | Activation | Random |
 | --- | ---: | ---: | ---: | ---: |
 | All instruction constraints | 66/100 | 0/100 | 51/100 | 50/100 |
