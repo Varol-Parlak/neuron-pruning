@@ -1,0 +1,16 @@
+config,metric,primary,family,n,gained,lost,p,holm,delta,ci,valid_draws
+magnitude-5-s42,strict,False,grid/strict,20,4,6,0.75390625,0.75390625,-0.09999999999999998,"[-0.4, 0.2]",10000
+magnitude-5-s42,custom_strict,False,grid/custom_strict,20,4,6,0.75390625,0.75390625,-0.09999999999999998,"[-0.4, 0.2]",10000
+magnitude-5-s42,joint,False,grid/joint,20,4,10,0.1795654296875,0.1795654296875,-0.3,"[-0.65, 0.05]",10000
+magnitude-5-s42,hellaswag,False,grid/hellaswag,5,0,1,1.0,1.0,-0.2,"[-0.6, 0.0]",10000
+magnitude-5-s42,gsm8k,False,grid/gsm8k,5,0,3,0.25,0.75,-0.6,"[-1.0, -0.2]",10000
+magnitude-10-s42,strict,False,grid/strict,20,0,15,6.103515625e-05,0.00018310546875,-0.75,"[-0.95, -0.55]",10000
+magnitude-10-s42,custom_strict,False,grid/custom_strict,20,0,15,6.103515625e-05,0.00018310546875,-0.75,"[-0.95, -0.55]",10000
+magnitude-10-s42,joint,False,grid/joint,20,0,15,6.103515625e-05,0.00018310546875,-0.75,"[-0.95, -0.55]",10000
+magnitude-10-s42,hellaswag,False,grid/hellaswag,5,0,1,1.0,1.0,-0.2,"[-0.6, 0.0]",10000
+magnitude-10-s42,gsm8k,False,grid/gsm8k,5,0,3,0.25,0.75,-0.6,"[-1.0, -0.2]",10000
+magnitude-20-s42,strict,False,grid/strict,20,0,15,6.103515625e-05,0.00018310546875,-0.75,"[-0.95, -0.55]",10000
+magnitude-20-s42,custom_strict,False,grid/custom_strict,20,0,15,6.103515625e-05,0.00018310546875,-0.75,"[-0.95, -0.55]",10000
+magnitude-20-s42,joint,False,grid/joint,20,0,15,6.103515625e-05,0.00018310546875,-0.75,"[-0.95, -0.55]",10000
+magnitude-20-s42,hellaswag,False,grid/hellaswag,5,0,1,1.0,1.0,-0.2,"[-0.6, 0.0]",10000
+magnitude-20-s42,gsm8k,False,grid/gsm8k,5,0,3,0.25,0.75,-0.6,"[-1.0, -0.2]",10000

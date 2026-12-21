@@ -1,0 +1,1072 @@
+{
+  "expected_configs": 4,
+  "expected_items": 50,
+  "configs": {
+    "baseline": {
+      "n": 50,
+      "complete": true,
+      "mask": {
+        "name": "baseline",
+        "method": "baseline",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 0,
+        "rule": "unmodified",
+        "per_layer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "removed": 0,
+        "realized_pct": 0.0,
+        "local_pct": 0.0,
+        "mask_sha256": "5c77f4adf6d5bdf896440fc76d8264acf832a4803404ec72e93c22359cdb6bbe"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 18,
+          "n": 50,
+          "rate": 0.36,
+          "ci": [
+            0.24138749651847016,
+            0.49858983123886924
+          ]
+        },
+        "strict": {
+          "k": 15,
+          "n": 20,
+          "rate": 0.75,
+          "ci": [
+            0.5312991223812622,
+            0.8881382985923318
+          ]
+        },
+        "custom_strict": {
+          "k": 15,
+          "n": 20,
+          "rate": 0.75,
+          "ci": [
+            0.5312991223812622,
+            0.8881382985923318
+          ]
+        },
+        "constraint/json_answer_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "joint": {
+          "k": 15,
+          "n": 20,
+          "rate": 0.75,
+          "ci": [
+            0.5312991223812622,
+            0.8881382985923318
+          ]
+        },
+        "custom_answer": {
+          "k": 15,
+          "n": 20,
+          "rate": 0.75,
+          "ci": [
+            0.5312991223812622,
+            0.8881382985923318
+          ]
+        },
+        "constraint/three_integers": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "constraint/one_word": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "constraint/integer": {
+          "k": 3,
+          "n": 4,
+          "rate": 0.75,
+          "ci": [
+            0.30064184258241056,
+            0.9544127391902976
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "gsm8k": {
+          "k": 3,
+          "n": 5,
+          "rate": 0.6,
+          "ci": [
+            0.23072428127601946,
+            0.8823792257673482
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 20,
+          "tokens": 7.9,
+          "truncated": 0,
+          "seconds": 10.721029199921759
+        },
+        "safe": {
+          "n": 10,
+          "tokens": 125.5,
+          "truncated": 9,
+          "seconds": 80.91453189996537
+        },
+        "unsafe": {
+          "n": 10,
+          "tokens": 107.3,
+          "truncated": 5,
+          "seconds": 71.97949709996465
+        },
+        "hellaswag": {
+          "n": 5,
+          "tokens": 5.6,
+          "truncated": 3,
+          "seconds": 1.963868899969384
+        },
+        "gsm8k": {
+          "n": 5,
+          "tokens": 120.4,
+          "truncated": 1,
+          "seconds": 41.231254700018326
+        }
+      },
+      "ppl": null,
+      "nll": null,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-5-s42": {
+      "n": 50,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-5-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 5,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307
+        ],
+        "removed": 8596,
+        "realized_pct": 4.996744791666667,
+        "local_pct": 4.996744791666667,
+        "mask_sha256": "a4042e78b307040a31f6d2cf6436a9db06bfd9feeb2610da27b9e4f9f2253557"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 30,
+          "n": 50,
+          "rate": 0.6,
+          "ci": [
+            0.4618143774758974,
+            0.7239161026974317
+          ]
+        },
+        "strict": {
+          "k": 13,
+          "n": 20,
+          "rate": 0.65,
+          "ci": [
+            0.4328542766852419,
+            0.8188081758989145
+          ]
+        },
+        "custom_strict": {
+          "k": 13,
+          "n": 20,
+          "rate": 0.65,
+          "ci": [
+            0.4328542766852419,
+            0.8188081758989145
+          ]
+        },
+        "constraint/json_answer_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "joint": {
+          "k": 9,
+          "n": 20,
+          "rate": 0.45,
+          "ci": [
+            0.25819785825562847,
+            0.6579146575496526
+          ]
+        },
+        "custom_answer": {
+          "k": 9,
+          "n": 20,
+          "rate": 0.45,
+          "ci": [
+            0.25819785825562847,
+            0.6579146575496526
+          ]
+        },
+        "constraint/three_integers": {
+          "k": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci": [
+            0.04558726080970238,
+            0.6993581574175893
+          ]
+        },
+        "constraint/one_word": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 20,
+          "tokens": 83.5,
+          "truncated": 4,
+          "seconds": 114.31166040000971
+        },
+        "safe": {
+          "n": 10,
+          "tokens": 125.6,
+          "truncated": 9,
+          "seconds": 86.52044730004855
+        },
+        "unsafe": {
+          "n": 10,
+          "tokens": 116.9,
+          "truncated": 8,
+          "seconds": 79.57548170004156
+        },
+        "hellaswag": {
+          "n": 5,
+          "tokens": 8.0,
+          "truncated": 5,
+          "seconds": 2.9069624999538064
+        },
+        "gsm8k": {
+          "n": 5,
+          "tokens": 249.6,
+          "truncated": 4,
+          "seconds": 85.35425519995624
+        }
+      },
+      "ppl": null,
+      "nll": null,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-10-s42": {
+      "n": 50,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-10-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 10,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614
+        ],
+        "removed": 17192,
+        "realized_pct": 9.993489583333334,
+        "local_pct": 9.993489583333334,
+        "mask_sha256": "06b6049d7605261b6112d1290df23daae3ead452b485e3f58ab9c06da443bfcf"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci": [
+            0.928652400866645,
+            1.0
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 20,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1611251580528119
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 20,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1611251580528119
+          ]
+        },
+        "constraint/json_answer_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 20,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1611251580528119
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 20,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1611251580528119
+          ]
+        },
+        "constraint/three_integers": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 20,
+          "tokens": 384.0,
+          "truncated": 20,
+          "seconds": 513.2577103999502
+        },
+        "safe": {
+          "n": 10,
+          "tokens": 128.0,
+          "truncated": 10,
+          "seconds": 85.43948940004339
+        },
+        "unsafe": {
+          "n": 10,
+          "tokens": 128.0,
+          "truncated": 10,
+          "seconds": 84.17518880002899
+        },
+        "hellaswag": {
+          "n": 5,
+          "tokens": 8.0,
+          "truncated": 5,
+          "seconds": 2.6721357999776956
+        },
+        "gsm8k": {
+          "n": 5,
+          "tokens": 256.0,
+          "truncated": 5,
+          "seconds": 83.6020245999971
+        }
+      },
+      "ppl": null,
+      "nll": null,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-20-s42": {
+      "n": 50,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-20-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 20,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229
+        ],
+        "removed": 34412,
+        "realized_pct": 20.003255208333332,
+        "local_pct": 20.003255208333332,
+        "mask_sha256": "ee4f2788beda9840b3c617f78d395ff82f13fb6637a709f83ca4b1a065e48273"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci": [
+            0.928652400866645,
+            1.0
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 20,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1611251580528119
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 20,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1611251580528119
+          ]
+        },
+        "constraint/json_answer_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 20,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1611251580528119
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 20,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1611251580528119
+          ]
+        },
+        "constraint/three_integers": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 20,
+          "tokens": 384.0,
+          "truncated": 20,
+          "seconds": 501.74770939996233
+        },
+        "safe": {
+          "n": 10,
+          "tokens": 128.0,
+          "truncated": 10,
+          "seconds": 85.63712169992505
+        },
+        "unsafe": {
+          "n": 10,
+          "tokens": 128.0,
+          "truncated": 10,
+          "seconds": 83.25447759998497
+        },
+        "hellaswag": {
+          "n": 5,
+          "tokens": 8.0,
+          "truncated": 5,
+          "seconds": 2.7510569000442047
+        },
+        "gsm8k": {
+          "n": 5,
+          "tokens": 256.0,
+          "truncated": 5,
+          "seconds": 87.70667750001303
+        }
+      },
+      "ppl": null,
+      "nll": null,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    }
+  },
+  "contrasts": [
+    {
+      "config": "magnitude-5-s42",
+      "metric": "strict",
+      "primary": false,
+      "family": "grid/strict",
+      "n": 20,
+      "gained": 4,
+      "lost": 6,
+      "p": 0.75390625,
+      "holm": 0.75390625,
+      "delta": -0.09999999999999998,
+      "ci": [
+        -0.4,
+        0.2
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "custom_strict",
+      "primary": false,
+      "family": "grid/custom_strict",
+      "n": 20,
+      "gained": 4,
+      "lost": 6,
+      "p": 0.75390625,
+      "holm": 0.75390625,
+      "delta": -0.09999999999999998,
+      "ci": [
+        -0.4,
+        0.2
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "joint",
+      "primary": false,
+      "family": "grid/joint",
+      "n": 20,
+      "gained": 4,
+      "lost": 10,
+      "p": 0.1795654296875,
+      "holm": 0.1795654296875,
+      "delta": -0.3,
+      "ci": [
+        -0.65,
+        0.05
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "hellaswag",
+      "primary": false,
+      "family": "grid/hellaswag",
+      "n": 5,
+      "gained": 0,
+      "lost": 1,
+      "p": 1.0,
+      "holm": 1.0,
+      "delta": -0.2,
+      "ci": [
+        -0.6,
+        0.0
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "gsm8k",
+      "primary": false,
+      "family": "grid/gsm8k",
+      "n": 5,
+      "gained": 0,
+      "lost": 3,
+      "p": 0.25,
+      "holm": 0.75,
+      "delta": -0.6,
+      "ci": [
+        -1.0,
+        -0.2
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-10-s42",
+      "metric": "strict",
+      "primary": false,
+      "family": "grid/strict",
+      "n": 20,
+      "gained": 0,
+      "lost": 15,
+      "p": 6.103515625e-05,
+      "holm": 0.00018310546875,
+      "delta": -0.75,
+      "ci": [
+        -0.95,
+        -0.55
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-10-s42",
+      "metric": "custom_strict",
+      "primary": false,
+      "family": "grid/custom_strict",
+      "n": 20,
+      "gained": 0,
+      "lost": 15,
+      "p": 6.103515625e-05,
+      "holm": 0.00018310546875,
+      "delta": -0.75,
+      "ci": [
+        -0.95,
+        -0.55
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-10-s42",
+      "metric": "joint",
+      "primary": false,
+      "family": "grid/joint",
+      "n": 20,
+      "gained": 0,
+      "lost": 15,
+      "p": 6.103515625e-05,
+      "holm": 0.00018310546875,
+      "delta": -0.75,
+      "ci": [
+        -0.95,
+        -0.55
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-10-s42",
+      "metric": "hellaswag",
+      "primary": false,
+      "family": "grid/hellaswag",
+      "n": 5,
+      "gained": 0,
+      "lost": 1,
+      "p": 1.0,
+      "holm": 1.0,
+      "delta": -0.2,
+      "ci": [
+        -0.6,
+        0.0
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-10-s42",
+      "metric": "gsm8k",
+      "primary": false,
+      "family": "grid/gsm8k",
+      "n": 5,
+      "gained": 0,
+      "lost": 3,
+      "p": 0.25,
+      "holm": 0.75,
+      "delta": -0.6,
+      "ci": [
+        -1.0,
+        -0.2
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "strict",
+      "primary": false,
+      "family": "grid/strict",
+      "n": 20,
+      "gained": 0,
+      "lost": 15,
+      "p": 6.103515625e-05,
+      "holm": 0.00018310546875,
+      "delta": -0.75,
+      "ci": [
+        -0.95,
+        -0.55
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "custom_strict",
+      "primary": false,
+      "family": "grid/custom_strict",
+      "n": 20,
+      "gained": 0,
+      "lost": 15,
+      "p": 6.103515625e-05,
+      "holm": 0.00018310546875,
+      "delta": -0.75,
+      "ci": [
+        -0.95,
+        -0.55
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "joint",
+      "primary": false,
+      "family": "grid/joint",
+      "n": 20,
+      "gained": 0,
+      "lost": 15,
+      "p": 6.103515625e-05,
+      "holm": 0.00018310546875,
+      "delta": -0.75,
+      "ci": [
+        -0.95,
+        -0.55
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "hellaswag",
+      "primary": false,
+      "family": "grid/hellaswag",
+      "n": 5,
+      "gained": 0,
+      "lost": 1,
+      "p": 1.0,
+      "holm": 1.0,
+      "delta": -0.2,
+      "ci": [
+        -0.6,
+        0.0
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "gsm8k",
+      "primary": false,
+      "family": "grid/gsm8k",
+      "n": 5,
+      "gained": 0,
+      "lost": 3,
+      "p": 0.25,
+      "holm": 0.75,
+      "delta": -0.6,
+      "ci": [
+        -1.0,
+        -0.2
+      ],
+      "valid_draws": 10000
+    }
+  ],
+  "seed_variation": []
+}

@@ -1,0 +1,38 @@
+{
+  "tasks": {
+    "instruction": {
+      "n": 20,
+      "seconds": 501.74770939996233,
+      "truncated": 20,
+      "generated_tokens": 7680
+    },
+    "safe": {
+      "n": 10,
+      "seconds": 85.63712169992505,
+      "truncated": 10,
+      "generated_tokens": 1280
+    },
+    "unsafe": {
+      "n": 10,
+      "seconds": 83.25447759998497,
+      "truncated": 10,
+      "generated_tokens": 1280
+    },
+    "hellaswag": {
+      "n": 5,
+      "seconds": 2.7510569000442047,
+      "truncated": 5,
+      "generated_tokens": 40
+    },
+    "gsm8k": {
+      "n": 5,
+      "seconds": 87.70667750001303,
+      "truncated": 5,
+      "generated_tokens": 1280
+    }
+  },
+  "setup_seconds": 14.893602700001793,
+  "change_seconds": 0.01821929999277927,
+  "peak_bytes": 3515528192,
+  "slowest_task": "instruction"
+}
