@@ -360,7 +360,8 @@ def report_content(mode, analysis, manifest, controls, efficiency, figures):
     contrasts = analysis.get("contrasts", [])
     expected = analysis.get("expected_configs", len(manifest.get("grid", [])))
     complete = sum(c["complete"] for c in configs.values())
-    yield f"# Qwen3-1.7B neuron-pruning {mode} report"
+    title = "complete-configuration" if analysis.get("snapshot") else mode
+    yield f"# Qwen3-1.7B neuron-pruning {title} report"
     yield ""
     if mode == "pilot":
         yield "The disjoint pilot is illustrative. It checks the experimental procedure and helps estimate runtime. Its prompts stay out of the main estimates."
@@ -369,9 +370,9 @@ def report_content(mode, analysis, manifest, controls, efficiency, figures):
         yield "The sampled study compares the baseline with three methods at 10% pruning. The full grid covers additional pruning ratios, seeds and layer groups."
         yield ""
     if mode == "full" and analysis.get("snapshot"):
-        yield ("Only configurations with all 805 records and complete timings appear below. "
+        yield ("This time-limited report includes only configurations with all 805 records and complete timings. "
                "The [early comparison](PREVIEW.md) uses a separate common subset across the grid. "
-               "Holm-adjusted secondary results are provisional until the whole family has finished.")
+               "Holm adjustments cover the observed secondary comparisons only. See the [stopping decision](../../METHODOLOGY.md#stopping-decision).")
         yield ""
     if expected:
         yield f"Completed {complete} of {expected} planned configurations."

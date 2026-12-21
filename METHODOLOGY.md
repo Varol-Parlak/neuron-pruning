@@ -52,6 +52,10 @@ Run `& $python scripts/check_results.py sampled` to verify the public records, m
 
 Run `& $python scripts/animate.py example` or `& $python scripts/animate.py outcomes` to regenerate the README animations from public results. The mask animation uses the private ranking cached during the efficiency run. Without this cache, `& $python scripts/animate.py masks` reads the checkpoint projections and reconstructs the ranking on CUDA. It checks the available recorded mask hashes before rendering. Run this after GPU evaluation on machines with limited memory.
 
+## Stopping decision
+
+After the main comparison and the matched preview, the time budget was shortened during the 5% activation run. The study finished that configuration and stopped before extending the remaining 23 configurations to 805 records. This was a scheduling decision made after initial results were visible. The 11 complete configurations include all four sampled cells exactly once. The remaining 23 retain only the 249-record preview. The secondary families in the snapshot are smaller than originally planned, so their adjusted tests are exploratory. Human review and fixed-length efficiency diagnostics remain outstanding. The initial physical equivalence failure is preserved.
+
 ## Prespecified design
 
 The checkpoint is opened read-only. SHA-256 checks cover both expected shards and tokenizer.json. The loader verifies the complete index-to-shard mapping, BF16 tensor dtypes and indexed byte total. Manifests also record the auxiliary file hashes, revision, runtime packages, device, context, token caps, code and benchmark fingerprints. There is no optimization or training step.

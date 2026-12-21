@@ -8,7 +8,9 @@ The model also stopped finishing answers. It hit the generation limit on **799 o
 
 [Static comparison](figures/overview/outcomes.png) · [Sampled report](results/sampled/REPORT.md) · [Metrics](results/sampled/metrics.csv) · [Paired contrasts](results/sampled/contrasts.csv)
 
-The [early comparison](results/full/PREVIEW.md) uses the same 249 records for each configuration. The [progress table](results/full/PROGRESS.md) requires all 805 records per configuration. The [full-grid report](results/full/REPORT.md) is regenerated at the end. The four sampled configurations are included once.
+**Study scope.** To meet the time budget, the GPU run stopped after 11 of 34 configurations completed all 805 records. The [complete results](results/full/REPORT.md) cover the baseline, all six magnitude ratios, activation pruning at 1%, 5% and 10%, and random pruning at 10% with seed 42. The [matched preview](results/full/PREVIEW.md) covers all 34 configurations on 249 shared records each. The preview overlaps the complete results and should never be pooled with them.
+
+The [summary table](results/full/PROGRESS.md) includes a small exploratory gain at 1% activation pruning. Strict passes rose from 66 to 67 out of 100, with a paired 95% interval of −4 to +6 percentage points. Joint format and answer correctness fell from 35 to 34 out of 50. The data leave the direction of the instruction-following effect uncertain.
 
 [Methods and Windows instructions](METHODOLOGY.md) · [Pilot report](results/pilot/REPORT.md) · [Frozen data](benchmarks/manifest.json) · [Research plan](plan.md)
 
@@ -67,6 +69,6 @@ Use Windows PowerShell with Python 3.12, uv, a BF16-compatible NVIDIA GPU and th
 .\scripts\experiment.ps1
 ```
 
-The last command resumes the full grid and includes the physical benchmark. To run a shorter segment, use `.\.venv\Scripts\python.exe scripts/study.py full --minutes 30`. The same command resumes by question ID. The full grid includes the four sampled cells, 27 more whole-model configurations and three layer comparisons.
+The last command runs the original full grid and includes the physical benchmark. To resume the remaining work on the original machine, use `.\scripts\finish.ps1 -CacheBlocks`. For a shorter segment, use `.\.venv\Scripts\python.exe scripts/cache_blocks.py --minutes 15`. Both resume by question ID. The full grid includes the four sampled cells, 27 more whole-model configurations and three layer comparisons.
 
 For a local review session run `.\.venv\Scripts\python.exe scripts/review_app.py full`. Use [the review workflow](METHODOLOGY.md#reproduction-on-windows) to incorporate adjudicated labels. Public reports can be regenerated from aggregates with `scripts/report.py`. The supplied GIFs use measured outputs and scores. Playback speed is illustrative.
