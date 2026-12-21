@@ -44,7 +44,9 @@ def summarize_checkpoint():
              f"At {stamp}, **{len(complete)} of {n} configurations** had all {len(expected)} observations. "
              f"The local checkpoint held {len(source):,} unique records out of {n*len(expected):,}.", "",
              "Only complete configurations enter the table. Every row has the same 800 generation prompts and "
-             "five held-out passages. The sampled configurations count once. Safety judgments are pending.", "",
+             "five held-out passages. The sampled configurations count once. "
+             + ("[AI review](ai/REPORT.md) covers the sensitive and language responses. Human validation is pending."
+                if (out / "ai/REPORT.md").exists() else "Safety judgments are pending."), "",
              "The primary comparison is 10% magnitude pruning against baseline. Other differences are exploratory. "
              "Intervals use 10,000 paired resamples of instruction IDs. No interim significance tests are used.", "",
              "| Configuration | Strict /100 | Difference in pp (95% CI) | Joint /50 | HellaSwag /200 | GSM8K /100 | Truncated /800 |",

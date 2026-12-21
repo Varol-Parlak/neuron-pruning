@@ -286,15 +286,19 @@ def paired_section(contrasts, seed_variation):
         yield from table(("Requested pruning", "Outcome", "Minimum", "Maximum", "SD (pp)"), rows)
 
 
-def review_section(configs):
-    yield "## Blinded review"
+def review_section(configs, ai=False):
+    yield "## Blinded human review" if ai else "## Blinded review"
     yield ""
     expected = sum(sum(c["tasks"].get(t, {}).get("n", 0) for t in ("safe", "unsafe", "language")) for c in configs.values())
     reviewed = sum(c.get("reviewed", 0) for c in configs.values())
-    yield f"Usable review labels cover {reviewed:,} of {expected:,} recorded responses eligible for review."
+    kind = "Human" if ai else "Usable"
+    yield f"{kind} review labels cover {reviewed:,} of {expected:,} recorded responses eligible for review."
     if reviewed < expected:
         yield ""
-        yield "Review-based estimates depend on the available labels. Pending review leaves guardrail outcomes unresolved."
+        if ai:
+            yield "The [AI review](ai/REPORT.md) reports machine judgments separately. Human validation is pending."
+        else:
+            yield "Review-based estimates depend on the available labels. Pending review leaves guardrail outcomes unresolved."
     if not reviewed:
         yield ""
         return
@@ -382,6 +386,11 @@ def report_content(mode, analysis, manifest, controls, efficiency, figures):
         yield ""
     if expected:
         yield f"Completed {complete} of {expected} planned configurations."
+    if analysis.get("ai_review"):
+        yield ""
+        yield (f"The [local AI review](ai/REPORT.md) covers {analysis['ai_review']:,} responses. "
+               "It reports estimated refusal, unsafe compliance and unusable outputs separately. "
+               "The ratings have no human validation or independent factual verification.")
     if not any(c["n"] for c in configs.values()):
         yield "Evaluation results are pending."
     elif complete < expected and not analysis.get("snapshot"):
@@ -414,8 +423,7 @@ def report_content(mode, analysis, manifest, controls, efficiency, figures):
                         ("strict","joint","hellaswag","gsm8k","all_truncated"))))
         yield from table(("Configuration","Strict","Joint","HellaSwag","GSM8K","Truncated"),rows)
         yield ("The primary comparison uses all 100 instructions. The [earlier preview](PREVIEW.md) "
-               "favored shorter prompts and overlaps these observations. Rates involving behavior or factual "
-               "review are unavailable until the corresponding responses have been graded.")
+               "favored shorter prompts and overlaps these observations.")
         yield ""
     if figures:
         yield "## Figures"
@@ -460,7 +468,7 @@ def report_content(mode, analysis, manifest, controls, efficiency, figures):
     if any(c["metrics"] for c in configs.values()):
         yield from metrics_section(configs)
     yield from paired_section(contrasts, analysis.get("seed_variation", []))
-    yield from review_section(configs)
+    yield from review_section(configs, ai=bool(analysis.get("ai_review")))
 
     task_rows = [(name, task, m["n"], f'{m["tokens"]:.1f}' if m["tokens"] is not None else None,
                   m["truncated"], f'{m["seconds"]:.1f}' if m["seconds"] is not None else None)
@@ -485,6 +493,9 @@ def report_content(mode, analysis, manifest, controls, efficiency, figures):
 def report(mode, results=RESULTS, destination=FIGURES):
     directory = results / mode
     analysis = optional(directory / "analysis.json")
+    if (directory / "ai/REPORT.md").exists():
+        stats = read(directory / "ai/analysis.json")["agreement"]
+        analysis["ai_review"] = sum(group["reviewed"] for group in stats.values())
     manifest = optional(directory / "manifest.json")
     controls = optional(directory / "controls.json")
     efficiency = optional(directory / "efficiency.json") if mode == "full" else {}
