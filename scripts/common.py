@@ -35,7 +35,7 @@ def write(path, obj):
 
 
 def freeze(path, obj):
-    if path.exists() and read(path) != obj:
+    if path.exists() and fingerprint(read(path)) != fingerprint(obj):
         raise ValueError(f"Frozen inputs differ at {path}. Use a separate experiment directory.")
     write(path, obj)
 
