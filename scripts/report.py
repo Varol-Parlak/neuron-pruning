@@ -368,11 +368,16 @@ def report_content(mode, analysis, manifest, controls, efficiency, figures):
     if mode == "sampled":
         yield "The sampled study compares the baseline with three methods at 10% pruning. The full grid covers additional pruning ratios, seeds and layer groups."
         yield ""
+    if mode == "full" and analysis.get("snapshot"):
+        yield ("Only configurations with all 805 records and complete timings appear below. "
+               "The [early comparison](PREVIEW.md) uses a separate common subset across the grid. "
+               "Holm-adjusted secondary results are provisional until the whole family has finished.")
+        yield ""
     if expected:
         yield f"Completed {complete} of {expected} planned configurations."
     if not any(c["n"] for c in configs.values()):
         yield "Evaluation results are pending."
-    elif complete < expected:
+    elif complete < expected and not analysis.get("snapshot"):
         yield "Rates from incomplete configurations describe the recorded responses only. Recorded subsets can differ across configurations."
     yield ""
     primary = next((c for c in contrasts if c["config"] == PRIMARY and c["metric"] == "strict"), None)

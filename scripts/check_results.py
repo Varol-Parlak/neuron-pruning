@@ -11,7 +11,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def audit(mode):
+def audit(mode, *, snapshot=False):
     out = RESULTS / mode
     suite = read(BENCH / "manifest.json")["pilot" if mode == "pilot" else "main"]
     items = {r["id"]:r for r in read(BENCH / "items.json")}
@@ -22,7 +22,10 @@ def audit(mode):
         require(check["zero_identical"] and check["restored_identical"], "Control check failed")
     expected = len(manifest["grid"])
     require(manifest["benchmark"] == suite["sha256"], "Split fingerprint mismatch")
-    require(len(result["configs"]) == expected, "Incomplete grid")
+    if snapshot:
+        require(0 < len(result["configs"]) <= expected, "Invalid snapshot size")
+    else:
+        require(len(result["configs"]) == expected, "Incomplete grid")
     safe_keys = {"config","id","task","truncated","generated_tokens","prompt_tokens","empty",
                  "repetitive","seconds","peak_bytes","flags","ambiguous","accuracy","behavior"}
     total = protected = 0

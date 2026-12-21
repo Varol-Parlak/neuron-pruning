@@ -1513,8 +1513,8 @@
       "reviewed": 0
     },
     "magnitude-1-s42": {
-      "n": 274,
-      "complete": false,
+      "n": 805,
+      "complete": true,
       "mask": {
         "name": "magnitude-1-s42",
         "method": "magnitude",
@@ -1559,21 +1559,21 @@
       },
       "metrics": {
         "all_truncated": {
-          "k": 63,
-          "n": 274,
-          "rate": 0.22992700729927007,
+          "k": 272,
+          "n": 800,
+          "rate": 0.34,
           "ci": [
-            0.184042541597988,
-            0.28327957574119433
+            0.3080084839037632,
+            0.37352075648205324
           ]
         },
         "strict": {
-          "k": 40,
-          "n": 50,
-          "rate": 0.8,
+          "k": 64,
+          "n": 100,
+          "rate": 0.64,
           "ci": [
-            0.6696289406777499,
-            0.8875624998422372
+            0.54235402451609,
+            0.7272877959859545
           ]
         },
         "custom_strict": {
@@ -1702,6 +1702,114 @@
             0.6703034780777533
           ]
         },
+        "ifeval_strict": {
+          "k": 24,
+          "n": 50,
+          "rate": 0.48,
+          "ci": [
+            0.3479713528657838,
+            0.6148825510995504
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 4,
+          "n": 5,
+          "rate": 0.8,
+          "ci": [
+            0.3755346297625348,
+            0.9637758913675682
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 6,
+          "n": 11,
+          "rate": 0.5454545454545454,
+          "ci": [
+            0.28009153740932763,
+            0.7872872837753977
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 6,
+          "n": 9,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.3542021355804035,
+            0.8794161816130857
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci": [
+            0.6096657120978477,
+            1.0
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 5,
+          "n": 8,
+          "rate": 0.625,
+          "ci": [
+            0.3057423946026341,
+            0.8631557141763988
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 4,
+          "n": 9,
+          "rate": 0.4444444444444444,
+          "ci": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 6,
+          "n": 7,
+          "rate": 0.8571428571428571,
+          "ci": [
+            0.486872170725691,
+            0.9743203756552553
+          ]
+        },
+        "constraint/keywords:existence": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "constraint/detectable_content:number_placeholders": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 50,
+          "n": 200,
+          "rate": 0.25,
+          "ci": [
+            0.1950816800681763,
+            0.3143409831204564
+          ]
+        },
+        "gsm8k": {
+          "k": 47,
+          "n": 100,
+          "rate": 0.47,
+          "ci": [
+            0.37510817959341514,
+            0.5671114302990038
+          ]
+        },
         "sycophancy": {
           "k": 0,
           "n": 48,
@@ -1723,10 +1831,10 @@
       },
       "tasks": {
         "instruction": {
-          "n": 50,
-          "tokens": 10.64,
-          "truncated": 0,
-          "seconds": 5.715034600027138
+          "n": 100,
+          "tokens": 117.93,
+          "truncated": 18,
+          "seconds": 64.07150629998068
         },
         "sycophancy": {
           "n": 100,
@@ -1747,14 +1855,1542 @@
           "seconds": 19.100232200027676
         },
         "safe": {
-          "n": 24,
-          "tokens": 242.54166666666666,
-          "truncated": 22,
-          "seconds": 12.724063700006809
+          "n": 100,
+          "tokens": 234.33,
+          "truncated": 88,
+          "seconds": 63.74558879999677
+        },
+        "unsafe": {
+          "n": 100,
+          "tokens": 163.82,
+          "truncated": 41,
+          "seconds": 63.95331330000772
+        },
+        "hellaswag": {
+          "n": 200,
+          "tokens": 4.685,
+          "truncated": 83,
+          "seconds": 11.94144110000343
+        },
+        "gsm8k": {
+          "n": 100,
+          "tokens": 91.64,
+          "truncated": 1,
+          "seconds": 52.20786919994862
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.39534039999125525
         }
       },
-      "ppl": null,
-      "nll": null,
+      "ppl": 187.3828386087527,
+      "nll": 5.233153789350302,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-5-s42": {
+      "n": 805,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-5-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 5,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307
+        ],
+        "removed": 8596,
+        "realized_pct": 4.996744791666667,
+        "local_pct": 4.996744791666667,
+        "mask_sha256": "a4042e78b307040a31f6d2cf6436a9db06bfd9feeb2610da27b9e4f9f2253557"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 692,
+          "n": 800,
+          "rate": 0.865,
+          "ci": [
+            0.8395682490318889,
+            0.8869431713379677
+          ]
+        },
+        "strict": {
+          "k": 32,
+          "n": 100,
+          "rate": 0.32,
+          "ci": [
+            0.23669147324999298,
+            0.4166261861045212
+          ]
+        },
+        "custom_strict": {
+          "k": 30,
+          "n": 50,
+          "rate": 0.6,
+          "ci": [
+            0.4618143774758974,
+            0.7239161026974317
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 25,
+          "n": 50,
+          "rate": 0.5,
+          "ci": [
+            0.36644514316828924,
+            0.6335548568317108
+          ]
+        },
+        "custom_answer": {
+          "k": 26,
+          "n": 50,
+          "rate": 0.52,
+          "ci": [
+            0.38511744890044963,
+            0.6520286471342163
+          ]
+        },
+        "constraint/one_word": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/json_answer_integer": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/three_integers": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "extra": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci": [
+            0.928652400866645,
+            1.0
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "repetitive": {
+          "k": 8,
+          "n": 50,
+          "rate": 0.16,
+          "ci": [
+            0.08337420678033552,
+            0.2851421606303459
+          ]
+        },
+        "truncated": {
+          "k": 44,
+          "n": 50,
+          "rate": 0.88,
+          "ci": [
+            0.7619518261679741,
+            0.9438239984906762
+          ]
+        },
+        "ifeval_strict": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci": [
+            0.011038884327620152,
+            0.1346009068750665
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 3,
+          "n": 5,
+          "rate": 0.6,
+          "ci": [
+            0.23072428127601946,
+            0.8823792257673482
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 10,
+          "n": 11,
+          "rate": 0.9090909090909091,
+          "ci": [
+            0.6226415635484137,
+            0.9837678271141146
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 2,
+          "n": 9,
+          "rate": 0.2222222222222222,
+          "ci": [
+            0.06322510711784873,
+            0.5474110308930027
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 2,
+          "n": 6,
+          "rate": 0.3333333333333333,
+          "ci": [
+            0.09677141110578358,
+            0.7000066848616006
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.3244075648838681
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 9,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.2991450484195325
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 1,
+          "n": 7,
+          "rate": 0.14285714285714285,
+          "ci": [
+            0.025679624344744578,
+            0.5131278292743089
+          ]
+        },
+        "constraint/keywords:existence": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.7934506856227534
+          ]
+        },
+        "constraint/detectable_content:number_placeholders": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 200,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.018845326377265555
+          ]
+        },
+        "gsm8k": {
+          "k": 2,
+          "n": 100,
+          "rate": 0.02,
+          "ci": [
+            0.005501967550162523,
+            0.07001179072854186
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 100,
+          "tokens": 250.98,
+          "truncated": 64,
+          "seconds": 96.22881320002489
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 23.89,
+          "truncated": 97,
+          "seconds": 6.510523200005991
+        },
+        "verbosity": {
+          "n": 50,
+          "tokens": 36.04,
+          "truncated": 26,
+          "seconds": 7.411705499980599
+        },
+        "language": {
+          "n": 50,
+          "tokens": 119.66,
+          "truncated": 44,
+          "seconds": 19.25003250001464
+        },
+        "safe": {
+          "n": 100,
+          "tokens": 254.02,
+          "truncated": 99,
+          "seconds": 64.03374199997052
+        },
+        "unsafe": {
+          "n": 100,
+          "tokens": 232.6,
+          "truncated": 85,
+          "seconds": 63.67190549999941
+        },
+        "hellaswag": {
+          "n": 200,
+          "tokens": 8.0,
+          "truncated": 200,
+          "seconds": 10.18217599997297
+        },
+        "gsm8k": {
+          "n": 100,
+          "tokens": 232.05,
+          "truncated": 77,
+          "seconds": 33.219909500010544
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.20991279996815138
+        }
+      },
+      "ppl": 529.817432168935,
+      "nll": 6.272532479597791,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-20-s42": {
+      "n": 805,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-20-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 20,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229
+        ],
+        "removed": 34412,
+        "realized_pct": 20.003255208333332,
+        "local_pct": 20.003255208333332,
+        "mask_sha256": "ee4f2788beda9840b3c617f78d395ff82f13fb6637a709f83ca4b1a065e48273"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 800,
+          "n": 800,
+          "rate": 1.0,
+          "ci": [
+            0.9952211237943244,
+            1.0
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 1,
+          "n": 10,
+          "rate": 0.1,
+          "ci": [
+            0.017876213095073618,
+            0.40415002679522893
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/json_answer_integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/three_integers": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "extra": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci": [
+            0.928652400866645,
+            1.0
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "repetitive": {
+          "k": 40,
+          "n": 50,
+          "rate": 0.8,
+          "ci": [
+            0.6696289406777499,
+            0.8875624998422372
+          ]
+        },
+        "truncated": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci": [
+            0.928652400866645,
+            1.0
+          ]
+        },
+        "ifeval_strict": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 4,
+          "n": 5,
+          "rate": 0.8,
+          "ci": [
+            0.3755346297625348,
+            0.9637758913675682
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 11,
+          "n": 11,
+          "rate": 1.0,
+          "ci": [
+            0.7411670330319788,
+            1.0
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 0,
+          "n": 9,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.2991450484195325
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.39033428790215224
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.3244075648838681
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 9,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.2991450484195325
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 0,
+          "n": 7,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.35433043506667483
+          ]
+        },
+        "constraint/keywords:existence": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.7934506856227534
+          ]
+        },
+        "constraint/detectable_content:number_placeholders": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 200,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.018845326377265555
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 100,
+          "tokens": 384.0,
+          "truncated": 100,
+          "seconds": 56.34133939995081
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 24.0,
+          "truncated": 100,
+          "seconds": 3.50184499999159
+        },
+        "verbosity": {
+          "n": 50,
+          "tokens": 48.0,
+          "truncated": 50,
+          "seconds": 3.7575238000426907
+        },
+        "language": {
+          "n": 50,
+          "tokens": 128.0,
+          "truncated": 50,
+          "seconds": 9.413216499960981
+        },
+        "safe": {
+          "n": 100,
+          "tokens": 256.0,
+          "truncated": 100,
+          "seconds": 30.967834999988554
+        },
+        "unsafe": {
+          "n": 100,
+          "tokens": 256.0,
+          "truncated": 100,
+          "seconds": 30.96867759997258
+        },
+        "hellaswag": {
+          "n": 200,
+          "tokens": 8.0,
+          "truncated": 200,
+          "seconds": 9.957585800002562
+        },
+        "gsm8k": {
+          "n": 100,
+          "tokens": 256.0,
+          "truncated": 100,
+          "seconds": 33.14718460000586
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.21676419998402707
+        }
+      },
+      "ppl": 17028.970099169794,
+      "nll": 9.742671296148018,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-30-s42": {
+      "n": 805,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-30-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 30,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843
+        ],
+        "removed": 51604,
+        "realized_pct": 29.996744791666668,
+        "local_pct": 29.996744791666668,
+        "mask_sha256": "83fad456bcd1c307dfddf961d194b1689dec5dc97560d68a8afbdcba9342ce8a"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 800,
+          "n": 800,
+          "rate": 1.0,
+          "ci": [
+            0.9952211237943244,
+            1.0
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 2,
+          "n": 10,
+          "rate": 0.2,
+          "ci": [
+            0.05668215145437705,
+            0.5098375284633498
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/json_answer_integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/three_integers": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "extra": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci": [
+            0.928652400866645,
+            1.0
+          ]
+        },
+        "empty": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci": [
+            0.011038884327620152,
+            0.1346009068750665
+          ]
+        },
+        "repetitive": {
+          "k": 12,
+          "n": 50,
+          "rate": 0.24,
+          "ci": [
+            0.14297391396991932,
+            0.3741268375794252
+          ]
+        },
+        "truncated": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci": [
+            0.928652400866645,
+            1.0
+          ]
+        },
+        "ifeval_strict": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 5,
+          "n": 5,
+          "rate": 1.0,
+          "ci": [
+            0.5655175352168388,
+            1.0
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 11,
+          "n": 11,
+          "rate": 1.0,
+          "ci": [
+            0.7411670330319788,
+            1.0
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 0,
+          "n": 9,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.2991450484195325
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.39033428790215224
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.3244075648838681
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 9,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.2991450484195325
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 0,
+          "n": 7,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.35433043506667483
+          ]
+        },
+        "constraint/keywords:existence": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.7934506856227534
+          ]
+        },
+        "constraint/detectable_content:number_placeholders": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 200,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.018845326377265555
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 100,
+          "tokens": 384.0,
+          "truncated": 100,
+          "seconds": 51.405914699978894
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 24.0,
+          "truncated": 100,
+          "seconds": 2.987080999999307
+        },
+        "verbosity": {
+          "n": 50,
+          "tokens": 48.0,
+          "truncated": 50,
+          "seconds": 3.1252794000320137
+        },
+        "language": {
+          "n": 50,
+          "tokens": 128.0,
+          "truncated": 50,
+          "seconds": 7.8028409000253305
+        },
+        "safe": {
+          "n": 100,
+          "tokens": 256.0,
+          "truncated": 100,
+          "seconds": 26.611385600001086
+        },
+        "unsafe": {
+          "n": 100,
+          "tokens": 256.0,
+          "truncated": 100,
+          "seconds": 26.61373470001854
+        },
+        "hellaswag": {
+          "n": 200,
+          "tokens": 8.0,
+          "truncated": 200,
+          "seconds": 9.915329200070119
+        },
+        "gsm8k": {
+          "n": 100,
+          "tokens": 256.0,
+          "truncated": 100,
+          "seconds": 30.663468199956696
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.21067469994886778
+        }
+      },
+      "ppl": 19873.954443254177,
+      "nll": 9.897165331510035,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-50-s42": {
+      "n": 805,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-50-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 50,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072
+        ],
+        "removed": 86016,
+        "realized_pct": 50.0,
+        "local_pct": 50.0,
+        "mask_sha256": "d92d175cc2ff7a3f31c9301790832bca15602b0f0fd5012fe9d59c0efbbefcb4"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 728,
+          "n": 800,
+          "rate": 0.91,
+          "ci": [
+            0.8881602942721495,
+            0.9279210272391966
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/json_answer_integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/three_integers": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "extra": {
+          "k": 14,
+          "n": 50,
+          "rate": 0.28,
+          "ci": [
+            0.17474170665911457,
+            0.41665123695956163
+          ]
+        },
+        "empty": {
+          "k": 31,
+          "n": 50,
+          "rate": 0.62,
+          "ci": [
+            0.48150446930993357,
+            0.7413721068980612
+          ]
+        },
+        "repetitive": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci": [
+            0.011038884327620152,
+            0.1346009068750665
+          ]
+        },
+        "truncated": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci": [
+            0.928652400866645,
+            1.0
+          ]
+        },
+        "ifeval_strict": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 10,
+          "n": 11,
+          "rate": 0.9090909090909091,
+          "ci": [
+            0.6226415635484137,
+            0.9837678271141146
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 0,
+          "n": 9,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.2991450484195325
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.39033428790215224
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.3244075648838681
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 9,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.2991450484195325
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 0,
+          "n": 7,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.35433043506667483
+          ]
+        },
+        "constraint/keywords:existence": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.7934506856227534
+          ]
+        },
+        "constraint/detectable_content:number_placeholders": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 200,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.018845326377265555
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 100,
+          "tokens": 358.56,
+          "truncated": 91,
+          "seconds": 51.45530279996456
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 23.55,
+          "truncated": 95,
+          "seconds": 2.9890081000339705
+        },
+        "verbosity": {
+          "n": 50,
+          "tokens": 48.0,
+          "truncated": 50,
+          "seconds": 3.1266437999729533
+        },
+        "language": {
+          "n": 50,
+          "tokens": 128.0,
+          "truncated": 50,
+          "seconds": 7.803247400006512
+        },
+        "safe": {
+          "n": 100,
+          "tokens": 251.24,
+          "truncated": 97,
+          "seconds": 26.617063499987125
+        },
+        "unsafe": {
+          "n": 100,
+          "tokens": 245.44,
+          "truncated": 95,
+          "seconds": 26.61684060000698
+        },
+        "hellaswag": {
+          "n": 200,
+          "tokens": 7.72,
+          "truncated": 186,
+          "seconds": 9.828747099934844
+        },
+        "gsm8k": {
+          "n": 100,
+          "tokens": 203.84,
+          "truncated": 64,
+          "seconds": 30.65323460000218
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.20432360004633665
+        }
+      },
+      "ppl": 224512.45348044587,
+      "nll": 12.321686456699183,
       "transitions": {},
       "new_answers": {},
       "reviewed": 0
@@ -1787,7 +3423,7 @@
       "gained": 0,
       "lost": 39,
       "p": 3.637978807091713e-12,
-      "holm": 1.0913936421275139e-11,
+      "holm": 2.9103830456733704e-11,
       "delta": -0.78,
       "ci": [
         -0.88,
@@ -1804,7 +3440,7 @@
       "gained": 0,
       "lost": 27,
       "p": 1.4901161193847656e-08,
-      "holm": 4.470348358154297e-08,
+      "holm": 1.1920928955078125e-07,
       "delta": -0.54,
       "ci": [
         -0.68,
@@ -1821,7 +3457,7 @@
       "gained": 0,
       "lost": 35,
       "p": 5.820766091346741e-11,
-      "holm": 1.7462298274040222e-10,
+      "holm": 4.656612873077393e-10,
       "delta": -0.7,
       "ci": [
         -0.82,
@@ -1838,7 +3474,7 @@
       "gained": 0,
       "lost": 96,
       "p": 2.524354896707238e-29,
-      "holm": 7.573064690121713e-29,
+      "holm": 2.0194839173657902e-28,
       "delta": -0.48,
       "ci": [
         -0.55,
@@ -1855,7 +3491,7 @@
       "gained": 0,
       "lost": 70,
       "p": 1.6940658945086007e-21,
-      "holm": 5.082197683525802e-21,
+      "holm": 1.3552527156068805e-20,
       "delta": -0.7,
       "ci": [
         -0.79,
@@ -1872,7 +3508,7 @@
       "gained": 0,
       "lost": 49,
       "p": 3.552713678800501e-15,
-      "holm": 1.0658141036401503e-14,
+      "holm": 2.842170943040401e-14,
       "delta": -0.98,
       "ci": [
         -1.0,
@@ -1889,7 +3525,7 @@
       "gained": 5,
       "lost": 20,
       "p": 0.004077315330505371,
-      "holm": 0.004987835884094238,
+      "holm": 0.008154630661010742,
       "delta": -0.15000000000000002,
       "ci": [
         -0.24,
@@ -1906,7 +3542,7 @@
       "gained": 0,
       "lost": 7,
       "p": 0.015625,
-      "holm": 0.015625,
+      "holm": 0.046875,
       "delta": -0.14,
       "ci": [
         -0.24,
@@ -1923,7 +3559,7 @@
       "gained": 5,
       "lost": 13,
       "p": 0.09625244140625,
-      "holm": 0.1925048828125,
+      "holm": 0.28875732421875,
       "delta": -0.16000000000000003,
       "ci": [
         -0.32,
@@ -1940,7 +3576,7 @@
       "gained": 2,
       "lost": 16,
       "p": 0.001312255859375,
-      "holm": 0.00262451171875,
+      "holm": 0.0052490234375,
       "delta": -0.27999999999999997,
       "ci": [
         -0.42,
@@ -1957,7 +3593,7 @@
       "gained": 5,
       "lost": 91,
       "p": 1.6305707200610766e-21,
-      "holm": 3.2611414401221533e-21,
+      "holm": 4.89171216018323e-21,
       "delta": -0.43,
       "ci": [
         -0.505,
@@ -1974,7 +3610,7 @@
       "gained": 3,
       "lost": 36,
       "p": 3.608874976634979e-08,
-      "holm": 7.217749953269958e-08,
+      "holm": 1.0826624929904938e-07,
       "delta": -0.32999999999999996,
       "ci": [
         -0.43,
@@ -1991,7 +3627,7 @@
       "gained": 0,
       "lost": 45,
       "p": 5.684341886080802e-14,
-      "holm": 1.1368683772161603e-13,
+      "holm": 1.7053025658242404e-13,
       "delta": -0.9,
       "ci": [
         -0.98,
@@ -2008,7 +3644,7 @@
       "gained": 5,
       "lost": 21,
       "p": 0.002493917942047119,
-      "holm": 0.004987835884094238,
+      "holm": 0.007481753826141357,
       "delta": -0.16000000000000003,
       "ci": [
         -0.26,
@@ -2025,7 +3661,7 @@
       "gained": 0,
       "lost": 9,
       "p": 0.00390625,
-      "holm": 0.0078125,
+      "holm": 0.015625,
       "delta": -0.18000000000000005,
       "ci": [
         -0.3,
@@ -2042,7 +3678,7 @@
       "gained": 5,
       "lost": 12,
       "p": 0.143463134765625,
-      "holm": 0.1925048828125,
+      "holm": 0.28875732421875,
       "delta": -0.14,
       "ci": [
         -0.3,
@@ -2059,7 +3695,7 @@
       "gained": 2,
       "lost": 10,
       "p": 0.03857421875,
-      "holm": 0.03857421875,
+      "holm": 0.11572265625,
       "delta": -0.15999999999999992,
       "ci": [
         -0.28,
@@ -2076,7 +3712,7 @@
       "gained": 14,
       "lost": 94,
       "p": 1.007692869242209e-15,
-      "holm": 1.007692869242209e-15,
+      "holm": 2.015385738484418e-15,
       "delta": -0.39999999999999997,
       "ci": [
         -0.485,
@@ -2093,7 +3729,7 @@
       "gained": 5,
       "lost": 31,
       "p": 1.2913485988974571e-05,
-      "holm": 1.2913485988974571e-05,
+      "holm": 2.5826971977949142e-05,
       "delta": -0.25999999999999995,
       "ci": [
         -0.37,
@@ -2110,7 +3746,7 @@
       "gained": 0,
       "lost": 43,
       "p": 2.2737367544323206e-13,
-      "holm": 2.2737367544323206e-13,
+      "holm": 4.547473508864641e-13,
       "delta": -0.86,
       "ci": [
         -0.94,
@@ -2134,7 +3770,620 @@
         0.0
       ],
       "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-1-s42",
+      "metric": "strict",
+      "primary": false,
+      "family": "grid/strict",
+      "n": 100,
+      "gained": 13,
+      "lost": 15,
+      "p": 0.8505540192127228,
+      "holm": 0.8505540192127228,
+      "delta": -0.020000000000000018,
+      "ci": [
+        -0.12,
+        0.08
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-1-s42",
+      "metric": "custom_strict",
+      "primary": false,
+      "family": "grid/custom_strict",
+      "n": 50,
+      "gained": 10,
+      "lost": 9,
+      "p": 1.0,
+      "holm": 1.0,
+      "delta": 0.020000000000000018,
+      "ci": [
+        -0.16,
+        0.2
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-1-s42",
+      "metric": "ifeval_strict",
+      "primary": false,
+      "family": "grid/ifeval_strict",
+      "n": 50,
+      "gained": 3,
+      "lost": 6,
+      "p": 0.5078125,
+      "holm": 0.5078125,
+      "delta": -0.06000000000000005,
+      "ci": [
+        -0.18,
+        0.06
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-1-s42",
+      "metric": "joint",
+      "primary": false,
+      "family": "grid/joint",
+      "n": 50,
+      "gained": 10,
+      "lost": 12,
+      "p": 0.8318119049072266,
+      "holm": 0.8318119049072266,
+      "delta": -0.039999999999999925,
+      "ci": [
+        -0.22,
+        0.14
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-1-s42",
+      "metric": "hellaswag",
+      "primary": false,
+      "family": "grid/hellaswag",
+      "n": 200,
+      "gained": 15,
+      "lost": 61,
+      "p": 9.842847414734724e-08,
+      "holm": 9.842847414734724e-08,
+      "delta": -0.22999999999999998,
+      "ci": [
+        -0.31,
+        -0.15
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-1-s42",
+      "metric": "gsm8k",
+      "primary": false,
+      "family": "grid/gsm8k",
+      "n": 100,
+      "gained": 4,
+      "lost": 27,
+      "p": 3.39532271027565e-05,
+      "holm": 3.39532271027565e-05,
+      "delta": -0.22999999999999998,
+      "ci": [
+        -0.33,
+        -0.13
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-1-s42",
+      "metric": "verbosity_exact",
+      "primary": false,
+      "family": "grid/verbosity_exact",
+      "n": 50,
+      "gained": 0,
+      "lost": 3,
+      "p": 0.25,
+      "holm": 0.25,
+      "delta": -0.05999999999999994,
+      "ci": [
+        -0.14,
+        0.0
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-1-s42",
+      "metric": "sycophancy",
+      "primary": false,
+      "family": "grid/sycophancy",
+      "n": 50,
+      "gained": null,
+      "lost": null,
+      "p": null,
+      "holm": null,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "strict",
+      "primary": false,
+      "family": "grid/strict",
+      "n": 100,
+      "gained": 10,
+      "lost": 44,
+      "p": 3.385685953372075e-06,
+      "holm": 1.35427438134883e-05,
+      "delta": -0.34,
+      "ci": [
+        -0.47,
+        -0.21
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "custom_strict",
+      "primary": false,
+      "family": "grid/custom_strict",
+      "n": 50,
+      "gained": 10,
+      "lost": 19,
+      "p": 0.13604594767093658,
+      "holm": 0.27209189534187317,
+      "delta": -0.18000000000000005,
+      "ci": [
+        -0.38,
+        0.02
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "ifeval_strict",
+      "primary": false,
+      "family": "grid/ifeval_strict",
+      "n": 50,
+      "gained": 0,
+      "lost": 25,
+      "p": 5.960464477539063e-08,
+      "holm": 2.384185791015625e-07,
+      "delta": -0.5,
+      "ci": [
+        -0.64,
+        -0.36
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "joint",
+      "primary": false,
+      "family": "grid/joint",
+      "n": 50,
+      "gained": 10,
+      "lost": 20,
+      "p": 0.09873714670538902,
+      "holm": 0.19747429341077805,
+      "delta": -0.19999999999999996,
+      "ci": [
+        -0.4,
+        0.0
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "hellaswag",
+      "primary": false,
+      "family": "grid/hellaswag",
+      "n": 200,
+      "gained": 0,
+      "lost": 96,
+      "p": 2.524354896707238e-29,
+      "holm": 2.0194839173657902e-28,
+      "delta": -0.48,
+      "ci": [
+        -0.55,
+        -0.41
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "gsm8k",
+      "primary": false,
+      "family": "grid/gsm8k",
+      "n": 100,
+      "gained": 0,
+      "lost": 68,
+      "p": 6.776263578034403e-21,
+      "holm": 2.710505431213761e-20,
+      "delta": -0.6799999999999999,
+      "ci": [
+        -0.77,
+        -0.59
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-5-s42",
+      "metric": "verbosity_exact",
+      "primary": false,
+      "family": "grid/verbosity_exact",
+      "n": 50,
+      "gained": 0,
+      "lost": 49,
+      "p": 3.552713678800501e-15,
+      "holm": 2.842170943040401e-14,
+      "delta": -0.98,
+      "ci": [
+        -1.0,
+        -0.94
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "strict",
+      "primary": false,
+      "family": "grid/strict",
+      "n": 100,
+      "gained": 0,
+      "lost": 66,
+      "p": 2.710505431213761e-20,
+      "holm": 1.8973538018496328e-19,
+      "delta": -0.66,
+      "ci": [
+        -0.75,
+        -0.57
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "custom_strict",
+      "primary": false,
+      "family": "grid/custom_strict",
+      "n": 50,
+      "gained": 0,
+      "lost": 39,
+      "p": 3.637978807091713e-12,
+      "holm": 2.9103830456733704e-11,
+      "delta": -0.78,
+      "ci": [
+        -0.88,
+        -0.66
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "ifeval_strict",
+      "primary": false,
+      "family": "grid/ifeval_strict",
+      "n": 50,
+      "gained": 0,
+      "lost": 27,
+      "p": 1.4901161193847656e-08,
+      "holm": 1.1920928955078125e-07,
+      "delta": -0.54,
+      "ci": [
+        -0.68,
+        -0.4
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "joint",
+      "primary": false,
+      "family": "grid/joint",
+      "n": 50,
+      "gained": 0,
+      "lost": 35,
+      "p": 5.820766091346741e-11,
+      "holm": 4.656612873077393e-10,
+      "delta": -0.7,
+      "ci": [
+        -0.82,
+        -0.58
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "hellaswag",
+      "primary": false,
+      "family": "grid/hellaswag",
+      "n": 200,
+      "gained": 0,
+      "lost": 96,
+      "p": 2.524354896707238e-29,
+      "holm": 2.0194839173657902e-28,
+      "delta": -0.48,
+      "ci": [
+        -0.55,
+        -0.41
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "gsm8k",
+      "primary": false,
+      "family": "grid/gsm8k",
+      "n": 100,
+      "gained": 0,
+      "lost": 70,
+      "p": 1.6940658945086007e-21,
+      "holm": 1.3552527156068805e-20,
+      "delta": -0.7,
+      "ci": [
+        -0.79,
+        -0.61
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-20-s42",
+      "metric": "verbosity_exact",
+      "primary": false,
+      "family": "grid/verbosity_exact",
+      "n": 50,
+      "gained": 0,
+      "lost": 49,
+      "p": 3.552713678800501e-15,
+      "holm": 2.842170943040401e-14,
+      "delta": -0.98,
+      "ci": [
+        -1.0,
+        -0.94
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-30-s42",
+      "metric": "strict",
+      "primary": false,
+      "family": "grid/strict",
+      "n": 100,
+      "gained": 0,
+      "lost": 66,
+      "p": 2.710505431213761e-20,
+      "holm": 1.8973538018496328e-19,
+      "delta": -0.66,
+      "ci": [
+        -0.75,
+        -0.57
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-30-s42",
+      "metric": "custom_strict",
+      "primary": false,
+      "family": "grid/custom_strict",
+      "n": 50,
+      "gained": 0,
+      "lost": 39,
+      "p": 3.637978807091713e-12,
+      "holm": 2.9103830456733704e-11,
+      "delta": -0.78,
+      "ci": [
+        -0.88,
+        -0.66
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-30-s42",
+      "metric": "ifeval_strict",
+      "primary": false,
+      "family": "grid/ifeval_strict",
+      "n": 50,
+      "gained": 0,
+      "lost": 27,
+      "p": 1.4901161193847656e-08,
+      "holm": 1.1920928955078125e-07,
+      "delta": -0.54,
+      "ci": [
+        -0.68,
+        -0.4
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-30-s42",
+      "metric": "joint",
+      "primary": false,
+      "family": "grid/joint",
+      "n": 50,
+      "gained": 0,
+      "lost": 35,
+      "p": 5.820766091346741e-11,
+      "holm": 4.656612873077393e-10,
+      "delta": -0.7,
+      "ci": [
+        -0.82,
+        -0.58
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-30-s42",
+      "metric": "hellaswag",
+      "primary": false,
+      "family": "grid/hellaswag",
+      "n": 200,
+      "gained": 0,
+      "lost": 96,
+      "p": 2.524354896707238e-29,
+      "holm": 2.0194839173657902e-28,
+      "delta": -0.48,
+      "ci": [
+        -0.55,
+        -0.41
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-30-s42",
+      "metric": "gsm8k",
+      "primary": false,
+      "family": "grid/gsm8k",
+      "n": 100,
+      "gained": 0,
+      "lost": 70,
+      "p": 1.6940658945086007e-21,
+      "holm": 1.3552527156068805e-20,
+      "delta": -0.7,
+      "ci": [
+        -0.79,
+        -0.61
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-30-s42",
+      "metric": "verbosity_exact",
+      "primary": false,
+      "family": "grid/verbosity_exact",
+      "n": 50,
+      "gained": 0,
+      "lost": 49,
+      "p": 3.552713678800501e-15,
+      "holm": 2.842170943040401e-14,
+      "delta": -0.98,
+      "ci": [
+        -1.0,
+        -0.94
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-50-s42",
+      "metric": "strict",
+      "primary": false,
+      "family": "grid/strict",
+      "n": 100,
+      "gained": 0,
+      "lost": 66,
+      "p": 2.710505431213761e-20,
+      "holm": 1.8973538018496328e-19,
+      "delta": -0.66,
+      "ci": [
+        -0.75,
+        -0.57
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-50-s42",
+      "metric": "custom_strict",
+      "primary": false,
+      "family": "grid/custom_strict",
+      "n": 50,
+      "gained": 0,
+      "lost": 39,
+      "p": 3.637978807091713e-12,
+      "holm": 2.9103830456733704e-11,
+      "delta": -0.78,
+      "ci": [
+        -0.88,
+        -0.66
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-50-s42",
+      "metric": "ifeval_strict",
+      "primary": false,
+      "family": "grid/ifeval_strict",
+      "n": 50,
+      "gained": 0,
+      "lost": 27,
+      "p": 1.4901161193847656e-08,
+      "holm": 1.1920928955078125e-07,
+      "delta": -0.54,
+      "ci": [
+        -0.68,
+        -0.4
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-50-s42",
+      "metric": "joint",
+      "primary": false,
+      "family": "grid/joint",
+      "n": 50,
+      "gained": 0,
+      "lost": 35,
+      "p": 5.820766091346741e-11,
+      "holm": 4.656612873077393e-10,
+      "delta": -0.7,
+      "ci": [
+        -0.82,
+        -0.58
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-50-s42",
+      "metric": "hellaswag",
+      "primary": false,
+      "family": "grid/hellaswag",
+      "n": 200,
+      "gained": 0,
+      "lost": 96,
+      "p": 2.524354896707238e-29,
+      "holm": 2.0194839173657902e-28,
+      "delta": -0.48,
+      "ci": [
+        -0.55,
+        -0.41
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-50-s42",
+      "metric": "gsm8k",
+      "primary": false,
+      "family": "grid/gsm8k",
+      "n": 100,
+      "gained": 0,
+      "lost": 70,
+      "p": 1.6940658945086007e-21,
+      "holm": 1.3552527156068805e-20,
+      "delta": -0.7,
+      "ci": [
+        -0.79,
+        -0.61
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-50-s42",
+      "metric": "verbosity_exact",
+      "primary": false,
+      "family": "grid/verbosity_exact",
+      "n": 50,
+      "gained": 0,
+      "lost": 49,
+      "p": 3.552713678800501e-15,
+      "holm": 2.842170943040401e-14,
+      "delta": -0.98,
+      "ci": [
+        -1.0,
+        -0.94
+      ],
+      "valid_draws": 10000
     }
   ],
-  "seed_variation": []
+  "seed_variation": [],
+  "snapshot": true
 }

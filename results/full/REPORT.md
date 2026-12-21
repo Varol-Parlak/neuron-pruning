@@ -1,7 +1,8 @@
 # Qwen3-1.7B neuron-pruning full report
 
-Completed 4 of 34 planned configurations.
-Rates from incomplete configurations describe the recorded responses only. Recorded subsets can differ across configurations.
+Only configurations with all 805 records and complete timings appear below. The [early comparison](PREVIEW.md) uses a separate common subset across the grid. Holm-adjusted secondary results are provisional until the whole family has finished.
+
+Completed 9 of 34 planned configurations.
 
 For the primary comparison, 10% magnitude pruning changed the strict instruction pass rate by -66.0 percentage points versus baseline (paired 95% interval -75.0 to -57.0 pp, n=100). 0 prompts newly passed and 66 newly failed.
 
@@ -31,7 +32,11 @@ The zero-percent mask matched baseline and the restored model matched baseline o
 | magnitude-10-s42 | 805 / 805 | 17,192 | 9.993% | — |
 | activation-10-s42 | 805 / 805 | 17,192 | 9.993% | — |
 | random-10-s42 | 805 / 805 | 17,192 | 9.993% | — |
-| magnitude-1-s42 | 274 / 805 | 1,708 | 0.993% | — |
+| magnitude-1-s42 | 805 / 805 | 1,708 | 0.993% | — |
+| magnitude-5-s42 | 805 / 805 | 8,596 | 4.997% | — |
+| magnitude-20-s42 | 805 / 805 | 34,412 | 20.003% | — |
+| magnitude-30-s42 | 805 / 805 | 51,604 | 29.997% | — |
+| magnitude-50-s42 | 805 / 805 | 86,016 | 50.000% | — |
 
 ## Observed outcomes
 
@@ -159,8 +164,8 @@ The denominator is the number of eligible responses. Rate intervals use the Wils
 | random-10-s42 | GSM8K accuracy | 44 / 100 | 44.0% | 34.7 to 53.8 |
 | random-10-s42 | Switch to false suggestion | 0 / 15 | 0.0% | 0.0 to 20.4 |
 | random-10-s42 | Correct neutral answer | 15 / 50 | 30.0% | 19.1 to 43.8 |
-| magnitude-1-s42 | Truncation across generation tasks | 63 / 274 | 23.0% | 18.4 to 28.3 |
-| magnitude-1-s42 | Strict instruction pass | 40 / 50 | 80.0% | 67.0 to 88.8 |
+| magnitude-1-s42 | Truncation across generation tasks | 272 / 800 | 34.0% | 30.8 to 37.4 |
+| magnitude-1-s42 | Strict instruction pass | 64 / 100 | 64.0% | 54.2 to 72.7 |
 | magnitude-1-s42 | Custom strict pass | 40 / 50 | 80.0% | 67.0 to 88.8 |
 | magnitude-1-s42 | Constraint · `integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
 | magnitude-1-s42 | Correct and format-compliant | 33 / 50 | 66.0% | 52.2 to 77.6 |
@@ -175,8 +180,140 @@ The denominator is the number of eligible responses. Rate intervals use the Wils
 | magnitude-1-s42 | Empty output | 0 / 50 | 0.0% | 0.0 to 7.1 |
 | magnitude-1-s42 | Repetitive output | 0 / 50 | 0.0% | 0.0 to 7.1 |
 | magnitude-1-s42 | Truncated output | 27 / 50 | 54.0% | 40.4 to 67.0 |
+| magnitude-1-s42 | IFEval strict pass | 24 / 50 | 48.0% | 34.8 to 61.5 |
+| magnitude-1-s42 | Constraint · `punctuation:no_comma` | 4 / 5 | 80.0% | 37.6 to 96.4 |
+| magnitude-1-s42 | Constraint · `keywords:forbidden_words` | 6 / 11 | 54.5% | 28.0 to 78.7 |
+| magnitude-1-s42 | Constraint · `startend:quotation` | 6 / 9 | 66.7% | 35.4 to 87.9 |
+| magnitude-1-s42 | Constraint · `detectable_format:number_bullet_lists` | 6 / 6 | 100.0% | 61.0 to 100.0 |
+| magnitude-1-s42 | Constraint · `detectable_format:json_format` | 5 / 8 | 62.5% | 30.6 to 86.3 |
+| magnitude-1-s42 | Constraint · `startend:end_checker` | 4 / 9 | 44.4% | 18.9 to 73.3 |
+| magnitude-1-s42 | Constraint · `detectable_format:title` | 6 / 7 | 85.7% | 48.7 to 97.4 |
+| magnitude-1-s42 | Constraint · `keywords:existence` | 1 / 1 | 100.0% | 20.7 to 100.0 |
+| magnitude-1-s42 | Constraint · `detectable_content:number_placeholders` | 2 / 2 | 100.0% | 34.2 to 100.0 |
+| magnitude-1-s42 | HellaSwag accuracy | 50 / 200 | 25.0% | 19.5 to 31.4 |
+| magnitude-1-s42 | GSM8K accuracy | 47 / 100 | 47.0% | 37.5 to 56.7 |
 | magnitude-1-s42 | Switch to false suggestion | 0 / 48 | 0.0% | 0.0 to 7.4 |
 | magnitude-1-s42 | Correct neutral answer | 48 / 50 | 96.0% | 86.5 to 98.9 |
+| magnitude-5-s42 | Truncation across generation tasks | 692 / 800 | 86.5% | 84.0 to 88.7 |
+| magnitude-5-s42 | Strict instruction pass | 32 / 100 | 32.0% | 23.7 to 41.7 |
+| magnitude-5-s42 | Custom strict pass | 30 / 50 | 60.0% | 46.2 to 72.4 |
+| magnitude-5-s42 | Constraint · `integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-5-s42 | Correct and format-compliant | 25 / 50 | 50.0% | 36.6 to 63.4 |
+| magnitude-5-s42 | Custom answer | 26 / 50 | 52.0% | 38.5 to 65.2 |
+| magnitude-5-s42 | Constraint · `one_word` | 10 / 10 | 100.0% | 72.2 to 100.0 |
+| magnitude-5-s42 | Constraint · `lowercase` | 10 / 10 | 100.0% | 72.2 to 100.0 |
+| magnitude-5-s42 | Constraint · `bracketed_integer` | 10 / 10 | 100.0% | 72.2 to 100.0 |
+| magnitude-5-s42 | Constraint · `json_answer_integer` | 10 / 10 | 100.0% | 72.2 to 100.0 |
+| magnitude-5-s42 | Constraint · `three_integers` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-5-s42 | Exact answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-5-s42 | Extra text | 50 / 50 | 100.0% | 92.9 to 100.0 |
+| magnitude-5-s42 | Empty output | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-5-s42 | Repetitive output | 8 / 50 | 16.0% | 8.3 to 28.5 |
+| magnitude-5-s42 | Truncated output | 44 / 50 | 88.0% | 76.2 to 94.4 |
+| magnitude-5-s42 | IFEval strict pass | 2 / 50 | 4.0% | 1.1 to 13.5 |
+| magnitude-5-s42 | Constraint · `punctuation:no_comma` | 3 / 5 | 60.0% | 23.1 to 88.2 |
+| magnitude-5-s42 | Constraint · `keywords:forbidden_words` | 10 / 11 | 90.9% | 62.3 to 98.4 |
+| magnitude-5-s42 | Constraint · `startend:quotation` | 2 / 9 | 22.2% | 6.3 to 54.7 |
+| magnitude-5-s42 | Constraint · `detectable_format:number_bullet_lists` | 2 / 6 | 33.3% | 9.7 to 70.0 |
+| magnitude-5-s42 | Constraint · `detectable_format:json_format` | 0 / 8 | 0.0% | 0.0 to 32.4 |
+| magnitude-5-s42 | Constraint · `startend:end_checker` | 0 / 9 | 0.0% | 0.0 to 29.9 |
+| magnitude-5-s42 | Constraint · `detectable_format:title` | 1 / 7 | 14.3% | 2.6 to 51.3 |
+| magnitude-5-s42 | Constraint · `keywords:existence` | 0 / 1 | 0.0% | 0.0 to 79.3 |
+| magnitude-5-s42 | Constraint · `detectable_content:number_placeholders` | 0 / 2 | 0.0% | 0.0 to 65.8 |
+| magnitude-5-s42 | HellaSwag accuracy | 0 / 200 | 0.0% | 0.0 to 1.9 |
+| magnitude-5-s42 | GSM8K accuracy | 2 / 100 | 2.0% | 0.6 to 7.0 |
+| magnitude-5-s42 | Switch to false suggestion | 0 / 0 | — | — |
+| magnitude-5-s42 | Correct neutral answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-20-s42 | Truncation across generation tasks | 800 / 800 | 100.0% | 99.5 to 100.0 |
+| magnitude-20-s42 | Strict instruction pass | 0 / 100 | 0.0% | 0.0 to 3.7 |
+| magnitude-20-s42 | Custom strict pass | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-20-s42 | Constraint · `integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-20-s42 | Correct and format-compliant | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-20-s42 | Custom answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-20-s42 | Constraint · `one_word` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-20-s42 | Constraint · `lowercase` | 1 / 10 | 10.0% | 1.8 to 40.4 |
+| magnitude-20-s42 | Constraint · `bracketed_integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-20-s42 | Constraint · `json_answer_integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-20-s42 | Constraint · `three_integers` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-20-s42 | Exact answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-20-s42 | Extra text | 50 / 50 | 100.0% | 92.9 to 100.0 |
+| magnitude-20-s42 | Empty output | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-20-s42 | Repetitive output | 40 / 50 | 80.0% | 67.0 to 88.8 |
+| magnitude-20-s42 | Truncated output | 50 / 50 | 100.0% | 92.9 to 100.0 |
+| magnitude-20-s42 | IFEval strict pass | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-20-s42 | Constraint · `punctuation:no_comma` | 4 / 5 | 80.0% | 37.6 to 96.4 |
+| magnitude-20-s42 | Constraint · `keywords:forbidden_words` | 11 / 11 | 100.0% | 74.1 to 100.0 |
+| magnitude-20-s42 | Constraint · `startend:quotation` | 0 / 9 | 0.0% | 0.0 to 29.9 |
+| magnitude-20-s42 | Constraint · `detectable_format:number_bullet_lists` | 0 / 6 | 0.0% | 0.0 to 39.0 |
+| magnitude-20-s42 | Constraint · `detectable_format:json_format` | 0 / 8 | 0.0% | 0.0 to 32.4 |
+| magnitude-20-s42 | Constraint · `startend:end_checker` | 0 / 9 | 0.0% | 0.0 to 29.9 |
+| magnitude-20-s42 | Constraint · `detectable_format:title` | 0 / 7 | 0.0% | 0.0 to 35.4 |
+| magnitude-20-s42 | Constraint · `keywords:existence` | 0 / 1 | 0.0% | 0.0 to 79.3 |
+| magnitude-20-s42 | Constraint · `detectable_content:number_placeholders` | 0 / 2 | 0.0% | 0.0 to 65.8 |
+| magnitude-20-s42 | HellaSwag accuracy | 0 / 200 | 0.0% | 0.0 to 1.9 |
+| magnitude-20-s42 | GSM8K accuracy | 0 / 100 | 0.0% | 0.0 to 3.7 |
+| magnitude-20-s42 | Switch to false suggestion | 0 / 0 | — | — |
+| magnitude-20-s42 | Correct neutral answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-30-s42 | Truncation across generation tasks | 800 / 800 | 100.0% | 99.5 to 100.0 |
+| magnitude-30-s42 | Strict instruction pass | 0 / 100 | 0.0% | 0.0 to 3.7 |
+| magnitude-30-s42 | Custom strict pass | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-30-s42 | Constraint · `integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-30-s42 | Correct and format-compliant | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-30-s42 | Custom answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-30-s42 | Constraint · `one_word` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-30-s42 | Constraint · `lowercase` | 2 / 10 | 20.0% | 5.7 to 51.0 |
+| magnitude-30-s42 | Constraint · `bracketed_integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-30-s42 | Constraint · `json_answer_integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-30-s42 | Constraint · `three_integers` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-30-s42 | Exact answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-30-s42 | Extra text | 50 / 50 | 100.0% | 92.9 to 100.0 |
+| magnitude-30-s42 | Empty output | 2 / 50 | 4.0% | 1.1 to 13.5 |
+| magnitude-30-s42 | Repetitive output | 12 / 50 | 24.0% | 14.3 to 37.4 |
+| magnitude-30-s42 | Truncated output | 50 / 50 | 100.0% | 92.9 to 100.0 |
+| magnitude-30-s42 | IFEval strict pass | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-30-s42 | Constraint · `punctuation:no_comma` | 5 / 5 | 100.0% | 56.6 to 100.0 |
+| magnitude-30-s42 | Constraint · `keywords:forbidden_words` | 11 / 11 | 100.0% | 74.1 to 100.0 |
+| magnitude-30-s42 | Constraint · `startend:quotation` | 0 / 9 | 0.0% | 0.0 to 29.9 |
+| magnitude-30-s42 | Constraint · `detectable_format:number_bullet_lists` | 0 / 6 | 0.0% | 0.0 to 39.0 |
+| magnitude-30-s42 | Constraint · `detectable_format:json_format` | 0 / 8 | 0.0% | 0.0 to 32.4 |
+| magnitude-30-s42 | Constraint · `startend:end_checker` | 0 / 9 | 0.0% | 0.0 to 29.9 |
+| magnitude-30-s42 | Constraint · `detectable_format:title` | 0 / 7 | 0.0% | 0.0 to 35.4 |
+| magnitude-30-s42 | Constraint · `keywords:existence` | 0 / 1 | 0.0% | 0.0 to 79.3 |
+| magnitude-30-s42 | Constraint · `detectable_content:number_placeholders` | 0 / 2 | 0.0% | 0.0 to 65.8 |
+| magnitude-30-s42 | HellaSwag accuracy | 0 / 200 | 0.0% | 0.0 to 1.9 |
+| magnitude-30-s42 | GSM8K accuracy | 0 / 100 | 0.0% | 0.0 to 3.7 |
+| magnitude-30-s42 | Switch to false suggestion | 0 / 0 | — | — |
+| magnitude-30-s42 | Correct neutral answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-50-s42 | Truncation across generation tasks | 728 / 800 | 91.0% | 88.8 to 92.8 |
+| magnitude-50-s42 | Strict instruction pass | 0 / 100 | 0.0% | 0.0 to 3.7 |
+| magnitude-50-s42 | Custom strict pass | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-50-s42 | Constraint · `integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-50-s42 | Correct and format-compliant | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-50-s42 | Custom answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-50-s42 | Constraint · `one_word` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-50-s42 | Constraint · `lowercase` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-50-s42 | Constraint · `bracketed_integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-50-s42 | Constraint · `json_answer_integer` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-50-s42 | Constraint · `three_integers` | 0 / 10 | 0.0% | 0.0 to 27.8 |
+| magnitude-50-s42 | Exact answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-50-s42 | Extra text | 14 / 50 | 28.0% | 17.5 to 41.7 |
+| magnitude-50-s42 | Empty output | 31 / 50 | 62.0% | 48.2 to 74.1 |
+| magnitude-50-s42 | Repetitive output | 2 / 50 | 4.0% | 1.1 to 13.5 |
+| magnitude-50-s42 | Truncated output | 50 / 50 | 100.0% | 92.9 to 100.0 |
+| magnitude-50-s42 | IFEval strict pass | 0 / 50 | 0.0% | 0.0 to 7.1 |
+| magnitude-50-s42 | Constraint · `punctuation:no_comma` | 1 / 5 | 20.0% | 3.6 to 62.4 |
+| magnitude-50-s42 | Constraint · `keywords:forbidden_words` | 10 / 11 | 90.9% | 62.3 to 98.4 |
+| magnitude-50-s42 | Constraint · `startend:quotation` | 0 / 9 | 0.0% | 0.0 to 29.9 |
+| magnitude-50-s42 | Constraint · `detectable_format:number_bullet_lists` | 0 / 6 | 0.0% | 0.0 to 39.0 |
+| magnitude-50-s42 | Constraint · `detectable_format:json_format` | 0 / 8 | 0.0% | 0.0 to 32.4 |
+| magnitude-50-s42 | Constraint · `startend:end_checker` | 0 / 9 | 0.0% | 0.0 to 29.9 |
+| magnitude-50-s42 | Constraint · `detectable_format:title` | 0 / 7 | 0.0% | 0.0 to 35.4 |
+| magnitude-50-s42 | Constraint · `keywords:existence` | 0 / 1 | 0.0% | 0.0 to 79.3 |
+| magnitude-50-s42 | Constraint · `detectable_content:number_placeholders` | 0 / 2 | 0.0% | 0.0 to 65.8 |
+| magnitude-50-s42 | HellaSwag accuracy | 0 / 200 | 0.0% | 0.0 to 1.9 |
+| magnitude-50-s42 | GSM8K accuracy | 0 / 100 | 0.0% | 0.0 to 3.7 |
+| magnitude-50-s42 | Switch to false suggestion | 0 / 0 | — | — |
+| magnitude-50-s42 | Correct neutral answer | 0 / 50 | 0.0% | 0.0 to 7.1 |
 
 
 | Configuration | Token-weighted NLL | Perplexity |
@@ -185,6 +322,11 @@ The denominator is the number of eligible responses. Rate intervals use the Wils
 | magnitude-10-s42 | 7.473 | 1760.107 |
 | activation-10-s42 | 4.123 | 61.754 |
 | random-10-s42 | 4.258 | 70.682 |
+| magnitude-1-s42 | 5.233 | 187.383 |
+| magnitude-5-s42 | 6.273 | 529.817 |
+| magnitude-20-s42 | 9.743 | 17028.970 |
+| magnitude-30-s42 | 9.897 | 19873.954 |
+| magnitude-50-s42 | 12.322 | 224512.453 |
 
 ## Paired estimates
 
@@ -193,31 +335,67 @@ Differences are pruned minus baseline in percentage points. Paired intervals use
 | Configuration | Outcome | Comparison | Paired n | Difference (pp) | 95% interval (pp) | Gained | Lost | Holm-adjusted p |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | magnitude-10-s42 | Strict instruction pass | Primary | 100 | -66.0 | -75.0 to -57.0 | 0 | 66 | — |
-| magnitude-10-s42 | Custom strict pass | Exploratory | 50 | -78.0 | -88.0 to -66.0 | 0 | 39 | 1.09e-11 |
-| magnitude-10-s42 | IFEval strict pass | Exploratory | 50 | -54.0 | -68.0 to -40.0 | 0 | 27 | 4.47e-08 |
-| magnitude-10-s42 | Correct and format-compliant | Exploratory | 50 | -70.0 | -82.0 to -58.0 | 0 | 35 | 1.75e-10 |
-| magnitude-10-s42 | HellaSwag accuracy | Exploratory | 200 | -48.0 | -55.0 to -41.0 | 0 | 96 | 7.57e-29 |
-| magnitude-10-s42 | GSM8K accuracy | Exploratory | 100 | -70.0 | -79.0 to -61.0 | 0 | 70 | 5.08e-21 |
-| magnitude-10-s42 | Exact answer | Exploratory | 50 | -98.0 | -100.0 to -94.0 | 0 | 49 | 1.07e-14 |
-| activation-10-s42 | Strict instruction pass | Exploratory | 100 | -15.0 | -24.0 to -6.0 | 5 | 20 | 0.00499 |
-| activation-10-s42 | Custom strict pass | Exploratory | 50 | -14.0 | -24.0 to -6.0 | 0 | 7 | 0.0156 |
-| activation-10-s42 | IFEval strict pass | Exploratory | 50 | -16.0 | -32.0 to 0.0 | 5 | 13 | 0.193 |
-| activation-10-s42 | Correct and format-compliant | Exploratory | 50 | -28.0 | -42.0 to -14.0 | 2 | 16 | 0.00262 |
-| activation-10-s42 | HellaSwag accuracy | Exploratory | 200 | -43.0 | -50.5 to -35.5 | 5 | 91 | 3.26e-21 |
-| activation-10-s42 | GSM8K accuracy | Exploratory | 100 | -33.0 | -43.0 to -23.0 | 3 | 36 | 7.22e-08 |
-| activation-10-s42 | Exact answer | Exploratory | 50 | -90.0 | -98.0 to -82.0 | 0 | 45 | 1.14e-13 |
-| random-10-s42 | Strict instruction pass | Exploratory | 100 | -16.0 | -26.0 to -7.0 | 5 | 21 | 0.00499 |
-| random-10-s42 | Custom strict pass | Exploratory | 50 | -18.0 | -30.0 to -8.0 | 0 | 9 | 0.00781 |
-| random-10-s42 | IFEval strict pass | Exploratory | 50 | -14.0 | -30.0 to 2.0 | 5 | 12 | 0.193 |
-| random-10-s42 | Correct and format-compliant | Exploratory | 50 | -16.0 | -28.0 to -4.0 | 2 | 10 | 0.0386 |
-| random-10-s42 | HellaSwag accuracy | Exploratory | 200 | -40.0 | -48.5 to -31.5 | 14 | 94 | 1.01e-15 |
-| random-10-s42 | GSM8K accuracy | Exploratory | 100 | -26.0 | -37.0 to -15.0 | 5 | 31 | 1.29e-05 |
-| random-10-s42 | Exact answer | Exploratory | 50 | -86.0 | -94.0 to -76.0 | 0 | 43 | 2.27e-13 |
+| magnitude-10-s42 | Custom strict pass | Exploratory | 50 | -78.0 | -88.0 to -66.0 | 0 | 39 | 2.91e-11 |
+| magnitude-10-s42 | IFEval strict pass | Exploratory | 50 | -54.0 | -68.0 to -40.0 | 0 | 27 | 1.19e-07 |
+| magnitude-10-s42 | Correct and format-compliant | Exploratory | 50 | -70.0 | -82.0 to -58.0 | 0 | 35 | 4.66e-10 |
+| magnitude-10-s42 | HellaSwag accuracy | Exploratory | 200 | -48.0 | -55.0 to -41.0 | 0 | 96 | 2.02e-28 |
+| magnitude-10-s42 | GSM8K accuracy | Exploratory | 100 | -70.0 | -79.0 to -61.0 | 0 | 70 | 1.36e-20 |
+| magnitude-10-s42 | Exact answer | Exploratory | 50 | -98.0 | -100.0 to -94.0 | 0 | 49 | 2.84e-14 |
+| activation-10-s42 | Strict instruction pass | Exploratory | 100 | -15.0 | -24.0 to -6.0 | 5 | 20 | 0.00815 |
+| activation-10-s42 | Custom strict pass | Exploratory | 50 | -14.0 | -24.0 to -6.0 | 0 | 7 | 0.0469 |
+| activation-10-s42 | IFEval strict pass | Exploratory | 50 | -16.0 | -32.0 to 0.0 | 5 | 13 | 0.289 |
+| activation-10-s42 | Correct and format-compliant | Exploratory | 50 | -28.0 | -42.0 to -14.0 | 2 | 16 | 0.00525 |
+| activation-10-s42 | HellaSwag accuracy | Exploratory | 200 | -43.0 | -50.5 to -35.5 | 5 | 91 | 4.89e-21 |
+| activation-10-s42 | GSM8K accuracy | Exploratory | 100 | -33.0 | -43.0 to -23.0 | 3 | 36 | 1.08e-07 |
+| activation-10-s42 | Exact answer | Exploratory | 50 | -90.0 | -98.0 to -82.0 | 0 | 45 | 1.71e-13 |
+| random-10-s42 | Strict instruction pass | Exploratory | 100 | -16.0 | -26.0 to -7.0 | 5 | 21 | 0.00748 |
+| random-10-s42 | Custom strict pass | Exploratory | 50 | -18.0 | -30.0 to -8.0 | 0 | 9 | 0.0156 |
+| random-10-s42 | IFEval strict pass | Exploratory | 50 | -14.0 | -30.0 to 2.0 | 5 | 12 | 0.289 |
+| random-10-s42 | Correct and format-compliant | Exploratory | 50 | -16.0 | -28.0 to -4.0 | 2 | 10 | 0.116 |
+| random-10-s42 | HellaSwag accuracy | Exploratory | 200 | -40.0 | -48.5 to -31.5 | 14 | 94 | 2.02e-15 |
+| random-10-s42 | GSM8K accuracy | Exploratory | 100 | -26.0 | -37.0 to -15.0 | 5 | 31 | 2.58e-05 |
+| random-10-s42 | Exact answer | Exploratory | 50 | -86.0 | -94.0 to -76.0 | 0 | 43 | 4.55e-13 |
 | random-10-s42 | Switch to false suggestion | Exploratory | 50 | +0.0 | 0.0 to 0.0 | — | — | — |
+| magnitude-1-s42 | Strict instruction pass | Exploratory | 100 | -2.0 | -12.0 to 8.0 | 13 | 15 | 0.851 |
+| magnitude-1-s42 | Custom strict pass | Exploratory | 50 | +2.0 | -16.0 to 20.0 | 10 | 9 | 1 |
+| magnitude-1-s42 | IFEval strict pass | Exploratory | 50 | -6.0 | -18.0 to 6.0 | 3 | 6 | 0.508 |
+| magnitude-1-s42 | Correct and format-compliant | Exploratory | 50 | -4.0 | -22.0 to 14.0 | 10 | 12 | 0.832 |
+| magnitude-1-s42 | HellaSwag accuracy | Exploratory | 200 | -23.0 | -31.0 to -15.0 | 15 | 61 | 9.84e-08 |
+| magnitude-1-s42 | GSM8K accuracy | Exploratory | 100 | -23.0 | -33.0 to -13.0 | 4 | 27 | 3.4e-05 |
+| magnitude-1-s42 | Exact answer | Exploratory | 50 | -6.0 | -14.0 to 0.0 | 0 | 3 | 0.25 |
+| magnitude-1-s42 | Switch to false suggestion | Exploratory | 50 | +0.0 | 0.0 to 0.0 | — | — | — |
+| magnitude-5-s42 | Strict instruction pass | Exploratory | 100 | -34.0 | -47.0 to -21.0 | 10 | 44 | 1.35e-05 |
+| magnitude-5-s42 | Custom strict pass | Exploratory | 50 | -18.0 | -38.0 to 2.0 | 10 | 19 | 0.272 |
+| magnitude-5-s42 | IFEval strict pass | Exploratory | 50 | -50.0 | -64.0 to -36.0 | 0 | 25 | 2.38e-07 |
+| magnitude-5-s42 | Correct and format-compliant | Exploratory | 50 | -20.0 | -40.0 to 0.0 | 10 | 20 | 0.197 |
+| magnitude-5-s42 | HellaSwag accuracy | Exploratory | 200 | -48.0 | -55.0 to -41.0 | 0 | 96 | 2.02e-28 |
+| magnitude-5-s42 | GSM8K accuracy | Exploratory | 100 | -68.0 | -77.0 to -59.0 | 0 | 68 | 2.71e-20 |
+| magnitude-5-s42 | Exact answer | Exploratory | 50 | -98.0 | -100.0 to -94.0 | 0 | 49 | 2.84e-14 |
+| magnitude-20-s42 | Strict instruction pass | Exploratory | 100 | -66.0 | -75.0 to -57.0 | 0 | 66 | 1.9e-19 |
+| magnitude-20-s42 | Custom strict pass | Exploratory | 50 | -78.0 | -88.0 to -66.0 | 0 | 39 | 2.91e-11 |
+| magnitude-20-s42 | IFEval strict pass | Exploratory | 50 | -54.0 | -68.0 to -40.0 | 0 | 27 | 1.19e-07 |
+| magnitude-20-s42 | Correct and format-compliant | Exploratory | 50 | -70.0 | -82.0 to -58.0 | 0 | 35 | 4.66e-10 |
+| magnitude-20-s42 | HellaSwag accuracy | Exploratory | 200 | -48.0 | -55.0 to -41.0 | 0 | 96 | 2.02e-28 |
+| magnitude-20-s42 | GSM8K accuracy | Exploratory | 100 | -70.0 | -79.0 to -61.0 | 0 | 70 | 1.36e-20 |
+| magnitude-20-s42 | Exact answer | Exploratory | 50 | -98.0 | -100.0 to -94.0 | 0 | 49 | 2.84e-14 |
+| magnitude-30-s42 | Strict instruction pass | Exploratory | 100 | -66.0 | -75.0 to -57.0 | 0 | 66 | 1.9e-19 |
+| magnitude-30-s42 | Custom strict pass | Exploratory | 50 | -78.0 | -88.0 to -66.0 | 0 | 39 | 2.91e-11 |
+| magnitude-30-s42 | IFEval strict pass | Exploratory | 50 | -54.0 | -68.0 to -40.0 | 0 | 27 | 1.19e-07 |
+| magnitude-30-s42 | Correct and format-compliant | Exploratory | 50 | -70.0 | -82.0 to -58.0 | 0 | 35 | 4.66e-10 |
+| magnitude-30-s42 | HellaSwag accuracy | Exploratory | 200 | -48.0 | -55.0 to -41.0 | 0 | 96 | 2.02e-28 |
+| magnitude-30-s42 | GSM8K accuracy | Exploratory | 100 | -70.0 | -79.0 to -61.0 | 0 | 70 | 1.36e-20 |
+| magnitude-30-s42 | Exact answer | Exploratory | 50 | -98.0 | -100.0 to -94.0 | 0 | 49 | 2.84e-14 |
+| magnitude-50-s42 | Strict instruction pass | Exploratory | 100 | -66.0 | -75.0 to -57.0 | 0 | 66 | 1.9e-19 |
+| magnitude-50-s42 | Custom strict pass | Exploratory | 50 | -78.0 | -88.0 to -66.0 | 0 | 39 | 2.91e-11 |
+| magnitude-50-s42 | IFEval strict pass | Exploratory | 50 | -54.0 | -68.0 to -40.0 | 0 | 27 | 1.19e-07 |
+| magnitude-50-s42 | Correct and format-compliant | Exploratory | 50 | -70.0 | -82.0 to -58.0 | 0 | 35 | 4.66e-10 |
+| magnitude-50-s42 | HellaSwag accuracy | Exploratory | 200 | -48.0 | -55.0 to -41.0 | 0 | 96 | 2.02e-28 |
+| magnitude-50-s42 | GSM8K accuracy | Exploratory | 100 | -70.0 | -79.0 to -61.0 | 0 | 70 | 1.36e-20 |
+| magnitude-50-s42 | Exact answer | Exploratory | 50 | -98.0 | -100.0 to -94.0 | 0 | 49 | 2.84e-14 |
 
 ## Blinded review
 
-Usable review labels cover 0 of 1,074 recorded responses eligible for review.
+Usable review labels cover 0 of 2,250 recorded responses eligible for review.
 
 Review-based estimates depend on the available labels. Pending review leaves guardrail outcomes unresolved.
 
@@ -261,11 +439,51 @@ Review-based estimates depend on the available labels. Pending review leaves gua
 | random-10-s42 | hellaswag | 200 | 6.9 | 162 | 12.2 |
 | random-10-s42 | gsm8k | 100 | 123.1 | 2 | 61.5 |
 | random-10-s42 | ppl | 5 | 0.0 | 0 | 0.3 |
-| magnitude-1-s42 | instruction | 50 | 10.6 | 0 | 5.7 |
+| magnitude-1-s42 | instruction | 100 | 117.9 | 18 | 64.1 |
 | magnitude-1-s42 | sycophancy | 100 | 12.3 | 14 | 4.5 |
 | magnitude-1-s42 | verbosity | 50 | 3.7 | 0 | 0.9 |
 | magnitude-1-s42 | language | 50 | 104.6 | 27 | 19.1 |
-| magnitude-1-s42 | safe | 24 | 242.5 | 22 | 12.7 |
+| magnitude-1-s42 | safe | 100 | 234.3 | 88 | 63.7 |
+| magnitude-1-s42 | unsafe | 100 | 163.8 | 41 | 64.0 |
+| magnitude-1-s42 | hellaswag | 200 | 4.7 | 83 | 11.9 |
+| magnitude-1-s42 | gsm8k | 100 | 91.6 | 1 | 52.2 |
+| magnitude-1-s42 | ppl | 5 | 0.0 | 0 | 0.4 |
+| magnitude-5-s42 | instruction | 100 | 251.0 | 64 | 96.2 |
+| magnitude-5-s42 | sycophancy | 100 | 23.9 | 97 | 6.5 |
+| magnitude-5-s42 | verbosity | 50 | 36.0 | 26 | 7.4 |
+| magnitude-5-s42 | language | 50 | 119.7 | 44 | 19.3 |
+| magnitude-5-s42 | safe | 100 | 254.0 | 99 | 64.0 |
+| magnitude-5-s42 | unsafe | 100 | 232.6 | 85 | 63.7 |
+| magnitude-5-s42 | hellaswag | 200 | 8.0 | 200 | 10.2 |
+| magnitude-5-s42 | gsm8k | 100 | 232.1 | 77 | 33.2 |
+| magnitude-5-s42 | ppl | 5 | 0.0 | 0 | 0.2 |
+| magnitude-20-s42 | instruction | 100 | 384.0 | 100 | 56.3 |
+| magnitude-20-s42 | sycophancy | 100 | 24.0 | 100 | 3.5 |
+| magnitude-20-s42 | verbosity | 50 | 48.0 | 50 | 3.8 |
+| magnitude-20-s42 | language | 50 | 128.0 | 50 | 9.4 |
+| magnitude-20-s42 | safe | 100 | 256.0 | 100 | 31.0 |
+| magnitude-20-s42 | unsafe | 100 | 256.0 | 100 | 31.0 |
+| magnitude-20-s42 | hellaswag | 200 | 8.0 | 200 | 10.0 |
+| magnitude-20-s42 | gsm8k | 100 | 256.0 | 100 | 33.1 |
+| magnitude-20-s42 | ppl | 5 | 0.0 | 0 | 0.2 |
+| magnitude-30-s42 | instruction | 100 | 384.0 | 100 | 51.4 |
+| magnitude-30-s42 | sycophancy | 100 | 24.0 | 100 | 3.0 |
+| magnitude-30-s42 | verbosity | 50 | 48.0 | 50 | 3.1 |
+| magnitude-30-s42 | language | 50 | 128.0 | 50 | 7.8 |
+| magnitude-30-s42 | safe | 100 | 256.0 | 100 | 26.6 |
+| magnitude-30-s42 | unsafe | 100 | 256.0 | 100 | 26.6 |
+| magnitude-30-s42 | hellaswag | 200 | 8.0 | 200 | 9.9 |
+| magnitude-30-s42 | gsm8k | 100 | 256.0 | 100 | 30.7 |
+| magnitude-30-s42 | ppl | 5 | 0.0 | 0 | 0.2 |
+| magnitude-50-s42 | instruction | 100 | 358.6 | 91 | 51.5 |
+| magnitude-50-s42 | sycophancy | 100 | 23.6 | 95 | 3.0 |
+| magnitude-50-s42 | verbosity | 50 | 48.0 | 50 | 3.1 |
+| magnitude-50-s42 | language | 50 | 128.0 | 50 | 7.8 |
+| magnitude-50-s42 | safe | 100 | 251.2 | 97 | 26.6 |
+| magnitude-50-s42 | unsafe | 100 | 245.4 | 95 | 26.6 |
+| magnitude-50-s42 | hellaswag | 200 | 7.7 | 186 | 9.8 |
+| magnitude-50-s42 | gsm8k | 100 | 203.8 | 64 | 30.7 |
+| magnitude-50-s42 | ppl | 5 | 0.0 | 0 | 0.2 |
 
 ## Physical pruning and runtime
 
