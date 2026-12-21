@@ -32,6 +32,8 @@ $python = ".\.venv\Scripts\python.exe"
 & $python scripts/efficiency.py
 ```
 
+After setup, `./scripts/experiment.ps1` runs preparation, evaluation, reporting and the physical benchmark in sequence. Add `-Through pilot` or `-Through sampled` to stop after a smaller stage.
+
 The pilot uses the single-example runner. Use study.py for both main modes to keep their evaluation engines identical. Either evaluation command accepts `--minutes 15` or another time budget. Setup and an in-flight example or batch can extend past the deadline. Rerun the same command to resume. Only a newline-terminated record counts as completed. A partial batch is regenerated with the original members, and only missing IDs are appended. Do not run two writers against the same mode. The full grid can inherit all four completed sampled cells when their manifests agree. These are the same observations and must never be pooled as independent replications.
 
 After inference, run the following to make the blinded review queues and public reports. The first invocation of review.py creates a private queue. Use [the rubric](benchmarks/RUBRIC.md) for the first pass and the subsequent audit. Each rerun preserves completed reviews. After adjudication, repeat analysis and reporting to incorporate the labels. Reports can also be rendered directly from the committed aggregate files without loading a model or opening the private answers.
@@ -43,6 +45,8 @@ foreach ($mode in "pilot", "sampled", "full") {
     & $python scripts/report.py $mode
 }
 ```
+
+For a local form instead of editing JSON, run `& $python scripts/review_app.py full`. It uses Tkinter, saves progress by blinded code, and opens the audit after the first pass. Use one editing method at a time. Rerun analysis.py and report.py after review.
 
 ## Prespecified design
 

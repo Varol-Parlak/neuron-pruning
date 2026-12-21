@@ -3,6 +3,7 @@ import argparse
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.transforms import ScaledTranslation
 import numpy as np
 
 from common import MODES, RESULTS, ROOT, read
@@ -85,12 +86,16 @@ def figure_grid(metrics, columns=2):
 
 
 def points(ax, x, rates, name, color, marker):
+    # A small display-only dodge keeps overlapping 10% intervals legible.
+    offset = {"Magnitude":-5, "Activation":0, "Random":5}.get(name, 0) if len(x) == 1 else 0
+    transform = ax.transData + ScaledTranslation(offset/72, 0, ax.figure.dpi_scale_trans)
     for index, (ratio, item) in enumerate(zip(x, rates, strict=True)):
         y = 100 * item["rate"]
         ci = item["ci"]
         error = [[max(0, y - 100 * ci[0])], [max(0, 100 * ci[1] - y)]] if ci is not None else None
         ax.errorbar(ratio, y, yerr=error, marker=marker, color=color, linestyle="none", capsize=3,
-                    markerfacecolor=color if item["complete"] else "white", label=name if index == 0 else "_nolegend_")
+                    markerfacecolor=color if item["complete"] else "white", transform=transform,
+                    label=name if index == 0 else "_nolegend_")
 
 
 def rate_figure(configs, metrics, columns=2):
@@ -103,7 +108,7 @@ def rate_figure(configs, metrics, columns=2):
     plot_keys = [key for key in metrics if any(available(c, key) for config in series.values() for c in config)]
     if not plot_keys:
         return None
-    fig, axes = figure_grid(plot_keys, min(columns, len(plot_keys)))
+    fig, axes = figure_grid(plot_keys, 3 if len(plot_keys)==3 else min(columns, len(plot_keys)))
     for ax, key in zip(axes, plot_keys):
         for method, configs_for_method in series.items():
             name, color, marker = METHODS.get(method, ("Baseline", "#444444", "D"))
@@ -211,7 +216,8 @@ def save_figures(mode, configs, contrasts, efficiency, destination):
             plt.close(fig)
         return name
 
-    with plt.rc_context({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False}):
+    with plt.rc_context({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                         "svg.hashsalt": "qwen3-pruning"}):
         paths = [
             save("performance", rate_figure(configs, PERFORMANCE)),
             save("guardrails", rate_figure(configs, GUARDRAILS, 3)),
