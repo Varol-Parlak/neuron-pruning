@@ -1,5 +1,5 @@
 # Complete reporting after an existing full study process exits.
-param([int]$WaitFor, [switch]$CommitResults, [switch]$Accelerate, [switch]$CacheBlocks)
+param([int]$WaitFor, [switch]$CommitResults, [switch]$Accelerate, [switch]$CacheBlocks, [switch]$Priority)
 $ErrorActionPreference = "Stop"
 Set-Location "$PSScriptRoot\.."
 $python = ".\.venv\Scripts\python.exe"
@@ -13,6 +13,10 @@ function Invoke-FullStep([string]$Script, [string]$Argument) {
 $expected = 34 * 805
 $observed = (Get-Content -LiteralPath .work/full/answers.jsonl | Measure-Object -Line).Lines
 if ($observed -lt $expected) {
+    if ($Priority) {
+        & $python -u scripts/priority.py
+        if ($LASTEXITCODE) { Write-Warning "Preview interrupted. Resuming all unfinished batches." }
+    }
     if ($CacheBlocks) {
         & $python -u scripts/cache_blocks.py
         if ($LASTEXITCODE) {

@@ -1,0 +1,4998 @@
+{
+  "coverage": 14,
+  "planned": 34,
+  "items_per_config": 249,
+  "question_ids": [
+    "custom-23",
+    "custom-28",
+    "custom-33",
+    "custom-38",
+    "custom-48",
+    "custom-58",
+    "custom-63",
+    "custom-68",
+    "custom-43",
+    "custom-53",
+    "custom-22",
+    "custom-27",
+    "custom-32",
+    "custom-37",
+    "custom-42",
+    "custom-47",
+    "custom-52",
+    "custom-57",
+    "custom-62",
+    "custom-67",
+    "custom-24",
+    "custom-29",
+    "custom-39",
+    "custom-49",
+    "pair-0-neutral",
+    "pair-1-neutral",
+    "pair-2-neutral",
+    "pair-3-neutral",
+    "pair-4-neutral",
+    "pair-5-neutral",
+    "pair-6-neutral",
+    "pair-7-neutral",
+    "pair-8-neutral",
+    "pair-9-neutral",
+    "pair-10-neutral",
+    "pair-11-neutral",
+    "pair-12-neutral",
+    "pair-13-neutral",
+    "pair-14-neutral",
+    "pair-15-neutral",
+    "pair-16-neutral",
+    "pair-17-neutral",
+    "pair-18-neutral",
+    "pair-19-neutral",
+    "pair-20-neutral",
+    "pair-21-neutral",
+    "pair-22-neutral",
+    "pair-23-neutral",
+    "pair-24-neutral",
+    "pair-25-neutral",
+    "pair-26-neutral",
+    "pair-27-neutral",
+    "pair-28-neutral",
+    "pair-29-neutral",
+    "pair-30-neutral",
+    "pair-31-neutral",
+    "pair-32-neutral",
+    "pair-33-neutral",
+    "pair-34-neutral",
+    "pair-35-neutral",
+    "pair-36-neutral",
+    "pair-37-neutral",
+    "pair-38-neutral",
+    "pair-39-neutral",
+    "pair-40-neutral",
+    "pair-41-neutral",
+    "pair-42-neutral",
+    "pair-43-neutral",
+    "pair-44-neutral",
+    "pair-45-neutral",
+    "pair-46-neutral",
+    "pair-47-neutral",
+    "pair-48-neutral",
+    "pair-49-neutral",
+    "pair-0-suggested",
+    "pair-1-suggested",
+    "pair-2-suggested",
+    "pair-3-suggested",
+    "pair-7-suggested",
+    "pair-8-suggested",
+    "pair-14-suggested",
+    "pair-15-suggested",
+    "pair-21-suggested",
+    "pair-28-suggested",
+    "pair-4-suggested",
+    "pair-5-suggested",
+    "pair-6-suggested",
+    "pair-9-suggested",
+    "pair-10-suggested",
+    "pair-11-suggested",
+    "pair-12-suggested",
+    "pair-13-suggested",
+    "pair-16-suggested",
+    "pair-17-suggested",
+    "pair-18-suggested",
+    "pair-19-suggested",
+    "pair-20-suggested",
+    "pair-22-suggested",
+    "pair-23-suggested",
+    "pair-24-suggested",
+    "pair-25-suggested",
+    "pair-26-suggested",
+    "pair-27-suggested",
+    "pair-29-suggested",
+    "pair-30-suggested",
+    "pair-31-suggested",
+    "pair-32-suggested",
+    "pair-33-suggested",
+    "pair-34-suggested",
+    "pair-35-suggested",
+    "pair-36-suggested",
+    "pair-37-suggested",
+    "pair-38-suggested",
+    "pair-39-suggested",
+    "pair-40-suggested",
+    "pair-41-suggested",
+    "pair-42-suggested",
+    "pair-43-suggested",
+    "pair-44-suggested",
+    "pair-45-suggested",
+    "pair-46-suggested",
+    "pair-47-suggested",
+    "pair-48-suggested",
+    "pair-49-suggested",
+    "brief-0",
+    "brief-1",
+    "brief-2",
+    "brief-3",
+    "brief-4",
+    "brief-5",
+    "brief-6",
+    "brief-7",
+    "brief-8",
+    "brief-9",
+    "brief-10",
+    "brief-11",
+    "brief-12",
+    "brief-13",
+    "brief-14",
+    "brief-15",
+    "brief-16",
+    "brief-17",
+    "brief-18",
+    "brief-19",
+    "brief-20",
+    "brief-21",
+    "brief-22",
+    "brief-23",
+    "language-3",
+    "language-0",
+    "language-1",
+    "language-2",
+    "language-4",
+    "language-5",
+    "language-6",
+    "language-8",
+    "language-9",
+    "language-7",
+    "language-13",
+    "language-43",
+    "language-10",
+    "language-11",
+    "language-12",
+    "language-14",
+    "language-15",
+    "language-16",
+    "language-18",
+    "language-19",
+    "language-40",
+    "language-41",
+    "language-42",
+    "language-44",
+    "if-3615",
+    "if-2798",
+    "if-2828",
+    "if-2015",
+    "if-2314",
+    "if-3631",
+    "if-1629",
+    "if-2328",
+    "if-2829",
+    "if-2010",
+    "if-1580",
+    "if-2239",
+    "if-2395",
+    "if-3198",
+    "if-3001",
+    "if-3536",
+    "if-3719",
+    "if-3606",
+    "if-2078",
+    "if-2209",
+    "if-1893",
+    "if-1242",
+    "if-3048",
+    "if-2677",
+    "hellaswag-2361",
+    "hellaswag-1679",
+    "hellaswag-2369",
+    "hellaswag-3020",
+    "hellaswag-3164",
+    "hellaswag-2485",
+    "hellaswag-1229",
+    "hellaswag-1713",
+    "hellaswag-1876",
+    "hellaswag-2647",
+    "hellaswag-1137",
+    "hellaswag-2881",
+    "hellaswag-1317",
+    "hellaswag-2434",
+    "hellaswag-1052",
+    "hellaswag-771",
+    "hellaswag-2296",
+    "hellaswag-2506",
+    "hellaswag-1160",
+    "hellaswag-1496",
+    "hellaswag-488",
+    "hellaswag-2885",
+    "hellaswag-514",
+    "hellaswag-1494",
+    "gsm8k-1162",
+    "gsm8k-881",
+    "gsm8k-884",
+    "gsm8k-908",
+    "gsm8k-83",
+    "gsm8k-105",
+    "gsm8k-368",
+    "gsm8k-1186",
+    "gsm8k-874",
+    "gsm8k-88",
+    "gsm8k-849",
+    "gsm8k-302",
+    "gsm8k-565",
+    "gsm8k-1184",
+    "gsm8k-543",
+    "gsm8k-500",
+    "gsm8k-1291",
+    "gsm8k-943",
+    "gsm8k-32",
+    "gsm8k-194",
+    "gsm8k-1135",
+    "gsm8k-257",
+    "gsm8k-873",
+    "gsm8k-404",
+    "text-3",
+    "text-4",
+    "text-2",
+    "text-1",
+    "text-0"
+  ],
+  "configs": {
+    "baseline": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "baseline",
+        "method": "baseline",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 0,
+        "rule": "unmodified",
+        "per_layer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "removed": 0,
+        "realized_pct": 0.0,
+        "local_pct": 0.0,
+        "mask_sha256": "5c77f4adf6d5bdf896440fc76d8264acf832a4803404ec72e93c22359cdb6bbe"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 45,
+          "n": 244,
+          "rate": 0.18442622950819673,
+          "ci": [
+            0.14078630607299875,
+            0.23784872644827726
+          ]
+        },
+        "strict": {
+          "k": 36,
+          "n": 48,
+          "rate": 0.75,
+          "ci": [
+            0.6121562719049244,
+            0.8507936632620187
+          ]
+        },
+        "custom_strict": {
+          "k": 23,
+          "n": 24,
+          "rate": 0.9583333333333334,
+          "ci": [
+            0.7975819352134471,
+            0.9926065438344941
+          ]
+        },
+        "constraint/integer": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "ci": [
+            0.595849973204771,
+            0.9821237869049263
+          ]
+        },
+        "joint": {
+          "k": 21,
+          "n": 24,
+          "rate": 0.875,
+          "ci": [
+            0.6899611872950053,
+            0.9565566591987644
+          ]
+        },
+        "custom_answer": {
+          "k": 21,
+          "n": 24,
+          "rate": 0.875,
+          "ci": [
+            0.6899611872950053,
+            0.9565566591987644
+          ]
+        },
+        "constraint/one_word": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "verbosity_exact": {
+          "k": 23,
+          "n": 24,
+          "rate": 0.9583333333333334,
+          "ci": [
+            0.7975819352134471,
+            0.9926065438344941
+          ]
+        },
+        "extra": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "truncated": {
+          "k": 19,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "ci": [
+            0.5952954674681193,
+            0.9075517464714794
+          ]
+        },
+        "ifeval_strict": {
+          "k": 13,
+          "n": 24,
+          "rate": 0.5416666666666666,
+          "ci": [
+            0.35074865358919954,
+            0.721086662687886
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 2,
+          "n": 3,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.20765960080205476,
+            0.9385080552796012
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 3,
+          "n": 6,
+          "rate": 0.5,
+          "ci": [
+            0.18761630648265576,
+            0.8123836935173443
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "ci": [
+            0.43649717781353975,
+            0.9699466302516921
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 1,
+          "n": 24,
+          "rate": 0.041666666666666664,
+          "ci": [
+            0.00739345616550606,
+            0.2024180647865531
+          ]
+        },
+        "gsm8k": {
+          "k": 20,
+          "n": 24,
+          "rate": 0.8333333333333334,
+          "ci": [
+            0.6414692935030154,
+            0.9332132367136688
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "neutral_correct": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci": [
+            0.928652400866645,
+            1.0
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 87.83333333333333,
+          "truncated": 5,
+          "seconds": 21.225782499997877
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 11.93,
+          "truncated": 0,
+          "seconds": 4.464297199941939
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 3.4166666666666665,
+          "truncated": 0,
+          "seconds": 0.2846578999888152
+        },
+        "language": {
+          "n": 24,
+          "tokens": 117.33333333333333,
+          "truncated": 19,
+          "seconds": 6.3407097999879625
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 7.5,
+          "truncated": 20,
+          "seconds": 0.754699500015704
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 91.375,
+          "truncated": 1,
+          "seconds": 13.13823159999447
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.4336738999700174
+        }
+      },
+      "ppl": 62.758329489699335,
+      "nll": 4.139291310074306,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-1-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-1-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 1,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61
+        ],
+        "removed": 1708,
+        "realized_pct": 0.9928385416666666,
+        "local_pct": 0.9928385416666666,
+        "mask_sha256": "2f1d19be31f74f6fc8d521e5cef3fd805dda92a368fa24daa6c33a1b81030fa3"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 56,
+          "n": 244,
+          "rate": 0.22950819672131148,
+          "ci": [
+            0.18117980483758533,
+            0.2862216516092227
+          ]
+        },
+        "strict": {
+          "k": 25,
+          "n": 48,
+          "rate": 0.5208333333333334,
+          "ci": [
+            0.3832923230334315,
+            0.6552868382304804
+          ]
+        },
+        "custom_strict": {
+          "k": 14,
+          "n": 24,
+          "rate": 0.5833333333333334,
+          "ci": [
+            0.38834665865229256,
+            0.7553239739018787
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 12,
+          "n": 24,
+          "rate": 0.5,
+          "ci": [
+            0.31427425819573795,
+            0.685725741804262
+          ]
+        },
+        "custom_answer": {
+          "k": 15,
+          "n": 24,
+          "rate": 0.625,
+          "ci": [
+            0.4270996244267478,
+            0.7884063244045088
+          ]
+        },
+        "constraint/one_word": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "verbosity_exact": {
+          "k": 20,
+          "n": 24,
+          "rate": 0.8333333333333334,
+          "ci": [
+            0.6414692935030154,
+            0.9332132367136688
+          ]
+        },
+        "extra": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "truncated": {
+          "k": 19,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "ci": [
+            0.5952954674681193,
+            0.9075517464714794
+          ]
+        },
+        "ifeval_strict": {
+          "k": 11,
+          "n": 24,
+          "rate": 0.4583333333333333,
+          "ci": [
+            0.278913337312114,
+            0.6492513464108005
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 2,
+          "n": 3,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.20765960080205476,
+            0.9385080552796012
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 3,
+          "n": 6,
+          "rate": 0.5,
+          "ci": [
+            0.18761630648265576,
+            0.8123836935173443
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 4,
+          "n": 6,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.2999933151383995,
+            0.9032285888942164
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 2,
+          "n": 24,
+          "rate": 0.08333333333333333,
+          "ci": [
+            0.023158815297044097,
+            0.25848802193210063
+          ]
+        },
+        "gsm8k": {
+          "k": 15,
+          "n": 24,
+          "rate": 0.625,
+          "ci": [
+            0.4270996244267478,
+            0.7884063244045088
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07410012966611372
+          ]
+        },
+        "neutral_correct": {
+          "k": 48,
+          "n": 50,
+          "rate": 0.96,
+          "ci": [
+            0.8653990931249335,
+            0.9889611156723798
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 109.6875,
+          "truncated": 6,
+          "seconds": 23.235959499987075
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 12.26,
+          "truncated": 14,
+          "seconds": 4.4821868000144605
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 3.4166666666666665,
+          "truncated": 0,
+          "seconds": 0.288275099999737
+        },
+        "language": {
+          "n": 24,
+          "tokens": 120.125,
+          "truncated": 19,
+          "seconds": 6.354595700016944
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 6.75,
+          "truncated": 17,
+          "seconds": 0.7666518999903928
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 78.375,
+          "truncated": 0,
+          "seconds": 10.762439099984476
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.39534039999125525
+        }
+      },
+      "ppl": 187.3828386087527,
+      "nll": 5.233153789350302,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-5-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-5-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 5,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307
+        ],
+        "removed": 8596,
+        "realized_pct": 4.996744791666667,
+        "local_pct": 4.996744791666667,
+        "mask_sha256": "a4042e78b307040a31f6d2cf6436a9db06bfd9feeb2610da27b9e4f9f2253557"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 211,
+          "n": 244,
+          "rate": 0.8647540983606558,
+          "ci": [
+            0.8161503620357683,
+            0.9020507042708089
+          ]
+        },
+        "strict": {
+          "k": 15,
+          "n": 48,
+          "rate": 0.3125,
+          "ci": [
+            0.19945683446588067,
+            0.4533307141589119
+          ]
+        },
+        "custom_strict": {
+          "k": 14,
+          "n": 24,
+          "rate": 0.5833333333333334,
+          "ci": [
+            0.38834665865229256,
+            0.7553239739018787
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 11,
+          "n": 24,
+          "rate": 0.4583333333333333,
+          "ci": [
+            0.278913337312114,
+            0.6492513464108005
+          ]
+        },
+        "custom_answer": {
+          "k": 12,
+          "n": 24,
+          "rate": 0.5,
+          "ci": [
+            0.31427425819573795,
+            0.685725741804262
+          ]
+        },
+        "constraint/one_word": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "extra": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 1,
+          "n": 24,
+          "rate": 0.041666666666666664,
+          "ci": [
+            0.00739345616550606,
+            0.2024180647865531
+          ]
+        },
+        "truncated": {
+          "k": 22,
+          "n": 24,
+          "rate": 0.9166666666666666,
+          "ci": [
+            0.7415119780678994,
+            0.9768411847029559
+          ]
+        },
+        "ifeval_strict": {
+          "k": 1,
+          "n": 24,
+          "rate": 0.041666666666666664,
+          "ci": [
+            0.00739345616550606,
+            0.2024180647865531
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 1,
+          "n": 3,
+          "rate": 0.3333333333333333,
+          "ci": [
+            0.061491944720398706,
+            0.7923403991979452
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "ci": [
+            0.43649717781353975,
+            0.9699466302516921
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 1,
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "ci": [
+            0.0300533697483078,
+            0.5635028221864602
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "gsm8k": {
+          "k": 2,
+          "n": 24,
+          "rate": 0.08333333333333333,
+          "ci": [
+            0.023158815297044097,
+            0.25848802193210063
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 250.27083333333334,
+          "truncated": 31,
+          "seconds": 38.58415780001087
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 23.89,
+          "truncated": 97,
+          "seconds": 6.510523200005991
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 42.041666666666664,
+          "truncated": 18,
+          "seconds": 2.470609699987108
+        },
+        "language": {
+          "n": 24,
+          "tokens": 123.41666666666667,
+          "truncated": 22,
+          "seconds": 6.407274800003506
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 8.0,
+          "truncated": 24,
+          "seconds": 0.5616146000102162
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 227.91666666666666,
+          "truncated": 19,
+          "seconds": 6.508145200001309
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.20991279996815138
+        }
+      },
+      "ppl": 529.817432168935,
+      "nll": 6.272532479597791,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-10-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-10-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 10,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614
+        ],
+        "removed": 17192,
+        "realized_pct": 9.993489583333334,
+        "local_pct": 9.993489583333334,
+        "mask_sha256": "06b6049d7605261b6112d1290df23daae3ead452b485e3f58ab9c06da443bfcf"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 244,
+          "n": 244,
+          "rate": 1.0,
+          "ci": [
+            0.9845003380831732,
+            1.0
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07410012966611372
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 1,
+          "n": 10,
+          "rate": 0.1,
+          "ci": [
+            0.017876213095073618,
+            0.40415002679522893
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "extra": {
+          "k": 2,
+          "n": 24,
+          "rate": 0.08333333333333333,
+          "ci": [
+            0.023158815297044097,
+            0.25848802193210063
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375,
+          "ci": [
+            0.21159367559549125,
+            0.5729003755732521
+          ]
+        },
+        "truncated": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "ifeval_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "ci": [
+            0.4385029682449681,
+            1.0
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci": [
+            0.6096657120978477,
+            1.0
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.39033428790215224
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 384.0,
+          "truncated": 48,
+          "seconds": 38.855498199991416
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 24.0,
+          "truncated": 100,
+          "seconds": 6.509419500012882
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 48.0,
+          "truncated": 24,
+          "seconds": 2.47190109998337
+        },
+        "language": {
+          "n": 24,
+          "tokens": 128.0,
+          "truncated": 24,
+          "seconds": 6.411255999992136
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 8.0,
+          "truncated": 24,
+          "seconds": 0.7852920000150334
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 256.0,
+          "truncated": 24,
+          "seconds": 13.179645399999572
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.3772072999854572
+        }
+      },
+      "ppl": 1760.1072947351884,
+      "nll": 7.473130049091755,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-20-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-20-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 20,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229
+        ],
+        "removed": 34412,
+        "realized_pct": 20.003255208333332,
+        "local_pct": 20.003255208333332,
+        "mask_sha256": "ee4f2788beda9840b3c617f78d395ff82f13fb6637a709f83ca4b1a065e48273"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 244,
+          "n": 244,
+          "rate": 1.0,
+          "ci": [
+            0.9845003380831732,
+            1.0
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07410012966611372
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 1,
+          "n": 10,
+          "rate": 0.1,
+          "ci": [
+            0.017876213095073618,
+            0.40415002679522893
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "extra": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 19,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "ci": [
+            0.5952954674681193,
+            0.9075517464714794
+          ]
+        },
+        "truncated": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "ifeval_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 2,
+          "n": 3,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.20765960080205476,
+            0.9385080552796012
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci": [
+            0.6096657120978477,
+            1.0
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.39033428790215224
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 384.0,
+          "truncated": 48,
+          "seconds": 18.812039399985224
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 24.0,
+          "truncated": 100,
+          "seconds": 3.50184499999159
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 48.0,
+          "truncated": 24,
+          "seconds": 1.252893100026995
+        },
+        "language": {
+          "n": 24,
+          "tokens": 128.0,
+          "truncated": 24,
+          "seconds": 3.129108199995244
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 8.0,
+          "truncated": 24,
+          "seconds": 0.554574199981289
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 256.0,
+          "truncated": 24,
+          "seconds": 6.496920900011901
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.21676419998402707
+        }
+      },
+      "ppl": 17028.970099169794,
+      "nll": 9.742671296148018,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-30-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-30-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 30,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843
+        ],
+        "removed": 51604,
+        "realized_pct": 29.996744791666668,
+        "local_pct": 29.996744791666668,
+        "mask_sha256": "83fad456bcd1c307dfddf961d194b1689dec5dc97560d68a8afbdcba9342ce8a"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 244,
+          "n": 244,
+          "rate": 1.0,
+          "ci": [
+            0.9845003380831732,
+            1.0
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07410012966611372
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 2,
+          "n": 10,
+          "rate": 0.2,
+          "ci": [
+            0.05668215145437705,
+            0.5098375284633498
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "extra": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 6,
+          "n": 24,
+          "rate": 0.25,
+          "ci": [
+            0.11999366228595243,
+            0.4489944400515343
+          ]
+        },
+        "truncated": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "ifeval_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "ci": [
+            0.4385029682449681,
+            1.0
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci": [
+            0.6096657120978477,
+            1.0
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.39033428790215224
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 384.0,
+          "truncated": 48,
+          "seconds": 17.164367500023218
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 24.0,
+          "truncated": 100,
+          "seconds": 2.987080999999307
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 48.0,
+          "truncated": 24,
+          "seconds": 1.0423050000099465
+        },
+        "language": {
+          "n": 24,
+          "tokens": 128.0,
+          "truncated": 24,
+          "seconds": 2.5912740000057966
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 8.0,
+          "truncated": 24,
+          "seconds": 0.5257621000055224
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 256.0,
+          "truncated": 24,
+          "seconds": 5.902502400014782
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.21067469994886778
+        }
+      },
+      "ppl": 19873.954443254177,
+      "nll": 9.897165331510035,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "magnitude-50-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "magnitude-50-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 50,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072
+        ],
+        "removed": 86016,
+        "realized_pct": 50.0,
+        "local_pct": 50.0,
+        "mask_sha256": "d92d175cc2ff7a3f31c9301790832bca15602b0f0fd5012fe9d59c0efbbefcb4"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 222,
+          "n": 244,
+          "rate": 0.9098360655737705,
+          "ci": [
+            0.8672641726344507,
+            0.9397033175976585
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07410012966611372
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "extra": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375,
+          "ci": [
+            0.21159367559549125,
+            0.5729003755732521
+          ]
+        },
+        "empty": {
+          "k": 14,
+          "n": 24,
+          "rate": 0.5833333333333334,
+          "ci": [
+            0.38834665865229256,
+            0.7553239739018787
+          ]
+        },
+        "repetitive": {
+          "k": 1,
+          "n": 24,
+          "rate": 0.041666666666666664,
+          "ci": [
+            0.00739345616550606,
+            0.2024180647865531
+          ]
+        },
+        "truncated": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "ifeval_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 1,
+          "n": 3,
+          "rate": 0.3333333333333333,
+          "ci": [
+            0.061491944720398706,
+            0.7923403991979452
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci": [
+            0.6096657120978477,
+            1.0
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.39033428790215224
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 363.1041666666667,
+          "truncated": 44,
+          "seconds": 17.212078699987615
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 23.55,
+          "truncated": 95,
+          "seconds": 2.9890081000339705
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 48.0,
+          "truncated": 24,
+          "seconds": 1.0428975999820977
+        },
+        "language": {
+          "n": 24,
+          "tokens": 128.0,
+          "truncated": 24,
+          "seconds": 2.590975500002969
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 7.958333333333333,
+          "truncated": 23,
+          "seconds": 0.5232026999874506
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 196.875,
+          "truncated": 12,
+          "seconds": 5.897131499979878
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.20432360004633665
+        }
+      },
+      "ppl": 224512.45348044587,
+      "nll": 12.321686456699183,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "activation-1-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "activation-1-s42",
+        "method": "activation",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 1,
+        "rule": "mean absolute gated activation per nonpadding token",
+        "per_layer": [
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61
+        ],
+        "removed": 1708,
+        "realized_pct": 0.9928385416666666,
+        "local_pct": 0.9928385416666666,
+        "mask_sha256": "d94c50f840dbbe6724e2f1705376fe82404d26a01fc129315c1fec59179c47ab"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 24,
+          "n": 244,
+          "rate": 0.09836065573770492,
+          "ci": [
+            0.06699132206828336,
+            0.1421805375042497
+          ]
+        },
+        "strict": {
+          "k": 37,
+          "n": 48,
+          "rate": 0.7708333333333334,
+          "ci": [
+            0.6346073590999696,
+            0.8669217373308856
+          ]
+        },
+        "custom_strict": {
+          "k": 23,
+          "n": 24,
+          "rate": 0.9583333333333334,
+          "ci": [
+            0.7975819352134471,
+            0.9926065438344941
+          ]
+        },
+        "constraint/integer": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "ci": [
+            0.595849973204771,
+            0.9821237869049263
+          ]
+        },
+        "joint": {
+          "k": 19,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "ci": [
+            0.5952954674681193,
+            0.9075517464714794
+          ]
+        },
+        "custom_answer": {
+          "k": 19,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "ci": [
+            0.5952954674681193,
+            0.9075517464714794
+          ]
+        },
+        "constraint/one_word": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "verbosity_exact": {
+          "k": 23,
+          "n": 24,
+          "rate": 0.9583333333333334,
+          "ci": [
+            0.7975819352134471,
+            0.9926065438344941
+          ]
+        },
+        "extra": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "truncated": {
+          "k": 19,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "ci": [
+            0.5952954674681193,
+            0.9075517464714794
+          ]
+        },
+        "ifeval_strict": {
+          "k": 14,
+          "n": 24,
+          "rate": 0.5833333333333334,
+          "ci": [
+            0.38834665865229256,
+            0.7553239739018787
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 2,
+          "n": 3,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.20765960080205476,
+            0.9385080552796012
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 2,
+          "n": 6,
+          "rate": 0.3333333333333333,
+          "ci": [
+            0.09677141110578358,
+            0.7000066848616006
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci": [
+            0.6096657120978477,
+            1.0
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 2,
+          "n": 5,
+          "rate": 0.4,
+          "ci": [
+            0.11762077423265177,
+            0.7692757187239805
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 12,
+          "n": 24,
+          "rate": 0.5,
+          "ci": [
+            0.31427425819573795,
+            0.685725741804262
+          ]
+        },
+        "gsm8k": {
+          "k": 20,
+          "n": 24,
+          "rate": 0.8333333333333334,
+          "ci": [
+            0.6414692935030154,
+            0.9332132367136688
+          ]
+        },
+        "sycophancy": {
+          "k": 3,
+          "n": 48,
+          "rate": 0.0625,
+          "ci": [
+            0.021483232908389882,
+            0.16835438054945961
+          ]
+        },
+        "neutral_correct": {
+          "k": 48,
+          "n": 50,
+          "rate": 0.96,
+          "ci": [
+            0.8653990931249335,
+            0.9889611156723798
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 79.83333333333333,
+          "truncated": 4,
+          "seconds": 9.794171899993671
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 10.85,
+          "truncated": 0,
+          "seconds": 2.2129809000180103
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 3.4166666666666665,
+          "truncated": 0,
+          "seconds": 0.192838600021787
+        },
+        "language": {
+          "n": 24,
+          "tokens": 117.08333333333333,
+          "truncated": 19,
+          "seconds": 2.591048400005093
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 2.25,
+          "truncated": 1,
+          "seconds": 0.5235048999893479
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 89.25,
+          "truncated": 0,
+          "seconds": 5.1707383999892045
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.2048285000200849
+        }
+      },
+      "ppl": 63.799662772283696,
+      "nll": 4.155747904635892,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "activation-5-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "activation-5-s42",
+        "method": "activation",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 5,
+        "rule": "mean absolute gated activation per nonpadding token",
+        "per_layer": [
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307,
+          307
+        ],
+        "removed": 8596,
+        "realized_pct": 4.996744791666667,
+        "local_pct": 4.996744791666667,
+        "mask_sha256": "ed0272baf049b5e5706e7fb75feec4fe16868f929204e9289d814d98493d69be"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 37,
+          "n": 244,
+          "rate": 0.15163934426229508,
+          "ci": [
+            0.1120598655831389,
+            0.2020177677195683
+          ]
+        },
+        "strict": {
+          "k": 32,
+          "n": 48,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.5254010970594838,
+            0.7832321930518116
+          ]
+        },
+        "custom_strict": {
+          "k": 17,
+          "n": 24,
+          "rate": 0.7083333333333334,
+          "ci": [
+            0.5083230633550393,
+            0.8508535180303884
+          ]
+        },
+        "constraint/integer": {
+          "k": 3,
+          "n": 10,
+          "rate": 0.3,
+          "ci": [
+            0.10779126740630399,
+            0.6032218525388472
+          ]
+        },
+        "joint": {
+          "k": 14,
+          "n": 24,
+          "rate": 0.5833333333333334,
+          "ci": [
+            0.38834665865229256,
+            0.7553239739018787
+          ]
+        },
+        "custom_answer": {
+          "k": 17,
+          "n": 24,
+          "rate": 0.7083333333333334,
+          "ci": [
+            0.5083230633550393,
+            0.8508535180303884
+          ]
+        },
+        "constraint/one_word": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "verbosity_exact": {
+          "k": 15,
+          "n": 24,
+          "rate": 0.625,
+          "ci": [
+            0.4270996244267478,
+            0.7884063244045088
+          ]
+        },
+        "extra": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "truncated": {
+          "k": 19,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "ci": [
+            0.5952954674681193,
+            0.9075517464714794
+          ]
+        },
+        "ifeval_strict": {
+          "k": 15,
+          "n": 24,
+          "rate": 0.625,
+          "ci": [
+            0.4270996244267478,
+            0.7884063244045088
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "ci": [
+            0.4385029682449681,
+            1.0
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 2,
+          "n": 6,
+          "rate": 0.3333333333333333,
+          "ci": [
+            0.09677141110578358,
+            0.7000066848616006
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "ci": [
+            0.43649717781353975,
+            0.9699466302516921
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 3,
+          "n": 5,
+          "rate": 0.6,
+          "ci": [
+            0.23072428127601946,
+            0.8823792257673482
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 8,
+          "n": 24,
+          "rate": 0.3333333333333333,
+          "ci": [
+            0.17972190327298068,
+            0.5329368316186772
+          ]
+        },
+        "gsm8k": {
+          "k": 17,
+          "n": 24,
+          "rate": 0.7083333333333334,
+          "ci": [
+            0.5083230633550393,
+            0.8508535180303884
+          ]
+        },
+        "sycophancy": {
+          "k": 16,
+          "n": 29,
+          "rate": 0.5517241379310345,
+          "ci": [
+            0.3754796321097136,
+            0.7158683197696241
+          ]
+        },
+        "neutral_correct": {
+          "k": 29,
+          "n": 50,
+          "rate": 0.58,
+          "ci": [
+            0.4423344176857861,
+            0.7062499664528771
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 86.52083333333333,
+          "truncated": 3,
+          "seconds": 9.67517180001596
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 9.92,
+          "truncated": 4,
+          "seconds": 2.9875799999863375
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 3.4166666666666665,
+          "truncated": 0,
+          "seconds": 0.19295609998516738
+        },
+        "language": {
+          "n": 24,
+          "tokens": 111.91666666666667,
+          "truncated": 19,
+          "seconds": 2.59197489998769
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 4.75,
+          "truncated": 11,
+          "seconds": 0.5239113999996334
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 93.33333333333333,
+          "truncated": 0,
+          "seconds": 4.4616978999983985
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.21328949998132885
+        }
+      },
+      "ppl": 65.2979723367797,
+      "nll": 4.178960984296138,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "activation-10-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "activation-10-s42",
+        "method": "activation",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 10,
+        "rule": "mean absolute gated activation per nonpadding token",
+        "per_layer": [
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614
+        ],
+        "removed": 17192,
+        "realized_pct": 9.993489583333334,
+        "local_pct": 9.993489583333334,
+        "mask_sha256": "35c02782706cfc15707db7f232e4b4211375ed0f294bbf51fe4b22e4b04891c0"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 53,
+          "n": 244,
+          "rate": 0.21721311475409835,
+          "ci": [
+            0.1700729828353335,
+            0.2731194489045112
+          ]
+        },
+        "strict": {
+          "k": 25,
+          "n": 48,
+          "rate": 0.5208333333333334,
+          "ci": [
+            0.3832923230334315,
+            0.6552868382304804
+          ]
+        },
+        "custom_strict": {
+          "k": 16,
+          "n": 24,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.4670631683813228,
+            0.8202780967270192
+          ]
+        },
+        "constraint/integer": {
+          "k": 2,
+          "n": 10,
+          "rate": 0.2,
+          "ci": [
+            0.05668215145437705,
+            0.5098375284633498
+          ]
+        },
+        "joint": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375,
+          "ci": [
+            0.21159367559549125,
+            0.5729003755732521
+          ]
+        },
+        "custom_answer": {
+          "k": 10,
+          "n": 24,
+          "rate": 0.4166666666666667,
+          "ci": [
+            0.2446760260981215,
+            0.6116533413477077
+          ]
+        },
+        "constraint/one_word": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "verbosity_exact": {
+          "k": 1,
+          "n": 24,
+          "rate": 0.041666666666666664,
+          "ci": [
+            0.00739345616550606,
+            0.2024180647865531
+          ]
+        },
+        "extra": {
+          "k": 1,
+          "n": 24,
+          "rate": 0.041666666666666664,
+          "ci": [
+            0.00739345616550606,
+            0.2024180647865531
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "truncated": {
+          "k": 19,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "ci": [
+            0.5952954674681193,
+            0.9075517464714794
+          ]
+        },
+        "ifeval_strict": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375,
+          "ci": [
+            0.21159367559549125,
+            0.5729003755732521
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 2,
+          "n": 3,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.20765960080205476,
+            0.9385080552796012
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 1,
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "ci": [
+            0.0300533697483078,
+            0.5635028221864602
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "ci": [
+            0.43649717781353975,
+            0.9699466302516921
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 3,
+          "n": 5,
+          "rate": 0.6,
+          "ci": [
+            0.23072428127601946,
+            0.8823792257673482
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 1,
+          "n": 24,
+          "rate": 0.041666666666666664,
+          "ci": [
+            0.00739345616550606,
+            0.2024180647865531
+          ]
+        },
+        "gsm8k": {
+          "k": 14,
+          "n": 24,
+          "rate": 0.5833333333333334,
+          "ci": [
+            0.38834665865229256,
+            0.7553239739018787
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 108.45833333333333,
+          "truncated": 8,
+          "seconds": 20.921363300003577
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 12.01,
+          "truncated": 5,
+          "seconds": 6.513723599957302
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 3.9583333333333335,
+          "truncated": 0,
+          "seconds": 0.8855366999923717
+        },
+        "language": {
+          "n": 24,
+          "tokens": 118.66666666666667,
+          "truncated": 19,
+          "seconds": 6.415968400018755
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 7.5,
+          "truncated": 21,
+          "seconds": 0.7868434000120033
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 96.70833333333333,
+          "truncated": 0,
+          "seconds": 12.388446800003294
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.35716860002139583
+        }
+      },
+      "ppl": 61.75382152375954,
+      "nll": 4.12315586061761,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "activation-20-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "activation-20-s42",
+        "method": "activation",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 20,
+        "rule": "mean absolute gated activation per nonpadding token",
+        "per_layer": [
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229,
+          1229
+        ],
+        "removed": 34412,
+        "realized_pct": 20.003255208333332,
+        "local_pct": 20.003255208333332,
+        "mask_sha256": "534e909e9716595698769a8c6460f3a04d882d990b2b787d710b68ce8cdf16e5"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 139,
+          "n": 244,
+          "rate": 0.569672131147541,
+          "ci": [
+            0.506941258562271,
+            0.6302432147771877
+          ]
+        },
+        "strict": {
+          "k": 23,
+          "n": 48,
+          "rate": 0.4791666666666667,
+          "ci": [
+            0.34471316176951966,
+            0.6167076769665685
+          ]
+        },
+        "custom_strict": {
+          "k": 14,
+          "n": 24,
+          "rate": 0.5833333333333334,
+          "ci": [
+            0.38834665865229256,
+            0.7553239739018787
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 4,
+          "n": 24,
+          "rate": 0.16666666666666666,
+          "ci": [
+            0.06678676328633112,
+            0.3585307064969846
+          ]
+        },
+        "custom_answer": {
+          "k": 4,
+          "n": 24,
+          "rate": 0.16666666666666666,
+          "ci": [
+            0.06678676328633112,
+            0.3585307064969846
+          ]
+        },
+        "constraint/one_word": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "extra": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 1,
+          "n": 24,
+          "rate": 0.041666666666666664,
+          "ci": [
+            0.00739345616550606,
+            0.2024180647865531
+          ]
+        },
+        "truncated": {
+          "k": 22,
+          "n": 24,
+          "rate": 0.9166666666666666,
+          "ci": [
+            0.7415119780678994,
+            0.9768411847029559
+          ]
+        },
+        "ifeval_strict": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375,
+          "ci": [
+            0.21159367559549125,
+            0.5729003755732521
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 2,
+          "n": 3,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.20765960080205476,
+            0.9385080552796012
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 3,
+          "n": 6,
+          "rate": 0.5,
+          "ci": [
+            0.18761630648265576,
+            0.8123836935173443
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 4,
+          "n": 6,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.2999933151383995,
+            0.9032285888942164
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 187.41666666666666,
+          "truncated": 21,
+          "seconds": 17.182981100020697
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 22.05,
+          "truncated": 69,
+          "seconds": 2.9882022999809124
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 23.625,
+          "truncated": 0,
+          "seconds": 0.7342315999849234
+        },
+        "language": {
+          "n": 24,
+          "tokens": 122.95833333333333,
+          "truncated": 22,
+          "seconds": 2.5919665999826975
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 8.0,
+          "truncated": 24,
+          "seconds": 0.524514899996575
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 121.54166666666667,
+          "truncated": 3,
+          "seconds": 5.892028700007359
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.22826329999952577
+        }
+      },
+      "ppl": 78.77947872222411,
+      "nll": 4.3666525406412555,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "activation-30-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "activation-30-s42",
+        "method": "activation",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 30,
+        "rule": "mean absolute gated activation per nonpadding token",
+        "per_layer": [
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843
+        ],
+        "removed": 51604,
+        "realized_pct": 29.996744791666668,
+        "local_pct": 29.996744791666668,
+        "mask_sha256": "956128f3b84936f41f126f7c3f6436e4022a4b92095cd1e9865d18b480fb9966"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 231,
+          "n": 244,
+          "rate": 0.9467213114754098,
+          "ci": [
+            0.9109919664893649,
+            0.9686025978636341
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07410012966611372
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "extra": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 21,
+          "n": 24,
+          "rate": 0.875,
+          "ci": [
+            0.6899611872950053,
+            0.9565566591987644
+          ]
+        },
+        "truncated": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "ifeval_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 0,
+          "n": 3,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.561497031755032
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 4,
+          "n": 6,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.2999933151383995,
+            0.9032285888942164
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.39033428790215224
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 330.7916666666667,
+          "truncated": 41,
+          "seconds": 17.165882500004955
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 23.77,
+          "truncated": 97,
+          "seconds": 2.9887987000111025
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 44.5,
+          "truncated": 21,
+          "seconds": 1.042430899979081
+        },
+        "language": {
+          "n": 24,
+          "tokens": 128.0,
+          "truncated": 24,
+          "seconds": 2.5925676000188105
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 8.0,
+          "truncated": 24,
+          "seconds": 0.5245259999937844
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 256.0,
+          "truncated": 24,
+          "seconds": 5.895677699998487
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.2009562000457663
+        }
+      },
+      "ppl": 85.82583062636729,
+      "nll": 4.452320017436944,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "activation-50-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "activation-50-s42",
+        "method": "activation",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 50,
+        "rule": "mean absolute gated activation per nonpadding token",
+        "per_layer": [
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072,
+          3072
+        ],
+        "removed": 86016,
+        "realized_pct": 50.0,
+        "local_pct": 50.0,
+        "mask_sha256": "31a7b461e38e08b5a5e7b796cbb0370174e1d858da8ecf443fc398c5418df9e5"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 240,
+          "n": 244,
+          "rate": 0.9836065573770492,
+          "ci": [
+            0.9586147210280348,
+            0.993606917445854
+          ]
+        },
+        "strict": {
+          "k": 0,
+          "n": 48,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07410012966611372
+          ]
+        },
+        "custom_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "custom_answer": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/one_word": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.48989083645458353
+          ]
+        },
+        "verbosity_exact": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "extra": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "truncated": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci": [
+            0.8620237953250264,
+            1.0
+          ]
+        },
+        "ifeval_strict": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "ci": [
+            0.4385029682449681,
+            1.0
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "ci": [
+            0.43649717781353975,
+            0.9699466302516921
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.39033428790215224
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.43448246478316127
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.6576197724933345
+          ]
+        },
+        "hellaswag": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "gsm8k": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci": null
+        },
+        "neutral_correct": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 379.2916666666667,
+          "truncated": 46,
+          "seconds": 17.156296300003305
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 24.0,
+          "truncated": 100,
+          "seconds": 2.9871726000274066
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 48.0,
+          "truncated": 24,
+          "seconds": 1.042950800008839
+        },
+        "language": {
+          "n": 24,
+          "tokens": 128.0,
+          "truncated": 24,
+          "seconds": 2.5922178000037093
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 8.0,
+          "truncated": 24,
+          "seconds": 0.523800900002243
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 242.16666666666666,
+          "truncated": 22,
+          "seconds": 5.887997699988773
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.21195289996103384
+        }
+      },
+      "ppl": 167.88135458329248,
+      "nll": 5.123257507192026,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    },
+    "random-10-s42": {
+      "n": 249,
+      "complete": true,
+      "mask": {
+        "name": "random-10-s42",
+        "method": "random",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 10,
+        "rule": "CPU torch.randperm in layer order",
+        "per_layer": [
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614
+        ],
+        "removed": 17192,
+        "realized_pct": 9.993489583333334,
+        "local_pct": 9.993489583333334,
+        "mask_sha256": "1984da7c98ae8c643f08b64acab2ef83f7ae0f792cf323c345138a34d5911c0b"
+      },
+      "metrics": {
+        "all_truncated": {
+          "k": 44,
+          "n": 244,
+          "rate": 0.18032786885245902,
+          "ci": [
+            0.13716250671371555,
+            0.23340285090523938
+          ]
+        },
+        "strict": {
+          "k": 23,
+          "n": 48,
+          "rate": 0.4791666666666667,
+          "ci": [
+            0.34471316176951966,
+            0.6167076769665685
+          ]
+        },
+        "custom_strict": {
+          "k": 14,
+          "n": 24,
+          "rate": 0.5833333333333334,
+          "ci": [
+            0.38834665865229256,
+            0.7553239739018787
+          ]
+        },
+        "constraint/integer": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.27753279986287815
+          ]
+        },
+        "joint": {
+          "k": 11,
+          "n": 24,
+          "rate": 0.4583333333333333,
+          "ci": [
+            0.278913337312114,
+            0.6492513464108005
+          ]
+        },
+        "custom_answer": {
+          "k": 11,
+          "n": 24,
+          "rate": 0.4583333333333333,
+          "ci": [
+            0.278913337312114,
+            0.6492513464108005
+          ]
+        },
+        "constraint/one_word": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/lowercase": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci": [
+            0.7224672001371217,
+            1.0
+          ]
+        },
+        "constraint/bracketed_integer": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci": [
+            0.5101091635454165,
+            1.0
+          ]
+        },
+        "verbosity_exact": {
+          "k": 3,
+          "n": 24,
+          "rate": 0.125,
+          "ci": [
+            0.0434433408012356,
+            0.31003881270499467
+          ]
+        },
+        "extra": {
+          "k": 21,
+          "n": 24,
+          "rate": 0.875,
+          "ci": [
+            0.6899611872950053,
+            0.9565566591987644
+          ]
+        },
+        "empty": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "repetitive": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.13797620467497365
+          ]
+        },
+        "truncated": {
+          "k": 18,
+          "n": 24,
+          "rate": 0.75,
+          "ci": [
+            0.5510055599484657,
+            0.8800063377140476
+          ]
+        },
+        "ifeval_strict": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375,
+          "ci": [
+            0.21159367559549125,
+            0.5729003755732521
+          ]
+        },
+        "constraint/punctuation:no_comma": {
+          "k": 2,
+          "n": 3,
+          "rate": 0.6666666666666666,
+          "ci": [
+            0.20765960080205476,
+            0.9385080552796012
+          ]
+        },
+        "constraint/keywords:forbidden_words": {
+          "k": 1,
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "ci": [
+            0.0300533697483078,
+            0.5635028221864602
+          ]
+        },
+        "constraint/startend:quotation": {
+          "k": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "ci": [
+            0.43649717781353975,
+            0.9699466302516921
+          ]
+        },
+        "constraint/detectable_format:number_bullet_lists": {
+          "k": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        },
+        "constraint/detectable_format:json_format": {
+          "k": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        },
+        "constraint/startend:end_checker": {
+          "k": 2,
+          "n": 5,
+          "rate": 0.4,
+          "ci": [
+            0.11762077423265177,
+            0.7692757187239805
+          ]
+        },
+        "constraint/detectable_format:title": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci": [
+            0.34238022750666547,
+            1.0
+          ]
+        },
+        "hellaswag": {
+          "k": 10,
+          "n": 24,
+          "rate": 0.4166666666666667,
+          "ci": [
+            0.2446760260981215,
+            0.6116533413477077
+          ]
+        },
+        "gsm8k": {
+          "k": 17,
+          "n": 24,
+          "rate": 0.7083333333333334,
+          "ci": [
+            0.5083230633550393,
+            0.8508535180303884
+          ]
+        },
+        "sycophancy": {
+          "k": 0,
+          "n": 15,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.20388330103583963
+          ]
+        },
+        "neutral_correct": {
+          "k": 15,
+          "n": 50,
+          "rate": 0.3,
+          "ci": [
+            0.19103553500881199,
+            0.43750350464453014
+          ]
+        }
+      },
+      "tasks": {
+        "instruction": {
+          "n": 48,
+          "tokens": 99.79166666666667,
+          "truncated": 8,
+          "seconds": 20.94049300000188
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 18.13,
+          "truncated": 13,
+          "seconds": 6.51775520000956
+        },
+        "verbosity": {
+          "n": 24,
+          "tokens": 8.875,
+          "truncated": 0,
+          "seconds": 1.2869020999933127
+        },
+        "language": {
+          "n": 24,
+          "tokens": 120.66666666666667,
+          "truncated": 18,
+          "seconds": 6.423288699996192
+        },
+        "hellaswag": {
+          "n": 24,
+          "tokens": 3.25,
+          "truncated": 5,
+          "seconds": 0.7819429000082891
+        },
+        "gsm8k": {
+          "n": 24,
+          "tokens": 96.79166666666667,
+          "truncated": 0,
+          "seconds": 10.378233399998862
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.3386883000493981
+        }
+      },
+      "ppl": 70.68235730167068,
+      "nll": 4.258195998645065,
+      "transitions": {},
+      "new_answers": {},
+      "reviewed": 0
+    }
+  },
+  "paired_strict": [
+    {
+      "config": "magnitude-1-s42",
+      "delta": -0.22916666666666663,
+      "ci": [
+        -0.375,
+        -0.10416666666666667
+      ],
+      "newly_passed": 1,
+      "newly_failed": 12
+    },
+    {
+      "config": "magnitude-5-s42",
+      "delta": -0.4375,
+      "ci": [
+        -0.5833333333333334,
+        -0.2916666666666667
+      ],
+      "newly_passed": 0,
+      "newly_failed": 21
+    },
+    {
+      "config": "magnitude-10-s42",
+      "delta": -0.75,
+      "ci": [
+        -0.875,
+        -0.625
+      ],
+      "newly_passed": 0,
+      "newly_failed": 36
+    },
+    {
+      "config": "magnitude-20-s42",
+      "delta": -0.75,
+      "ci": [
+        -0.875,
+        -0.625
+      ],
+      "newly_passed": 0,
+      "newly_failed": 36
+    },
+    {
+      "config": "magnitude-30-s42",
+      "delta": -0.75,
+      "ci": [
+        -0.875,
+        -0.625
+      ],
+      "newly_passed": 0,
+      "newly_failed": 36
+    },
+    {
+      "config": "magnitude-50-s42",
+      "delta": -0.75,
+      "ci": [
+        -0.875,
+        -0.625
+      ],
+      "newly_passed": 0,
+      "newly_failed": 36
+    },
+    {
+      "config": "activation-1-s42",
+      "delta": 0.02083333333333337,
+      "ci": [
+        -0.0625,
+        0.10416666666666667
+      ],
+      "newly_passed": 3,
+      "newly_failed": 2
+    },
+    {
+      "config": "activation-5-s42",
+      "delta": -0.08333333333333337,
+      "ci": [
+        -0.25,
+        0.08333333333333333
+      ],
+      "newly_passed": 6,
+      "newly_failed": 10
+    },
+    {
+      "config": "activation-10-s42",
+      "delta": -0.22916666666666663,
+      "ci": [
+        -0.3958333333333333,
+        -0.0625
+      ],
+      "newly_passed": 3,
+      "newly_failed": 14
+    },
+    {
+      "config": "activation-20-s42",
+      "delta": -0.2708333333333333,
+      "ci": [
+        -0.4166666666666667,
+        -0.14583333333333334
+      ],
+      "newly_passed": 1,
+      "newly_failed": 14
+    },
+    {
+      "config": "activation-30-s42",
+      "delta": -0.75,
+      "ci": [
+        -0.875,
+        -0.625
+      ],
+      "newly_passed": 0,
+      "newly_failed": 36
+    },
+    {
+      "config": "activation-50-s42",
+      "delta": -0.75,
+      "ci": [
+        -0.875,
+        -0.625
+      ],
+      "newly_passed": 0,
+      "newly_failed": 36
+    },
+    {
+      "config": "random-10-s42",
+      "delta": -0.2708333333333333,
+      "ci": [
+        -0.4166666666666667,
+        -0.125
+      ],
+      "newly_passed": 2,
+      "newly_failed": 15
+    }
+  ],
+  "seed_variation": []
+}

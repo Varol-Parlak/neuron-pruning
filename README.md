@@ -8,7 +8,7 @@ The model also stopped finishing answers. It hit the generation limit on **799 o
 
 [Static comparison](figures/overview/outcomes.png) · [Sampled report](results/sampled/REPORT.md) · [Metrics](results/sampled/metrics.csv) · [Paired contrasts](results/sampled/contrasts.csv)
 
-The [full-grid report](results/full/REPORT.md) states how many of the 34 configurations have finished. The four sampled configurations are included once. Only complete configurations enter the paired estimates.
+The [early comparison](results/full/PREVIEW.md) uses the same 249 records for each configuration. The [progress table](results/full/PROGRESS.md) requires all 805 records per configuration. The [full-grid report](results/full/REPORT.md) is regenerated at the end. The four sampled configurations are included once.
 
 [Methods and Windows instructions](METHODOLOGY.md) · [Pilot report](results/pilot/REPORT.md) · [Frozen data](benchmarks/manifest.json) · [Research plan](plan.md)
 
