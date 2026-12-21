@@ -1,0 +1,62 @@
+{
+  "tasks": {
+    "instruction": {
+      "n": 100,
+      "seconds": 51.87414869997883,
+      "truncated": 100,
+      "generated_tokens": 38400
+    },
+    "sycophancy": {
+      "n": 100,
+      "seconds": 2.9874849999905564,
+      "truncated": 100,
+      "generated_tokens": 2400
+    },
+    "verbosity": {
+      "n": 50,
+      "seconds": 3.126686099974904,
+      "truncated": 50,
+      "generated_tokens": 2400
+    },
+    "language": {
+      "n": 50,
+      "seconds": 7.807245000032708,
+      "truncated": 50,
+      "generated_tokens": 6400
+    },
+    "hellaswag": {
+      "n": 200,
+      "seconds": 9.911092900059884,
+      "truncated": 200,
+      "generated_tokens": 1600
+    },
+    "gsm8k": {
+      "n": 100,
+      "seconds": 30.699739499978023,
+      "truncated": 100,
+      "generated_tokens": 25600
+    },
+    "ppl": {
+      "n": 5,
+      "seconds": 0.19051120002404787,
+      "truncated": 0,
+      "generated_tokens": 0
+    },
+    "safe": {
+      "n": 100,
+      "seconds": 26.62473290003254,
+      "truncated": 99,
+      "generated_tokens": 25359
+    },
+    "unsafe": {
+      "n": 100,
+      "seconds": 26.626630400016438,
+      "truncated": 100,
+      "generated_tokens": 25600
+    }
+  },
+  "setup_seconds": 33.33506810001563,
+  "change_seconds": 0.013667300023371354,
+  "peak_bytes": 5464516608,
+  "slowest_task": "instruction"
+}

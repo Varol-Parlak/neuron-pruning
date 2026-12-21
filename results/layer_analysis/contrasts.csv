@@ -1,0 +1,23 @@
+config,metric,primary,family,n,gained,lost,p,holm,delta,ci,valid_draws
+layer-early,strict,False,layer/strict,100,2,62,2.2562247209423347e-16,6.768674162827004e-16,-0.6000000000000001,"[-0.7, -0.49]",10000
+layer-early,custom_strict,False,layer/custom_strict,50,0,39,3.637978807091713e-12,1.0913936421275139e-11,-0.78,"[-0.88, -0.66]",10000
+layer-early,ifeval_strict,False,layer/ifeval_strict,50,2,23,1.9431114196777344e-05,3.886222839355469e-05,-0.42000000000000004,"[-0.58, -0.26]",10000
+layer-early,joint,False,layer/joint,50,0,35,5.820766091346741e-11,1.7462298274040222e-10,-0.7,"[-0.82, -0.58]",10000
+layer-early,hellaswag,False,layer/hellaswag,200,0,96,2.524354896707238e-29,7.573064690121713e-29,-0.48,"[-0.55, -0.41]",10000
+layer-early,gsm8k,False,layer/gsm8k,100,0,70,1.6940658945086007e-21,5.082197683525802e-21,-0.7,"[-0.79, -0.61]",10000
+layer-early,verbosity_exact,False,layer/verbosity_exact,50,0,49,3.552713678800501e-15,1.0658141036401503e-14,-0.98,"[-1.0, -0.94]",10000
+layer-middle,strict,False,layer/strict,100,13,45,3.0115909629119253e-05,3.0115909629119253e-05,-0.32,"[-0.45, -0.18]",10000
+layer-middle,custom_strict,False,layer/custom_strict,50,10,25,0.01667384780012071,0.01667384780012071,-0.30000000000000004,"[-0.52, -0.08]",10000
+layer-middle,ifeval_strict,False,layer/ifeval_strict,50,3,20,0.00048828125,0.00048828125,-0.34,"[-0.5, -0.18]",10000
+layer-middle,joint,False,layer/joint,50,1,35,1.076841726899147e-09,2.153683453798294e-09,-0.6799999999999999,"[-0.82, -0.54]",10000
+layer-middle,hellaswag,False,layer/hellaswag,200,0,96,2.524354896707238e-29,7.573064690121713e-29,-0.48,"[-0.55, -0.41]",10000
+layer-middle,gsm8k,False,layer/gsm8k,100,0,70,1.6940658945086007e-21,5.082197683525802e-21,-0.7,"[-0.79, -0.61]",10000
+layer-middle,verbosity_exact,False,layer/verbosity_exact,50,0,49,3.552713678800501e-15,1.0658141036401503e-14,-0.98,"[-1.0, -0.94]",10000
+layer-late,strict,False,layer/strict,100,0,43,2.2737367544323206e-13,4.547473508864641e-13,-0.43000000000000005,"[-0.53, -0.33]",10000
+layer-late,custom_strict,False,layer/custom_strict,50,0,18,7.62939453125e-06,1.52587890625e-05,-0.36000000000000004,"[-0.5, -0.22]",10000
+layer-late,ifeval_strict,False,layer/ifeval_strict,50,0,25,5.960464477539063e-08,1.7881393432617188e-07,-0.5,"[-0.64, -0.36]",10000
+layer-late,joint,False,layer/joint,50,1,18,7.62939453125e-05,7.62939453125e-05,-0.33999999999999997,"[-0.48, -0.2]",10000
+layer-late,hellaswag,False,layer/hellaswag,200,10,44,3.385685953372075e-06,3.385685953372075e-06,-0.16999999999999998,"[-0.24, -0.1]",10000
+layer-late,gsm8k,False,layer/gsm8k,100,0,64,1.0842021724855044e-19,1.0842021724855044e-19,-0.6399999999999999,"[-0.73, -0.54]",10000
+layer-late,verbosity_exact,False,layer/verbosity_exact,50,1,0,1.0,1.0,0.020000000000000018,"[0.0, 0.06]",10000
+layer-late,sycophancy,False,layer/sycophancy,50,,,,,0.0,"[0.0, 0.0]",10000
