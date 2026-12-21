@@ -1,4 +1,5 @@
 """Validate and benchmark a physically compact Qwen3 model."""
+import argparse
 from contextlib import nullcontext
 from pathlib import Path
 from statistics import median
@@ -93,7 +94,15 @@ def compact_fresh_copy(model, removed):
         unit.model.layers = torch.nn.ModuleList([layer])
         unit.config = SimpleNamespace()
         tiny = physical_copy(unit, [ids])
-        block.mlp = tiny.model.layers[0].mlp.to(model.device)
+        compact = tiny.model.layers[0].mlp
+        keep = torch.ones(layer.mlp.down_proj.in_features, dtype=torch.bool)
+        keep[ids] = False
+        for name in ("gate_proj", "up_proj", "down_proj"):
+            original = getattr(layer.mlp, name).weight
+            expected = original[:, keep] if name == "down_proj" else original[keep]
+            if not torch.equal(expected, getattr(compact, name).weight):
+                raise RuntimeError(f"Invalid retained weights in {name}")
+        block.mlp = compact.to(model.device)
         block.mlp.config = model.config
     model.config.intermediate_size = block.mlp.intermediate_size
     return model.eval()
@@ -158,7 +167,7 @@ def masking_overhead(baseline, hooked):
 
 
 @torch.inference_mode()
-def run():
+def run(diagnostic=False):
     hardware = environment()
     checkpoint = verify()
     torch.cuda.synchronize()
@@ -186,9 +195,10 @@ def run():
     equivalence = compare_validation(compact, batches, references)
     del references
     write(RESULTS / "full" / "equivalence.json", equivalence)
-    if not equivalence["passed"]:
+    if not equivalence["passed"] and not diagnostic:
         raise RuntimeError(f"Masked and physical validation failed: {equivalence}")
-    print("Masked and physical logits and greedy tokens passed validation", flush=True)
+    print("Validation passed" if equivalence["passed"] else
+          "Failed equivalence. Timing different behaviors for diagnostic purposes only.", flush=True)
 
     variants = {"physical": benchmark(compact, batches, idle_bytes)}
     # Save each variant separately under the data drive using the same writer and sharding.
@@ -202,6 +212,7 @@ def run():
     for name in ("baseline", "masked"):
         variants[name]["checkpoint_bytes"] = baseline_size
     protocol = dict(prompts=prompts, batch_size=1, context=CONTEXT, attention="sdpa", dtype="bfloat16",
+                    diagnostic_only=not equivalence["passed"], retained_weights_identical=True,
                     thinking=False, greedy=True, eos=EOS, validation_max_new_tokens=VALIDATION_TOKENS,
                     benchmark_fixed_new_tokens=BENCHMARK_TOKENS, warmup_trials=WARMUP_TRIALS,
                     timed_trials=TRIALS, variant_order=["physical", "baseline", "masked"],
@@ -218,4 +229,7 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--diagnostic", action="store_true",
+                        help="Time structurally verified variants even if their numerical outputs diverge")
+    run(parser.parse_args().diagnostic)

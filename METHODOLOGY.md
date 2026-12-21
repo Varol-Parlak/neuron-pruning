@@ -100,3 +100,9 @@ The efficiency test makes a compact copy on CPU and removes aligned rows and col
 ### Scope
 
 The custom tasks use repeated arithmetic templates. The sycophancy and brevity probes cover arithmetic only. HellaSwag exact-letter scoring includes instruction errors, and long answers can be penalized by truncation. The small held-out corpus gives a local language-modeling diagnostic. This suite cannot establish broad intelligence, general safety, absence of rare failures or an optimal pruning ratio. No held-out answer or safety judgment contributes to ranking.
+
+## Interpreting the physical benchmark
+
+The initial BF16 equivalence check failed on both control prompts. The ordinary efficiency command stops before timing on this failure. The complete workflow passes `--diagnostic` to check each retained row and column exactly and record fixed-workload timing even when numerical agreement fails. The original tolerances stay fixed. In that case diagnostic_only is true and the measured runtime cannot be used as a speedup claim for identical behavior.
+
+For a study already in progress, the private .work/full-run.log records batch progress when output is redirected there. The local finalization script waits for the specified process, resumes incomplete inference, audits the full export, runs physical diagnostics and refreshes the report. Its optional CommitResults switch commits the full results, layer analysis and full figures locally.

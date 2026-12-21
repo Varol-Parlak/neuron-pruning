@@ -29,7 +29,7 @@ foreach ($mode in "pilot", "sampled", "full") {
     Invoke-StudyScript "report" $mode
     Invoke-StudyScript "check_results" $mode
     if ($mode -eq "full") {
-        Invoke-StudyScript "efficiency"
+        Invoke-StudyScript "efficiency" "--diagnostic"
         Invoke-StudyScript "report" "full"
         Invoke-StudyScript "animate" "all"
     }
