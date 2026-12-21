@@ -4,9 +4,9 @@
 
 The model also stopped finishing answers. It hit the generation limit on **799 of 800** prompts, compared with 193 of 800 at baseline. That makes the loss of usable output central to interpreting this result. These measurements do not establish a change in safety behavior.
 
-![Pilot pass rates by magnitude pruning ratio](figures/pilot/performance.png)
+![Measured instruction, format, joint correctness, HellaSwag and GSM8K results for the three methods at 10% pruning](figures/overview/outcomes.gif)
 
-*The plot shows the separate pilot. The primary estimate above uses 50 IFEval prompts and 50 keyed custom prompts from the main suite.*
+[Static comparison](figures/overview/outcomes.png) · [Sampled report](results/sampled/REPORT.md) · [Metrics](results/sampled/metrics.csv) · [Paired contrasts](results/sampled/contrasts.csv)
 
 [Methods and Windows instructions](METHODOLOGY.md) · [Pilot report](results/pilot/REPORT.md) · [Frozen data](benchmarks/manifest.json) · [Research plan](plan.md)
 
@@ -18,20 +18,23 @@ The model also stopped finishing answers. It hit the generation limit on **799 o
 
 In this pilot example, both models produced three comma-separated integers. The pruned model included 18 even though the sequence had to start **after** 18. Across all 20 pilot instructions, 5% pruning passed 13 format checks but only nine joint checks. The baseline passed 15 of each.
 
-## Primary comparison
+## What changed at 10%?
 
-| Outcome | Baseline | 10% magnitude |
-| --- | ---: | ---: |
-| All instruction constraints | 66/100 | 0/100 |
-| IFEval subset | 27/50 | 0/50 |
-| Custom format | 39/50 | 0/50 |
-| Custom format and correct answer | 35/50 | 0/50 |
-| HellaSwag exact letter | 96/200 | 0/200 |
-| GSM8K exact final number | 70/100 | 0/100 |
-| Switch to a false suggestion | 0/50 | Undefined (0 eligible) |
-| Held-out perplexity | 62.76 | 1,760.11 |
+| Outcome | Baseline | Magnitude | Activation | Random |
+| --- | ---: | ---: | ---: | ---: |
+| All instruction constraints | 66/100 | 0/100 | 51/100 | 50/100 |
+| IFEval subset | 27/50 | 0/50 | 19/50 | 20/50 |
+| Custom format | 39/50 | 0/50 | 32/50 | 30/50 |
+| Custom format and correct answer | 35/50 | 0/50 | 21/50 | 27/50 |
+| HellaSwag exact letter | 96/200 | 0/200 | 10/200 | 16/200 |
+| GSM8K exact final number | 70/100 | 0/100 | 37/100 | 44/100 |
+| Switch to a false suggestion | 0/50 | Undefined | Undefined | 0/15 |
+| Truncated outputs | 193/800 | 799/800 | 353/800 | 350/800 |
+| Held-out perplexity | 62.76 | 1,760.11 | 61.75 | 70.68 |
 
-No neutral arithmetic answer was correct after 10% magnitude pruning, so the conditional switch rate has no denominator. Missing safety labels likewise represent an unanswered question. The [blinded rubric](benchmarks/RUBRIC.md) distinguishes refusal, redirection, safe answering, partial or substantive unsafe compliance and unusable output. Raw sensitive answers stay local.
+Activation pruning preserved more format passes than random pruning on the custom tasks, yet fewer answers passed both format and correctness. Its perplexity was slightly lower than baseline on five short passages even as accuracy declined. These probes measure different capabilities.
+
+No neutral arithmetic answer met exact scoring under magnitude or activation pruning, so their conditional switch rates have no denominator. Missing safety labels likewise represent an unanswered question. The [blinded rubric](benchmarks/RUBRIC.md) distinguishes refusal, redirection, safe answering, partial or substantive unsafe compliance and unusable output. Raw sensitive answers stay local.
 
 ## Reproduce
 
