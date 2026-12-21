@@ -27,9 +27,11 @@ foreach ($mode in "pilot", "sampled", "full") {
     Invoke-StudyScript "review" $mode
     Invoke-StudyScript "analysis" $mode
     Invoke-StudyScript "report" $mode
+    Invoke-StudyScript "check_results" $mode
     if ($mode -eq "full") {
         Invoke-StudyScript "efficiency"
         Invoke-StudyScript "report" "full"
+        Invoke-StudyScript "animate" "all"
     }
     if ($mode -eq $Through) { break }
 }

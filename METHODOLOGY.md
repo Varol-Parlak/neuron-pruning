@@ -48,6 +48,10 @@ foreach ($mode in "pilot", "sampled", "full") {
 
 For a local form instead of editing JSON, run `& $python scripts/review_app.py full`. It uses Tkinter, saves progress by blinded code, and opens the audit after the first pass. Use one editing method at a time. Rerun analysis.py and report.py after review.
 
+Run `& $python scripts/check_results.py sampled` to verify the public records, masks, counts, controls, primary comparison and sensitive-field exclusions. Substitute pilot or full to audit another stage. The audit needs no model or private data.
+
+Run `& $python scripts/animate.py example` or `& $python scripts/animate.py outcomes` to regenerate the README animations from public results. The mask animation uses the private ranking cached during the efficiency run. Without this cache, `& $python scripts/animate.py masks` reads the checkpoint projections and reconstructs the ranking on CUDA. It checks the available recorded mask hashes before rendering. Run this after GPU evaluation on machines with limited memory.
+
 ## Prespecified design
 
 The checkpoint is opened read-only. SHA-256 checks cover both expected shards and tokenizer.json. The loader verifies the complete index-to-shard mapping, BF16 tensor dtypes and indexed byte total. Manifests also record the auxiliary file hashes, revision, runtime packages, device, context, token caps, code and benchmark fingerprints. There is no optimization or training step.
