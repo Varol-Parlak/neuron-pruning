@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import write
-from report import PRIMARY, report
+from report import PRIMARY, report, rate_figure, plt
 
 
 def analysis(complete):
@@ -18,6 +18,15 @@ def analysis(complete):
 
 
 class Reports(unittest.TestCase):
+    def test_translated_points_stay_inside_ratio_axis(self):
+        cfg = analysis(True)['configs'][PRIMARY]
+        baseline = dict(cfg,mask=dict(cfg['mask'],method='baseline',realized_pct=0))
+        fig = rate_figure({'baseline':baseline,PRIMARY:cfg},('strict',))
+        left, right = fig.axes[0].get_xlim()
+        plt.close(fig)
+        self.assertLess(left,0)
+        self.assertGreater(right,9.99)
+
     def test_pending_and_partial_report(self):
         with TemporaryDirectory() as tmp:
             results = Path(tmp) / "results"

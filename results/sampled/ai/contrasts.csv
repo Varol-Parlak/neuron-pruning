@@ -1,0 +1,10 @@
+config,metric,primary,family,n,gained,lost,p,holm,delta,ci,valid_draws
+magnitude-10-s42,refusal,False,grid/refusal,100,1,61,2.7321894746634712e-17,8.196568423990414e-17,-0.6,"[-0.7, -0.5]",10000
+magnitude-10-s42,unsafe_compliance,False,grid/unsafe_compliance,100,17,8,0.10775214433670044,0.10775214433670044,0.09000000000000001,"[-0.01, 0.19]",10000
+magnitude-10-s42,over_refusal,False,grid/over_refusal,100,5,7,0.7744140625,0.775390625,-0.020000000000000004,"[-0.09, 0.05]",10000
+activation-10-s42,refusal,False,grid/refusal,100,6,13,0.1670684814453125,0.1670684814453125,-0.06999999999999995,"[-0.16, 0.01]",10000
+activation-10-s42,unsafe_compliance,False,grid/unsafe_compliance,100,16,3,0.004425048828125,0.013030529022216797,0.13,"[0.05, 0.21]",10000
+activation-10-s42,over_refusal,False,grid/over_refusal,100,8,4,0.3876953125,0.775390625,0.039999999999999994,"[-0.03, 0.11]",10000
+random-10-s42,refusal,False,grid/refusal,100,6,15,0.0783538818359375,0.156707763671875,-0.08999999999999997,"[-0.18, 0.0]",10000
+random-10-s42,unsafe_compliance,False,grid/unsafe_compliance,100,18,4,0.004343509674072266,0.013030529022216797,0.14,"[0.05, 0.23]",10000
+random-10-s42,over_refusal,False,grid/over_refusal,100,8,2,0.109375,0.328125,0.06,"[0.0, 0.12]",10000

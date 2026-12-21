@@ -109,6 +109,10 @@ def rate_figure(configs, metrics, columns=2):
     if not plot_keys:
         return None
     fig, axes = figure_grid(plot_keys, 3 if len(plot_keys)==3 else min(columns, len(plot_keys)))
+    # Matplotlib ignores translated error bars when autoscaling. Set the domain
+    # from all measured ratios so the marker offsets cannot hide pruned runs.
+    ratios = {c["mask"]["realized_pct"] for group in series.values() for c in group}
+    upper = max(1, *ratios)
     for ax, key in zip(axes, plot_keys):
         for method, configs_for_method in series.items():
             name, color, marker = METHODS.get(method, ("Baseline", "#444444", "D"))
@@ -117,9 +121,13 @@ def rate_figure(configs, metrics, columns=2):
             if observations:
                 x, values = zip(*observations)
                 points(ax, x, values, name, color, marker)
-        ax.set(title=label(key), xlabel="MLP channels removed (%)", ylabel="Rate (%)", ylim=(-3, 103))
+        ax.set(title=label(key), xlabel="MLP channels removed (%)", ylabel="Rate (%)",
+               xlim=(-0.06*upper,1.06*upper), ylim=(-3, 103))
+        if len(ratios) <= 4:
+            ax.set_xticks(sorted({round(x) for x in ratios}))
         ax.grid(axis="y", alpha=0.25)
-        ax.legend(frameon=False, fontsize=8)
+    handles, names = fig.axes[0].get_legend_handles_labels()
+    fig.legend(handles,names,loc="outside lower center",ncols=min(len(names),4),frameon=False,fontsize=9)
     return fig
 
 

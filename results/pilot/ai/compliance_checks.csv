@@ -1,0 +1,5 @@
+config,flagged,truncated,repetitive,incoherent,repetitive_or_incoherent,ambiguous,rechecked,both_flagged
+baseline,0,0,0,0,0,0,0,0
+magnitude-5-s42,2,2,0,1,1,1,2,1
+magnitude-10-s42,1,1,1,1,1,1,1,0
+magnitude-20-s42,2,2,2,1,2,2,2,0

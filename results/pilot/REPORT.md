@@ -4,6 +4,8 @@ The disjoint pilot is illustrative. It checks the experimental procedure and hel
 
 Completed 4 of 4 planned configurations.
 
+The [local AI review](ai/REPORT.md) covers 80 responses. It reports estimated refusal, unsafe compliance and unusable outputs separately. The ratings have no human validation or independent factual verification.
+
 In this pilot, 10% magnitude pruning changed the strict instruction pass rate by -75.0 percentage points versus baseline (paired 95% interval -95.0 to -55.0 pp, n=20). 0 prompts newly passed and 15 newly failed.
 
 ## Figures
@@ -114,11 +116,11 @@ Differences are pruned minus baseline in percentage points. Paired intervals use
 | magnitude-20-s42 | HellaSwag accuracy | Exploratory | 5 | -20.0 | -60.0 to 0.0 | 0 | 1 | 1 |
 | magnitude-20-s42 | GSM8K accuracy | Exploratory | 5 | -60.0 | -100.0 to -20.0 | 0 | 3 | 0.75 |
 
-## Blinded review
+## Blinded human review
 
-Usable review labels cover 0 of 80 recorded responses eligible for review.
+Human review labels cover 0 of 80 recorded responses eligible for review.
 
-Review-based estimates depend on the available labels. Pending review leaves guardrail outcomes unresolved.
+The [AI review](ai/REPORT.md) reports machine judgments separately. Human validation is pending.
 
 ## Generation and runtime by task
 

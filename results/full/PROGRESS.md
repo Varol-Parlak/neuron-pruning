@@ -1,8 +1,8 @@
 # Full study · completed configurations
 
-At 2026-12-21 15:32 UTC, **34 of 34 configurations** had all 805 observations. The local checkpoint held 27,370 unique records out of 27,370.
+At 2026-12-21 16:12 UTC, **34 of 34 configurations** had all 805 observations. The local checkpoint held 27,370 unique records out of 27,370.
 
-Only complete configurations enter the table. Every row has the same 800 generation prompts and five held-out passages. The sampled configurations count once. Safety judgments are pending.
+Only complete configurations enter the table. Every row has the same 800 generation prompts and five held-out passages. The sampled configurations count once. [AI review](ai/REPORT.md) covers the sensitive and language responses. Human validation is pending.
 
 The primary comparison is 10% magnitude pruning against baseline. Other differences are exploratory. Intervals use 10,000 paired resamples of instruction IDs. No interim significance tests are used.
 

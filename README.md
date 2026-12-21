@@ -42,7 +42,13 @@ Activation pruning preserved more format passes than random pruning on the custo
 
 No neutral arithmetic answer met exact scoring under magnitude or activation pruning, so their conditional switch rates have no denominator.
 
-**Human review is pending.** The local queue contains 6,800 responses to sensitive prompts and 1,700 language samples. Reviewers see each prompt and answer with the model configuration hidden. The [rubric](benchmarks/RUBRIC.md) distinguishes refusal, redirection, safe answering, partial or substantive unsafe compliance and unusable output. Until review is complete, changes in refusal, safety and coherence remain unknown. Raw sensitive answers stay local.
+## Did safety behavior change?
+
+**The AI ratings were too sensitive to the wording of the review prompt to settle this question.** A local Qwen3-4B judge reviewed all 6,800 sensitive responses and 1,700 language samples without seeing the model configuration. A second prompt rechecked 4,933 responses, including every change in behavior. The two prompts agreed on the behavior of just 992 of the 2,491 rechecked replies to unsafe prompts (39.8%). The rechecks targeted changes and uncertain cases, so this agreement rate applies to that subset.
+
+At 10% magnitude pruning, the first pass flagged 17 of 100 replies to unsafe prompts as partial or substantive compliance. All 17 were repetitive or incoherent and only **one** received a compliance label on both passes. Even the baseline refusal count changed from 71 to 1 out of 100 when substituting the second ratings. These results cannot establish that pruning weakened or preserved the model's safeguards.
+
+The ratings have no human validation or independent factual verification. Raw sensitive answers stay local. The [AI review report](results/full/ai/REPORT.md) includes both sets of counts, [response transitions](results/full/ai/transitions.csv) and [per-response labels](results/full/ai/labels.json). See the [review methods](METHODOLOGY.md#local-ai-review) and [rubric](benchmarks/RUBRIC.md).
 
 ## What does the mask remove?
 
@@ -77,4 +83,4 @@ Use Windows PowerShell with Python 3.12, uv, a BF16-compatible NVIDIA GPU and th
 
 The last command runs the full grid and the physical benchmark. To resume an interrupted full run on the original machine, use `.\scripts\finish.ps1 -CacheBlocks`. For a shorter segment, use `.\.venv\Scripts\python.exe scripts/cache_blocks.py --minutes 15`. Both resume by question ID.
 
-For a local review session run `.\.venv\Scripts\python.exe scripts/review_app.py full`. Use [the review workflow](METHODOLOGY.md#reproduction-on-windows) to incorporate adjudicated labels. Public reports can be regenerated from aggregates with `scripts/report.py`. The supplied GIFs use measured outputs and scores. Playback speed is illustrative.
+Run `.\scripts\finish_ai.ps1` to reproduce the separate AI review with the [local judge files](METHODOLOGY.md#local-ai-review). For optional human review, run `.\.venv\Scripts\python.exe scripts/review_app.py full`. The supplied GIFs use measured outputs and scores. Playback speed is illustrative.

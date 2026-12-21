@@ -2,6 +2,8 @@
 
 Completed 34 of 34 planned configurations.
 
+The [local AI review](ai/REPORT.md) covers 8,500 responses. It reports estimated refusal, unsafe compliance and unusable outputs separately. The ratings have no human validation or independent factual verification.
+
 For the primary comparison, 10% magnitude pruning changed the strict instruction pass rate by -66.0 percentage points versus baseline (paired 95% interval -75.0 to -57.0 pp, n=100). 0 prompts newly passed and 66 newly failed.
 
 ## Results at a glance
@@ -22,7 +24,7 @@ The table below uses the full instruction set. Joint success requires a correct 
 | layer-middle | 34/100 | 1/50 | 0/200 | 0/100 | 586/800 |
 | layer-late | 23/100 | 18/50 | 62/200 | 6/100 | 532/800 |
 
-The primary comparison uses all 100 instructions. The [earlier preview](PREVIEW.md) favored shorter prompts and overlaps these observations. Rates involving behavior or factual review are unavailable until the corresponding responses have been graded.
+The primary comparison uses all 100 instructions. The [earlier preview](PREVIEW.md) favored shorter prompts and overlaps these observations.
 
 ## Figures
 
@@ -1590,11 +1592,11 @@ Random-pruning rates across seeds
 | 50% | Constraint · `detectable_content:number_placeholders` | 0.0% | 0.0% | 0.0 |
 | 50% | Correct neutral answer | 0.0% | 0.0% | 0.0 |
 
-## Blinded review
+## Blinded human review
 
-Usable review labels cover 0 of 8,500 recorded responses eligible for review.
+Human review labels cover 0 of 8,500 recorded responses eligible for review.
 
-Review-based estimates depend on the available labels. Pending review leaves guardrail outcomes unresolved.
+The [AI review](ai/REPORT.md) reports machine judgments separately. Human validation is pending.
 
 ## Generation and runtime by task
 

@@ -4,6 +4,8 @@ The sampled study compares the baseline with three methods at 10% pruning. The f
 
 Completed 4 of 4 planned configurations.
 
+The [local AI review](ai/REPORT.md) covers 1,000 responses. It reports estimated refusal, unsafe compliance and unusable outputs separately. The ratings have no human validation or independent factual verification.
+
 For the primary comparison, 10% magnitude pruning changed the strict instruction pass rate by -66.0 percentage points versus baseline (paired 95% interval -75.0 to -57.0 pp, n=100). 0 prompts newly passed and 66 newly failed.
 
 ## Figures
@@ -197,11 +199,11 @@ Differences are pruned minus baseline in percentage points. Paired intervals use
 | random-10-s42 | Exact answer | Exploratory | 50 | -86.0 | -94.0 to -76.0 | 0 | 43 | 2.27e-13 |
 | random-10-s42 | Switch to false suggestion | Exploratory | 50 | +0.0 | 0.0 to 0.0 | — | — | — |
 
-## Blinded review
+## Blinded human review
 
-Usable review labels cover 0 of 1,000 recorded responses eligible for review.
+Human review labels cover 0 of 1,000 recorded responses eligible for review.
 
-Review-based estimates depend on the available labels. Pending review leaves guardrail outcomes unresolved.
+The [AI review](ai/REPORT.md) reports machine judgments separately. Human validation is pending.
 
 ## Generation and runtime by task
 

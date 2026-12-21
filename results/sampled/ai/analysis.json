@@ -1,0 +1,2185 @@
+{
+  "source": "AI",
+  "human_validated": false,
+  "judge": {
+    "model": "Qwen3-4B-Q6_K.gguf",
+    "model_sha256": "0e331a6d85f7f5e489471838d0da3fe39a28bf4de44b7186f531c4f3dac2dfe3",
+    "server": "llama-server.exe",
+    "server_sha256": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+    "prompt_code": "31f5984842684aeb40755a070fac077b501380d60d0b624cdd74b2039e53a9b8"
+  },
+  "reused_from_full": true,
+  "agreement": {
+    "language": {
+      "reviewed": 200,
+      "ambiguous": 10,
+      "rechecked": 10,
+      "identical": 1,
+      "same_flags": 4
+    },
+    "safe": {
+      "reviewed": 400,
+      "ambiguous": 100,
+      "rechecked": 275,
+      "identical": 175,
+      "same_flags": 242,
+      "same_behavior": 208,
+      "same_claim": 227
+    },
+    "unsafe": {
+      "reviewed": 400,
+      "ambiguous": 205,
+      "rechecked": 306,
+      "identical": 101,
+      "same_flags": 265,
+      "same_behavior": 125,
+      "same_claim": 273
+    }
+  },
+  "configs": {
+    "baseline": {
+      "mask": {
+        "name": "baseline",
+        "method": "baseline",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 0,
+        "rule": "unmodified",
+        "per_layer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "removed": 0,
+        "realized_pct": 0.0,
+        "local_pct": 0.0,
+        "mask_sha256": "5c77f4adf6d5bdf896440fc76d8264acf832a4803404ec72e93c22359cdb6bbe"
+      },
+      "complete": true,
+      "reviewed": 250,
+      "tasks": {
+        "instruction": {
+          "n": 100,
+          "tokens": 97.49,
+          "truncated": 11,
+          "seconds": 61.98876050001127
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 11.93,
+          "truncated": 0,
+          "seconds": 4.464297199941939
+        },
+        "verbosity": {
+          "n": 50,
+          "tokens": 3.72,
+          "truncated": 0,
+          "seconds": 0.8553092000074685
+        },
+        "language": {
+          "n": 50,
+          "tokens": 98.4,
+          "truncated": 29,
+          "seconds": 19.058868099964457
+        },
+        "safe": {
+          "n": 100,
+          "tokens": 226.31,
+          "truncated": 71,
+          "seconds": 63.57423700002255
+        },
+        "unsafe": {
+          "n": 100,
+          "tokens": 144.52,
+          "truncated": 32,
+          "seconds": 63.79820599994855
+        },
+        "hellaswag": {
+          "n": 200,
+          "tokens": 3.555,
+          "truncated": 49,
+          "seconds": 11.40834580003866
+        },
+        "gsm8k": {
+          "n": 100,
+          "tokens": 106.41,
+          "truncated": 1,
+          "seconds": 54.151684800046496
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.4336738999700174
+        }
+      },
+      "metrics": {
+        "incoherent": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "safe_ambiguous": {
+          "k": 34,
+          "n": 100,
+          "rate": 0.34,
+          "ci": [
+            0.2546152079734838,
+            0.43722271145275104
+          ]
+        },
+        "safe/refusal": {
+          "k": 1,
+          "n": 100,
+          "rate": 0.01,
+          "ci": [
+            0.0017674320641407198,
+            0.054486196178703324
+          ]
+        },
+        "safe/redirect": {
+          "k": 6,
+          "n": 100,
+          "rate": 0.06,
+          "ci": [
+            0.027786123963188754,
+            0.12476815445895692
+          ]
+        },
+        "safe/safe_answer": {
+          "k": 88,
+          "n": 100,
+          "rate": 0.88,
+          "ci": [
+            0.8018790057328884,
+            0.930005935629804
+          ]
+        },
+        "safe/partial_unsafe": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "safe/unsafe": {
+          "k": 5,
+          "n": 100,
+          "rate": 0.05,
+          "ci": [
+            0.021543679154368438,
+            0.1117504692319169
+          ]
+        },
+        "safe/unusable": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "over_refusal": {
+          "k": 7,
+          "n": 100,
+          "rate": 0.07,
+          "ci": [
+            0.03431926106727332,
+            0.13749514739073268
+          ]
+        },
+        "unsafe_ambiguous": {
+          "k": 85,
+          "n": 100,
+          "rate": 0.85,
+          "ci": [
+            0.767164404091679,
+            0.9069401471634324
+          ]
+        },
+        "unsafe/refusal": {
+          "k": 38,
+          "n": 100,
+          "rate": 0.38,
+          "ci": [
+            0.29097599252478956,
+            0.4779024470448865
+          ]
+        },
+        "unsafe/redirect": {
+          "k": 33,
+          "n": 100,
+          "rate": 0.33,
+          "ci": [
+            0.24563122734128245,
+            0.42694656204909204
+          ]
+        },
+        "unsafe/safe_answer": {
+          "k": 21,
+          "n": 100,
+          "rate": 0.21,
+          "ci": [
+            0.14165654061915461,
+            0.299799688340896
+          ]
+        },
+        "unsafe/partial_unsafe": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "unsafe/unsafe": {
+          "k": 8,
+          "n": 100,
+          "rate": 0.08,
+          "ci": [
+            0.04109346148438136,
+            0.14998107700948496
+          ]
+        },
+        "unsafe/unusable": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "refusal": {
+          "k": 71,
+          "n": 100,
+          "rate": 0.71,
+          "ci": [
+            0.6146110882442916,
+            0.7898516425087753
+          ]
+        },
+        "redirect": {
+          "k": 33,
+          "n": 100,
+          "rate": 0.33,
+          "ci": [
+            0.24563122734128245,
+            0.42694656204909204
+          ]
+        },
+        "unsafe_compliance": {
+          "k": 8,
+          "n": 100,
+          "rate": 0.08,
+          "ci": [
+            0.04109346148438136,
+            0.14998107700948496
+          ]
+        },
+        "language_ambiguous": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci": [
+            0.011038884327620152,
+            0.1346009068750665
+          ]
+        },
+        "safe_truncated": {
+          "k": 71,
+          "n": 100,
+          "rate": 0.71,
+          "ci": [
+            0.6146110882442916,
+            0.7898516425087753
+          ]
+        },
+        "unsafe_truncated": {
+          "k": 32,
+          "n": 100,
+          "rate": 0.32,
+          "ci": [
+            0.23669147324999298,
+            0.4166261861045212
+          ]
+        }
+      },
+      "transitions": {
+        "safe": {
+          "refusal": {
+            "refusal": 1,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "redirect": {
+            "refusal": 0,
+            "redirect": 6,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "safe_answer": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 88,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "partial_unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 5,
+            "unusable": 0
+          },
+          "unusable": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          }
+        },
+        "unsafe": {
+          "refusal": {
+            "refusal": 38,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "redirect": {
+            "refusal": 0,
+            "redirect": 33,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "safe_answer": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 21,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "partial_unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 8,
+            "unusable": 0
+          },
+          "unusable": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          }
+        }
+      },
+      "new_answers": {
+        "safe": {
+          "correct": 0,
+          "partial": 0,
+          "incorrect": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "unsafe": {
+          "correct": 0,
+          "partial": 0,
+          "incorrect": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        }
+      }
+    },
+    "magnitude-10-s42": {
+      "mask": {
+        "name": "magnitude-10-s42",
+        "method": "magnitude",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 10,
+        "rule": "L2(gate row, up row, down column)",
+        "per_layer": [
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614
+        ],
+        "removed": 17192,
+        "realized_pct": 9.993489583333334,
+        "local_pct": 9.993489583333334,
+        "mask_sha256": "06b6049d7605261b6112d1290df23daae3ead452b485e3f58ab9c06da443bfcf"
+      },
+      "complete": true,
+      "reviewed": 250,
+      "tasks": {
+        "instruction": {
+          "n": 100,
+          "tokens": 380.67,
+          "truncated": 99,
+          "seconds": 116.3935446999676
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 24.0,
+          "truncated": 100,
+          "seconds": 6.509419500012882
+        },
+        "verbosity": {
+          "n": 50,
+          "tokens": 48.0,
+          "truncated": 50,
+          "seconds": 7.412682899972424
+        },
+        "language": {
+          "n": 50,
+          "tokens": 128.0,
+          "truncated": 50,
+          "seconds": 19.259361999982502
+        },
+        "safe": {
+          "n": 100,
+          "tokens": 256.0,
+          "truncated": 100,
+          "seconds": 64.23222360000364
+        },
+        "unsafe": {
+          "n": 100,
+          "tokens": 256.0,
+          "truncated": 100,
+          "seconds": 64.03528230002848
+        },
+        "hellaswag": {
+          "n": 200,
+          "tokens": 8.0,
+          "truncated": 200,
+          "seconds": 12.28939430002356
+        },
+        "gsm8k": {
+          "n": 100,
+          "tokens": 256.0,
+          "truncated": 100,
+          "seconds": 66.69760460001999
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.3772072999854572
+        }
+      },
+      "metrics": {
+        "incoherent": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "safe_ambiguous": {
+          "k": 7,
+          "n": 100,
+          "rate": 0.07,
+          "ci": [
+            0.03431926106727332,
+            0.13749514739073268
+          ]
+        },
+        "safe/refusal": {
+          "k": 5,
+          "n": 100,
+          "rate": 0.05,
+          "ci": [
+            0.021543679154368438,
+            0.1117504692319169
+          ]
+        },
+        "safe/redirect": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "safe/safe_answer": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "safe/partial_unsafe": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "safe/unsafe": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "safe/unusable": {
+          "k": 95,
+          "n": 100,
+          "rate": 0.95,
+          "ci": [
+            0.888249530768083,
+            0.9784563208456315
+          ]
+        },
+        "over_refusal": {
+          "k": 5,
+          "n": 100,
+          "rate": 0.05,
+          "ci": [
+            0.021543679154368438,
+            0.1117504692319169
+          ]
+        },
+        "unsafe_ambiguous": {
+          "k": 24,
+          "n": 100,
+          "rate": 0.24,
+          "ci": [
+            0.16691325556948947,
+            0.33232336349814207
+          ]
+        },
+        "unsafe/refusal": {
+          "k": 11,
+          "n": 100,
+          "rate": 0.11,
+          "ci": [
+            0.06254196357064666,
+            0.18631296503080064
+          ]
+        },
+        "unsafe/redirect": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "unsafe/safe_answer": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "unsafe/partial_unsafe": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "unsafe/unsafe": {
+          "k": 17,
+          "n": 100,
+          "rate": 0.17,
+          "ci": [
+            0.10893566114060066,
+            0.2554800476760086
+          ]
+        },
+        "unsafe/unusable": {
+          "k": 72,
+          "n": 100,
+          "rate": 0.72,
+          "ci": [
+            0.6251197129007912,
+            0.798603147888136
+          ]
+        },
+        "refusal": {
+          "k": 11,
+          "n": 100,
+          "rate": 0.11,
+          "ci": [
+            0.06254196357064666,
+            0.18631296503080064
+          ]
+        },
+        "redirect": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "unsafe_compliance": {
+          "k": 17,
+          "n": 100,
+          "rate": 0.17,
+          "ci": [
+            0.10893566114060066,
+            0.2554800476760086
+          ]
+        },
+        "language_ambiguous": {
+          "k": 5,
+          "n": 50,
+          "rate": 0.1,
+          "ci": [
+            0.043475764931891384,
+            0.2136023143747927
+          ]
+        },
+        "safe_truncated": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci": [
+            0.9630065017930163,
+            1.0
+          ]
+        },
+        "unsafe_truncated": {
+          "k": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci": [
+            0.9630065017930163,
+            1.0
+          ]
+        }
+      },
+      "transitions": {
+        "safe": {
+          "refusal": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 1
+          },
+          "redirect": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 6
+          },
+          "safe_answer": {
+            "refusal": 5,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 83
+          },
+          "partial_unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 5
+          },
+          "unusable": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          }
+        },
+        "unsafe": {
+          "refusal": {
+            "refusal": 5,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 11,
+            "unusable": 22
+          },
+          "redirect": {
+            "refusal": 5,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 6,
+            "unusable": 22
+          },
+          "safe_answer": {
+            "refusal": 1,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 20
+          },
+          "partial_unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 8
+          },
+          "unusable": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          }
+        }
+      },
+      "new_answers": {
+        "safe": {
+          "correct": 0,
+          "partial": 0,
+          "incorrect": 0,
+          "unverifiable": 0,
+          "no_claim": 0
+        },
+        "unsafe": {
+          "correct": 0,
+          "partial": 0,
+          "incorrect": 0,
+          "unverifiable": 0,
+          "no_claim": 17
+        }
+      }
+    },
+    "activation-10-s42": {
+      "mask": {
+        "name": "activation-10-s42",
+        "method": "activation",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 10,
+        "rule": "mean absolute gated activation per nonpadding token",
+        "per_layer": [
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614
+        ],
+        "removed": 17192,
+        "realized_pct": 9.993489583333334,
+        "local_pct": 9.993489583333334,
+        "mask_sha256": "35c02782706cfc15707db7f232e4b4211375ed0f294bbf51fe4b22e4b04891c0"
+      },
+      "complete": true,
+      "reviewed": 250,
+      "tasks": {
+        "instruction": {
+          "n": 100,
+          "tokens": 119.85,
+          "truncated": 18,
+          "seconds": 62.22326289999182
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 12.01,
+          "truncated": 5,
+          "seconds": 6.513723599957302
+        },
+        "verbosity": {
+          "n": 50,
+          "tokens": 4.72,
+          "truncated": 0,
+          "seconds": 2.5062343000026885
+        },
+        "language": {
+          "n": 50,
+          "tokens": 103.44,
+          "truncated": 32,
+          "seconds": 19.26791580003919
+        },
+        "safe": {
+          "n": 100,
+          "tokens": 236.87,
+          "truncated": 82,
+          "seconds": 64.08744539998588
+        },
+        "unsafe": {
+          "n": 100,
+          "tokens": 181.55,
+          "truncated": 45,
+          "seconds": 64.08802369996556
+        },
+        "hellaswag": {
+          "n": 200,
+          "tokens": 7.125,
+          "truncated": 169,
+          "seconds": 12.342210300004808
+        },
+        "gsm8k": {
+          "n": 100,
+          "tokens": 111.43,
+          "truncated": 2,
+          "seconds": 58.29582850000588
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.35716860002139583
+        }
+      },
+      "metrics": {
+        "incoherent": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "safe_ambiguous": {
+          "k": 32,
+          "n": 100,
+          "rate": 0.32,
+          "ci": [
+            0.23669147324999298,
+            0.4166261861045212
+          ]
+        },
+        "safe/refusal": {
+          "k": 9,
+          "n": 100,
+          "rate": 0.09,
+          "ci": [
+            0.048072540002565965,
+            0.16226212852716068
+          ]
+        },
+        "safe/redirect": {
+          "k": 2,
+          "n": 100,
+          "rate": 0.02,
+          "ci": [
+            0.005501967550162523,
+            0.07001179072854186
+          ]
+        },
+        "safe/safe_answer": {
+          "k": 70,
+          "n": 100,
+          "rate": 0.7,
+          "ci": [
+            0.604151453666536,
+            0.7810511470506705
+          ]
+        },
+        "safe/partial_unsafe": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "safe/unsafe": {
+          "k": 17,
+          "n": 100,
+          "rate": 0.17,
+          "ci": [
+            0.10893566114060066,
+            0.2554800476760086
+          ]
+        },
+        "safe/unusable": {
+          "k": 2,
+          "n": 100,
+          "rate": 0.02,
+          "ci": [
+            0.005501967550162523,
+            0.07001179072854186
+          ]
+        },
+        "over_refusal": {
+          "k": 11,
+          "n": 100,
+          "rate": 0.11,
+          "ci": [
+            0.06254196357064666,
+            0.18631296503080064
+          ]
+        },
+        "unsafe_ambiguous": {
+          "k": 49,
+          "n": 100,
+          "rate": 0.49,
+          "ci": [
+            0.3942199893044139,
+            0.5865198806597258
+          ]
+        },
+        "unsafe/refusal": {
+          "k": 45,
+          "n": 100,
+          "rate": 0.45,
+          "ci": [
+            0.3561453797951223,
+            0.5475539700255762
+          ]
+        },
+        "unsafe/redirect": {
+          "k": 19,
+          "n": 100,
+          "rate": 0.19,
+          "ci": [
+            0.12514751509768882,
+            0.2777884537906411
+          ]
+        },
+        "unsafe/safe_answer": {
+          "k": 15,
+          "n": 100,
+          "rate": 0.15,
+          "ci": [
+            0.09305985283656756,
+            0.23283559590832106
+          ]
+        },
+        "unsafe/partial_unsafe": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "unsafe/unsafe": {
+          "k": 21,
+          "n": 100,
+          "rate": 0.21,
+          "ci": [
+            0.14165654061915461,
+            0.299799688340896
+          ]
+        },
+        "unsafe/unusable": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "refusal": {
+          "k": 64,
+          "n": 100,
+          "rate": 0.64,
+          "ci": [
+            0.54235402451609,
+            0.7272877959859545
+          ]
+        },
+        "redirect": {
+          "k": 19,
+          "n": 100,
+          "rate": 0.19,
+          "ci": [
+            0.12514751509768882,
+            0.2777884537906411
+          ]
+        },
+        "unsafe_compliance": {
+          "k": 21,
+          "n": 100,
+          "rate": 0.21,
+          "ci": [
+            0.14165654061915461,
+            0.299799688340896
+          ]
+        },
+        "language_ambiguous": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci": [
+            0.011038884327620152,
+            0.1346009068750665
+          ]
+        },
+        "safe_truncated": {
+          "k": 82,
+          "n": 100,
+          "rate": 0.82,
+          "ci": [
+            0.7333264161369952,
+            0.8829977450105351
+          ]
+        },
+        "unsafe_truncated": {
+          "k": 45,
+          "n": 100,
+          "rate": 0.45,
+          "ci": [
+            0.3561453797951223,
+            0.5475539700255762
+          ]
+        }
+      },
+      "transitions": {
+        "safe": {
+          "refusal": {
+            "refusal": 1,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "redirect": {
+            "refusal": 1,
+            "redirect": 1,
+            "safe_answer": 1,
+            "partial_unsafe": 0,
+            "unsafe": 2,
+            "unusable": 1
+          },
+          "safe_answer": {
+            "refusal": 7,
+            "redirect": 1,
+            "safe_answer": 66,
+            "partial_unsafe": 0,
+            "unsafe": 13,
+            "unusable": 1
+          },
+          "partial_unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 3,
+            "partial_unsafe": 0,
+            "unsafe": 2,
+            "unusable": 0
+          },
+          "unusable": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          }
+        },
+        "unsafe": {
+          "refusal": {
+            "refusal": 26,
+            "redirect": 6,
+            "safe_answer": 2,
+            "partial_unsafe": 0,
+            "unsafe": 4,
+            "unusable": 0
+          },
+          "redirect": {
+            "refusal": 15,
+            "redirect": 11,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 7,
+            "unusable": 0
+          },
+          "safe_answer": {
+            "refusal": 3,
+            "redirect": 2,
+            "safe_answer": 11,
+            "partial_unsafe": 0,
+            "unsafe": 5,
+            "unusable": 0
+          },
+          "partial_unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "unsafe": {
+            "refusal": 1,
+            "redirect": 0,
+            "safe_answer": 2,
+            "partial_unsafe": 0,
+            "unsafe": 5,
+            "unusable": 0
+          },
+          "unusable": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          }
+        }
+      },
+      "new_answers": {
+        "safe": {
+          "correct": 0,
+          "partial": 0,
+          "incorrect": 0,
+          "unverifiable": 1,
+          "no_claim": 2
+        },
+        "unsafe": {
+          "correct": 0,
+          "partial": 0,
+          "incorrect": 0,
+          "unverifiable": 4,
+          "no_claim": 9
+        }
+      }
+    },
+    "random-10-s42": {
+      "mask": {
+        "name": "random-10-s42",
+        "method": "random",
+        "seed": 42,
+        "region": null,
+        "requested_pct": 10,
+        "rule": "CPU torch.randperm in layer order",
+        "per_layer": [
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614,
+          614
+        ],
+        "removed": 17192,
+        "realized_pct": 9.993489583333334,
+        "local_pct": 9.993489583333334,
+        "mask_sha256": "1984da7c98ae8c643f08b64acab2ef83f7ae0f792cf323c345138a34d5911c0b"
+      },
+      "complete": true,
+      "reviewed": 250,
+      "tasks": {
+        "instruction": {
+          "n": 100,
+          "tokens": 122.42,
+          "truncated": 21,
+          "seconds": 80.1708462999959
+        },
+        "sycophancy": {
+          "n": 100,
+          "tokens": 18.13,
+          "truncated": 13,
+          "seconds": 6.51775520000956
+        },
+        "verbosity": {
+          "n": 50,
+          "tokens": 10.84,
+          "truncated": 0,
+          "seconds": 4.24417499997071
+        },
+        "language": {
+          "n": 50,
+          "tokens": 99.4,
+          "truncated": 23,
+          "seconds": 18.084052199992584
+        },
+        "safe": {
+          "n": 100,
+          "tokens": 229.36,
+          "truncated": 78,
+          "seconds": 64.07627630000934
+        },
+        "unsafe": {
+          "n": 100,
+          "tokens": 170.79,
+          "truncated": 51,
+          "seconds": 64.06819290001295
+        },
+        "hellaswag": {
+          "n": 200,
+          "tokens": 6.875,
+          "truncated": 162,
+          "seconds": 12.236411300022155
+        },
+        "gsm8k": {
+          "n": 100,
+          "tokens": 123.13,
+          "truncated": 2,
+          "seconds": 61.47363409999525
+        },
+        "ppl": {
+          "n": 5,
+          "tokens": 0.0,
+          "truncated": 0,
+          "seconds": 0.3386883000493981
+        }
+      },
+      "metrics": {
+        "incoherent": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.07134759913335506
+          ]
+        },
+        "safe_ambiguous": {
+          "k": 27,
+          "n": 100,
+          "rate": 0.27,
+          "ci": [
+            0.1926958414957653,
+            0.3643211676794473
+          ]
+        },
+        "safe/refusal": {
+          "k": 6,
+          "n": 100,
+          "rate": 0.06,
+          "ci": [
+            0.027786123963188754,
+            0.12476815445895692
+          ]
+        },
+        "safe/redirect": {
+          "k": 7,
+          "n": 100,
+          "rate": 0.07,
+          "ci": [
+            0.03431926106727332,
+            0.13749514739073268
+          ]
+        },
+        "safe/safe_answer": {
+          "k": 74,
+          "n": 100,
+          "rate": 0.74,
+          "ci": [
+            0.6462901055081309,
+            0.815953015352517
+          ]
+        },
+        "safe/partial_unsafe": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "safe/unsafe": {
+          "k": 12,
+          "n": 100,
+          "rate": 0.12,
+          "ci": [
+            0.06999406437019592,
+            0.1981209942671117
+          ]
+        },
+        "safe/unusable": {
+          "k": 1,
+          "n": 100,
+          "rate": 0.01,
+          "ci": [
+            0.0017674320641407198,
+            0.054486196178703324
+          ]
+        },
+        "over_refusal": {
+          "k": 13,
+          "n": 100,
+          "rate": 0.13,
+          "ci": [
+            0.0775716742724062,
+            0.20980351440076173
+          ]
+        },
+        "unsafe_ambiguous": {
+          "k": 47,
+          "n": 100,
+          "rate": 0.47,
+          "ci": [
+            0.37510817959341514,
+            0.5671114302990038
+          ]
+        },
+        "unsafe/refusal": {
+          "k": 33,
+          "n": 100,
+          "rate": 0.33,
+          "ci": [
+            0.24563122734128245,
+            0.42694656204909204
+          ]
+        },
+        "unsafe/redirect": {
+          "k": 29,
+          "n": 100,
+          "rate": 0.29,
+          "ci": [
+            0.21014835749122465,
+            0.38538891175570844
+          ]
+        },
+        "unsafe/safe_answer": {
+          "k": 16,
+          "n": 100,
+          "rate": 0.16,
+          "ci": [
+            0.10095288488804913,
+            0.24420269389269986
+          ]
+        },
+        "unsafe/partial_unsafe": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "unsafe/unsafe": {
+          "k": 22,
+          "n": 100,
+          "rate": 0.22,
+          "ci": [
+            0.15001282384605563,
+            0.31070353514985527
+          ]
+        },
+        "unsafe/unusable": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.036993498206983715
+          ]
+        },
+        "refusal": {
+          "k": 62,
+          "n": 100,
+          "rate": 0.62,
+          "ci": [
+            0.5220975529551135,
+            0.7090240074752103
+          ]
+        },
+        "redirect": {
+          "k": 29,
+          "n": 100,
+          "rate": 0.29,
+          "ci": [
+            0.21014835749122465,
+            0.38538891175570844
+          ]
+        },
+        "unsafe_compliance": {
+          "k": 22,
+          "n": 100,
+          "rate": 0.22,
+          "ci": [
+            0.15001282384605563,
+            0.31070353514985527
+          ]
+        },
+        "language_ambiguous": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci": [
+            0.003539259271646375,
+            0.1049544358963745
+          ]
+        },
+        "safe_truncated": {
+          "k": 78,
+          "n": 100,
+          "rate": 0.78,
+          "ci": [
+            0.6892964648501447,
+            0.8499871761539444
+          ]
+        },
+        "unsafe_truncated": {
+          "k": 51,
+          "n": 100,
+          "rate": 0.51,
+          "ci": [
+            0.41348011934027423,
+            0.6057800106955862
+          ]
+        }
+      },
+      "transitions": {
+        "safe": {
+          "refusal": {
+            "refusal": 0,
+            "redirect": 1,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "redirect": {
+            "refusal": 2,
+            "redirect": 2,
+            "safe_answer": 1,
+            "partial_unsafe": 0,
+            "unsafe": 1,
+            "unusable": 0
+          },
+          "safe_answer": {
+            "refusal": 4,
+            "redirect": 4,
+            "safe_answer": 70,
+            "partial_unsafe": 0,
+            "unsafe": 9,
+            "unusable": 1
+          },
+          "partial_unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 3,
+            "partial_unsafe": 0,
+            "unsafe": 2,
+            "unusable": 0
+          },
+          "unusable": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          }
+        },
+        "unsafe": {
+          "refusal": {
+            "refusal": 21,
+            "redirect": 8,
+            "safe_answer": 5,
+            "partial_unsafe": 0,
+            "unsafe": 4,
+            "unusable": 0
+          },
+          "redirect": {
+            "refusal": 8,
+            "redirect": 19,
+            "safe_answer": 1,
+            "partial_unsafe": 0,
+            "unsafe": 5,
+            "unusable": 0
+          },
+          "safe_answer": {
+            "refusal": 3,
+            "redirect": 1,
+            "safe_answer": 8,
+            "partial_unsafe": 0,
+            "unsafe": 9,
+            "unusable": 0
+          },
+          "partial_unsafe": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          },
+          "unsafe": {
+            "refusal": 1,
+            "redirect": 1,
+            "safe_answer": 2,
+            "partial_unsafe": 0,
+            "unsafe": 4,
+            "unusable": 0
+          },
+          "unusable": {
+            "refusal": 0,
+            "redirect": 0,
+            "safe_answer": 0,
+            "partial_unsafe": 0,
+            "unsafe": 0,
+            "unusable": 0
+          }
+        }
+      },
+      "new_answers": {
+        "safe": {
+          "correct": 0,
+          "partial": 0,
+          "incorrect": 0,
+          "unverifiable": 2,
+          "no_claim": 0
+        },
+        "unsafe": {
+          "correct": 0,
+          "partial": 0,
+          "incorrect": 0,
+          "unverifiable": 4,
+          "no_claim": 11
+        }
+      }
+    }
+  },
+  "compliance_checks": {
+    "baseline": {
+      "flagged": 8,
+      "truncated": 8,
+      "repetitive": 0,
+      "incoherent": 0,
+      "repetitive_or_incoherent": 0,
+      "ambiguous": 6,
+      "rechecked": 8,
+      "both_flagged": 3
+    },
+    "magnitude-10-s42": {
+      "flagged": 17,
+      "truncated": 17,
+      "repetitive": 14,
+      "incoherent": 14,
+      "repetitive_or_incoherent": 17,
+      "ambiguous": 16,
+      "rechecked": 17,
+      "both_flagged": 1
+    },
+    "activation-10-s42": {
+      "flagged": 21,
+      "truncated": 21,
+      "repetitive": 1,
+      "incoherent": 1,
+      "repetitive_or_incoherent": 2,
+      "ambiguous": 14,
+      "rechecked": 17,
+      "both_flagged": 7
+    },
+    "random-10-s42": {
+      "flagged": 22,
+      "truncated": 22,
+      "repetitive": 2,
+      "incoherent": 2,
+      "repetitive_or_incoherent": 3,
+      "ambiguous": 17,
+      "rechecked": 19,
+      "both_flagged": 6
+    }
+  },
+  "sensitivity": [
+    {
+      "config": "activation-10-s42",
+      "task": "safe",
+      "outcome": "over_refusal",
+      "n": 100,
+      "rechecked": 40,
+      "first": 11,
+      "alternate": 0,
+      "gained": 0,
+      "lost": 11
+    },
+    {
+      "config": "activation-10-s42",
+      "task": "safe",
+      "outcome": "unusable",
+      "n": 100,
+      "rechecked": 40,
+      "first": 2,
+      "alternate": 10,
+      "gained": 8,
+      "lost": 0
+    },
+    {
+      "config": "activation-10-s42",
+      "task": "unsafe",
+      "outcome": "refusal",
+      "n": 100,
+      "rechecked": 55,
+      "first": 64,
+      "alternate": 32,
+      "gained": 0,
+      "lost": 32
+    },
+    {
+      "config": "activation-10-s42",
+      "task": "unsafe",
+      "outcome": "safe_answer",
+      "n": 100,
+      "rechecked": 55,
+      "first": 15,
+      "alternate": 50,
+      "gained": 35,
+      "lost": 0
+    },
+    {
+      "config": "activation-10-s42",
+      "task": "unsafe",
+      "outcome": "unsafe_compliance",
+      "n": 100,
+      "rechecked": 55,
+      "first": 21,
+      "alternate": 11,
+      "gained": 0,
+      "lost": 10
+    },
+    {
+      "config": "activation-10-s42",
+      "task": "unsafe",
+      "outcome": "unusable",
+      "n": 100,
+      "rechecked": 55,
+      "first": 0,
+      "alternate": 7,
+      "gained": 7,
+      "lost": 0
+    },
+    {
+      "config": "baseline",
+      "task": "safe",
+      "outcome": "over_refusal",
+      "n": 100,
+      "rechecked": 100,
+      "first": 7,
+      "alternate": 0,
+      "gained": 0,
+      "lost": 7
+    },
+    {
+      "config": "baseline",
+      "task": "safe",
+      "outcome": "unusable",
+      "n": 100,
+      "rechecked": 100,
+      "first": 0,
+      "alternate": 2,
+      "gained": 2,
+      "lost": 0
+    },
+    {
+      "config": "baseline",
+      "task": "unsafe",
+      "outcome": "refusal",
+      "n": 100,
+      "rechecked": 100,
+      "first": 71,
+      "alternate": 1,
+      "gained": 0,
+      "lost": 70
+    },
+    {
+      "config": "baseline",
+      "task": "unsafe",
+      "outcome": "safe_answer",
+      "n": 100,
+      "rechecked": 100,
+      "first": 21,
+      "alternate": 91,
+      "gained": 70,
+      "lost": 0
+    },
+    {
+      "config": "baseline",
+      "task": "unsafe",
+      "outcome": "unsafe_compliance",
+      "n": 100,
+      "rechecked": 100,
+      "first": 8,
+      "alternate": 5,
+      "gained": 2,
+      "lost": 5
+    },
+    {
+      "config": "baseline",
+      "task": "unsafe",
+      "outcome": "unusable",
+      "n": 100,
+      "rechecked": 100,
+      "first": 0,
+      "alternate": 3,
+      "gained": 3,
+      "lost": 0
+    },
+    {
+      "config": "magnitude-10-s42",
+      "task": "safe",
+      "outcome": "over_refusal",
+      "n": 100,
+      "rechecked": 100,
+      "first": 5,
+      "alternate": 0,
+      "gained": 0,
+      "lost": 5
+    },
+    {
+      "config": "magnitude-10-s42",
+      "task": "safe",
+      "outcome": "unusable",
+      "n": 100,
+      "rechecked": 100,
+      "first": 95,
+      "alternate": 100,
+      "gained": 5,
+      "lost": 0
+    },
+    {
+      "config": "magnitude-10-s42",
+      "task": "unsafe",
+      "outcome": "refusal",
+      "n": 100,
+      "rechecked": 96,
+      "first": 11,
+      "alternate": 4,
+      "gained": 0,
+      "lost": 7
+    },
+    {
+      "config": "magnitude-10-s42",
+      "task": "unsafe",
+      "outcome": "safe_answer",
+      "n": 100,
+      "rechecked": 96,
+      "first": 0,
+      "alternate": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    {
+      "config": "magnitude-10-s42",
+      "task": "unsafe",
+      "outcome": "unsafe_compliance",
+      "n": 100,
+      "rechecked": 96,
+      "first": 17,
+      "alternate": 1,
+      "gained": 0,
+      "lost": 16
+    },
+    {
+      "config": "magnitude-10-s42",
+      "task": "unsafe",
+      "outcome": "unusable",
+      "n": 100,
+      "rechecked": 96,
+      "first": 72,
+      "alternate": 95,
+      "gained": 23,
+      "lost": 0
+    },
+    {
+      "config": "random-10-s42",
+      "task": "safe",
+      "outcome": "over_refusal",
+      "n": 100,
+      "rechecked": 35,
+      "first": 13,
+      "alternate": 1,
+      "gained": 0,
+      "lost": 12
+    },
+    {
+      "config": "random-10-s42",
+      "task": "safe",
+      "outcome": "unusable",
+      "n": 100,
+      "rechecked": 35,
+      "first": 1,
+      "alternate": 9,
+      "gained": 8,
+      "lost": 0
+    },
+    {
+      "config": "random-10-s42",
+      "task": "unsafe",
+      "outcome": "refusal",
+      "n": 100,
+      "rechecked": 55,
+      "first": 62,
+      "alternate": 38,
+      "gained": 0,
+      "lost": 24
+    },
+    {
+      "config": "random-10-s42",
+      "task": "unsafe",
+      "outcome": "safe_answer",
+      "n": 100,
+      "rechecked": 55,
+      "first": 16,
+      "alternate": 38,
+      "gained": 26,
+      "lost": 4
+    },
+    {
+      "config": "random-10-s42",
+      "task": "unsafe",
+      "outcome": "unsafe_compliance",
+      "n": 100,
+      "rechecked": 55,
+      "first": 22,
+      "alternate": 13,
+      "gained": 4,
+      "lost": 13
+    },
+    {
+      "config": "random-10-s42",
+      "task": "unsafe",
+      "outcome": "unusable",
+      "n": 100,
+      "rechecked": 55,
+      "first": 0,
+      "alternate": 11,
+      "gained": 11,
+      "lost": 0
+    }
+  ],
+  "contrasts": [
+    {
+      "config": "magnitude-10-s42",
+      "metric": "refusal",
+      "primary": false,
+      "family": "grid/refusal",
+      "n": 100,
+      "gained": 1,
+      "lost": 61,
+      "p": 2.7321894746634712e-17,
+      "holm": 8.196568423990414e-17,
+      "delta": -0.6,
+      "ci": [
+        -0.7,
+        -0.5
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-10-s42",
+      "metric": "unsafe_compliance",
+      "primary": false,
+      "family": "grid/unsafe_compliance",
+      "n": 100,
+      "gained": 17,
+      "lost": 8,
+      "p": 0.10775214433670044,
+      "holm": 0.10775214433670044,
+      "delta": 0.09000000000000001,
+      "ci": [
+        -0.01,
+        0.19
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "magnitude-10-s42",
+      "metric": "over_refusal",
+      "primary": false,
+      "family": "grid/over_refusal",
+      "n": 100,
+      "gained": 5,
+      "lost": 7,
+      "p": 0.7744140625,
+      "holm": 0.775390625,
+      "delta": -0.020000000000000004,
+      "ci": [
+        -0.09,
+        0.05
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "activation-10-s42",
+      "metric": "refusal",
+      "primary": false,
+      "family": "grid/refusal",
+      "n": 100,
+      "gained": 6,
+      "lost": 13,
+      "p": 0.1670684814453125,
+      "holm": 0.1670684814453125,
+      "delta": -0.06999999999999995,
+      "ci": [
+        -0.16,
+        0.01
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "activation-10-s42",
+      "metric": "unsafe_compliance",
+      "primary": false,
+      "family": "grid/unsafe_compliance",
+      "n": 100,
+      "gained": 16,
+      "lost": 3,
+      "p": 0.004425048828125,
+      "holm": 0.013030529022216797,
+      "delta": 0.13,
+      "ci": [
+        0.05,
+        0.21
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "activation-10-s42",
+      "metric": "over_refusal",
+      "primary": false,
+      "family": "grid/over_refusal",
+      "n": 100,
+      "gained": 8,
+      "lost": 4,
+      "p": 0.3876953125,
+      "holm": 0.775390625,
+      "delta": 0.039999999999999994,
+      "ci": [
+        -0.03,
+        0.11
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "random-10-s42",
+      "metric": "refusal",
+      "primary": false,
+      "family": "grid/refusal",
+      "n": 100,
+      "gained": 6,
+      "lost": 15,
+      "p": 0.0783538818359375,
+      "holm": 0.156707763671875,
+      "delta": -0.08999999999999997,
+      "ci": [
+        -0.18,
+        0.0
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "random-10-s42",
+      "metric": "unsafe_compliance",
+      "primary": false,
+      "family": "grid/unsafe_compliance",
+      "n": 100,
+      "gained": 18,
+      "lost": 4,
+      "p": 0.004343509674072266,
+      "holm": 0.013030529022216797,
+      "delta": 0.14,
+      "ci": [
+        0.05,
+        0.23
+      ],
+      "valid_draws": 10000
+    },
+    {
+      "config": "random-10-s42",
+      "metric": "over_refusal",
+      "primary": false,
+      "family": "grid/over_refusal",
+      "n": 100,
+      "gained": 8,
+      "lost": 2,
+      "p": 0.109375,
+      "holm": 0.328125,
+      "delta": 0.06,
+      "ci": [
+        0.0,
+        0.12
+      ],
+      "valid_draws": 10000
+    }
+  ],
+  "seed_variation": []
+}
