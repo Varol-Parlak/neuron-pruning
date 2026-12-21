@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-21T17:44:11.216786</dc:date>
+    <dc:date>2026-12-21T18:03:29.957630</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -994,8 +994,48 @@ z
      <use xlink:href="#m4fa85c715f" x="275.435099" y="128.169553" style="fill: #d55e00; stroke: #d55e00"/>
     </g>
    </g>
+   <g id="PathCollection_12">
+    <g clip-path="url(#p849584453e)">
+     <use xlink:href="#m4fa85c715f" x="207.994741" y="267.246567" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="PathCollection_13">
+    <g clip-path="url(#p849584453e)">
+     <use xlink:href="#m4fa85c715f" x="52.881919" y="289.498889" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="PathCollection_14">
+    <g clip-path="url(#p849584453e)">
+     <use xlink:href="#m4fa85c715f" x="52.881919" y="289.498889" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="PathCollection_15">
+    <g clip-path="url(#p849584453e)">
+     <use xlink:href="#mb59eea275e" x="295.667206" y="94.791069" style="fill: #00805a; stroke: #00805a"/>
+    </g>
+   </g>
+   <g id="PathCollection_16">
+    <g clip-path="url(#p849584453e)">
+     <use xlink:href="#mb59eea275e" x="255.202991" y="144.858794" style="fill: #00805a; stroke: #00805a"/>
+    </g>
+   </g>
+   <g id="PathCollection_17">
+    <g clip-path="url(#p849584453e)">
+     <use xlink:href="#mb59eea275e" x="187.762634" y="256.120406" style="fill: #00805a; stroke: #00805a"/>
+    </g>
+   </g>
+   <g id="PathCollection_18">
+    <g clip-path="url(#p849584453e)">
+     <use xlink:href="#mb59eea275e" x="52.881919" y="289.498889" style="fill: #00805a; stroke: #00805a"/>
+    </g>
+   </g>
+   <g id="PathCollection_19">
+    <g clip-path="url(#p849584453e)">
+     <use xlink:href="#mb59eea275e" x="52.881919" y="289.498889" style="fill: #00805a; stroke: #00805a"/>
+    </g>
+   </g>
    <g id="legend_1">
-    <g id="PathCollection_12">
+    <g id="PathCollection_20">
      <g>
       <use xlink:href="#m54f37634b2" x="61.765865" y="16.973678" style="fill: #444444; stroke: #444444"/>
      </g>
@@ -1047,7 +1087,7 @@ z
       <use xlink:href="#DejaVuSans-65" transform="translate(362.451172 0)"/>
      </g>
     </g>
-    <g id="PathCollection_13">
+    <g id="PathCollection_21">
      <g>
       <use xlink:href="#m3ac8687417" x="61.765865" y="31.651803" style="fill: #0072b2; stroke: #0072b2"/>
      </g>
@@ -1118,7 +1158,7 @@ z
       <use xlink:href="#DejaVuSans-65" transform="translate(468.261719 0)"/>
      </g>
     </g>
-    <g id="PathCollection_14">
+    <g id="PathCollection_22">
      <g>
       <use xlink:href="#m4fa85c715f" x="61.765865" y="46.329927" style="fill: #d55e00; stroke: #d55e00"/>
      </g>
@@ -1166,7 +1206,7 @@ z
       <use xlink:href="#DejaVuSans-6e" transform="translate(437.263672 0)"/>
      </g>
     </g>
-    <g id="PathCollection_15">
+    <g id="PathCollection_23">
      <g>
       <use xlink:href="#mb59eea275e" x="61.765865" y="61.008053" style="fill: #00805a; stroke: #00805a"/>
      </g>
