@@ -9,9 +9,32 @@ from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "scripts"))
 from accelerate import grouped_attention, grouped_steps
+from cache_blocks import Dispatch, WIDTHS, attention_prefix
 
 
 class TestGrouped(unittest.TestCase):
+    def test_dispatch_keeps_current_position(self):
+        widths = []
+        graphs = [SimpleNamespace(replay=lambda width=w: widths.append(width)) for w in WIDTHS]
+        replay = Dispatch(graphs, 1)
+        for position in range(1,512):
+            replay.replay()
+            self.assertEqual(widths[-1], next(w for w in WIDTHS if position < w))
+        replay.position = 16
+        replay.replay()
+        self.assertEqual(widths[-1],128)
+
+    def test_prefix_keeps_every_visible_key(self):
+        torch.manual_seed(42)
+        q = torch.randn(2,4,1,16)
+        k,v = (torch.randn(2,2,512,16) for _ in range(2))
+        for width in WIDTHS:
+            slots = torch.arange(512)
+            mask = ((slots >= torch.tensor([[0],[13]])) & (slots < width))[:,None,None,:]
+            expected = grouped_attention(None,q,k,v,mask)[0]
+            actual = attention_prefix(width)(None,q,k,v,mask)[0]
+            torch.testing.assert_close(actual, expected)
+
     def test_paired_heads_with_padding(self):
         torch.manual_seed(42)
         q = torch.randn(3, 16, 1, 128)

@@ -21,5 +21,42 @@
     "prior_ids_hash": "027f55cbf4b92633d41ef84742b5446230e86aba03dbb5e5d596b134b77f2d1f",
     "code_sha256": "79c568b05f785a59b8e186ce81e1efa9f1a96d3d9c4c6be8f1db20a85fe93f84",
     "scope": "Single-token graph only. Same model, batch IDs, BF16, masks, attention window and scores."
+  },
+  {
+    "attention_exact": true,
+    "batch": 24,
+    "context": 512,
+    "enabled": true,
+    "reference_seconds": [
+      1.6830999000230804,
+      0.9865088000078686,
+      1.48734229998081,
+      1.9739136999996845,
+      1.6786030999792274
+    ],
+    "prefix_seconds": [
+      1.3973809000162873,
+      0.9062639999901876,
+      1.4430789000180084,
+      1.962446599995019,
+      1.3968567000119947
+    ],
+    "token_ids_exact": true,
+    "compared_tokens": 4800,
+    "speedup": 1.0989921217660508,
+    "controls_exact": true,
+    "started_utc": "2026-12-21T14:23:12.334865+00:00",
+    "widths": [
+      128,
+      256,
+      384,
+      512
+    ],
+    "prior_records": 5633,
+    "prior_ids_hash": "ec26e9fdbf1d11df470474b7082f8aece23bda504cda44c6197b8b88555d168d",
+    "code_sha256": "03925918ca35a301321a3dbea4f0d5b41d5ab87fe06122d302d58c1632bf0bfb",
+    "scope": "Grouped single-token SDPA using only cache blocks through the current position.",
+    "reference": "GroupedDecoder",
+    "implementation": "BlockDecoder"
   }
 ]

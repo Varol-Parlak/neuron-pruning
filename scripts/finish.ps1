@@ -1,5 +1,5 @@
 # Complete reporting after an existing full study process exits.
-param([int]$WaitFor, [switch]$CommitResults, [switch]$Accelerate)
+param([int]$WaitFor, [switch]$CommitResults, [switch]$Accelerate, [switch]$CacheBlocks)
 $ErrorActionPreference = "Stop"
 Set-Location "$PSScriptRoot\.."
 $python = ".\.venv\Scripts\python.exe"
@@ -13,7 +13,14 @@ function Invoke-FullStep([string]$Script, [string]$Argument) {
 $expected = 34 * 805
 $observed = (Get-Content -LiteralPath .work/full/answers.jsonl | Measure-Object -Line).Lines
 if ($observed -lt $expected) {
-    if ($Accelerate) {
+    if ($CacheBlocks) {
+        & $python -u scripts/cache_blocks.py
+        if ($LASTEXITCODE) {
+            Write-Warning "Block decoding interrupted. Resuming with grouped SDPA."
+            & $python -u scripts/accelerate.py
+            if ($LASTEXITCODE) { Invoke-FullStep "study" "full" }
+        }
+    } elseif ($Accelerate) {
         & $python -u "scripts/accelerate.py"
         if ($LASTEXITCODE) {
             Write-Warning "Accelerated process failed. Resuming the original engine at the latest checkpoint."
