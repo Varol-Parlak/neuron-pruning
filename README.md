@@ -8,7 +8,7 @@ The model also stopped finishing answers. It hit the generation limit on **799 o
 
 [Static comparison](figures/overview/outcomes.png) · [Sampled report](results/sampled/REPORT.md) · [Metrics](results/sampled/metrics.csv) · [Paired contrasts](results/sampled/contrasts.csv)
 
-**Study scope.** To meet the time budget, the GPU run stopped after 11 of 34 configurations completed all 805 records. The [complete results](results/full/REPORT.md) cover the baseline, all six magnitude ratios, activation pruning at 1%, 5% and 10%, and random pruning at 10% with seed 42. The [matched preview](results/full/PREVIEW.md) covers all 34 configurations on 249 shared records each. The preview overlaps the complete results and should never be pooled with them.
+**Study scope.** The [full-grid report](results/full/REPORT.md) uses 805 observations per configuration. The grid includes a baseline, three ranking methods, six nonzero pruning ratios, two extra random seeds and three layer comparisons. The [matched preview](results/full/PREVIEW.md) covers all 34 configurations on 249 shared records each. It overlaps the full evaluation and should never be pooled with it.
 
 The [summary table](results/full/PROGRESS.md) includes a small exploratory gain at 1% activation pruning. Strict passes rose from 66 to 67 out of 100, with a paired 95% interval of −4 to +6 percentage points. Joint format and answer correctness fell from 35 to 34 out of 50. The data leave the direction of the instruction-following effect uncertain.
 

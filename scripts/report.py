@@ -467,6 +467,10 @@ def report(mode, results=RESULTS, destination=FIGURES):
     if mode == "full" and not efficiency and (directory / "equivalence.json").exists():
         efficiency = {"equivalence": read(directory / "equivalence.json")}
     figures = save_figures(mode, analysis.get("configs", {}), analysis.get("contrasts", []), efficiency, destination)
+    if mode == "full" and len(analysis.get("configs",{})) == 34 and all(c["complete"] for c in analysis["configs"].values()):
+        from preview_plot import plot
+        plot(analysis["configs"],destination/mode,full=True)
+        figures.insert(0,"grid")
     lines = report_content(mode, analysis, manifest, controls, efficiency, figures)
     directory.mkdir(parents=True, exist_ok=True)
     output = directory / "REPORT.md"

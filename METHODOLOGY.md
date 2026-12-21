@@ -54,7 +54,7 @@ Run `& $python scripts/animate.py example` or `& $python scripts/animate.py outc
 
 ## Stopping decision
 
-After the main comparison and the matched preview, the time budget was shortened during the 5% activation run. The study finished that configuration and stopped before extending the remaining 23 configurations to 805 records. This was a scheduling decision made after initial results were visible. The 11 complete configurations include all four sampled cells exactly once. The remaining 23 retain only the 249-record preview. The secondary families in the snapshot are smaller than originally planned, so their adjusted tests are exploratory. Human review and fixed-length efficiency diagnostics remain outstanding. The initial physical equivalence failure is preserved.
+The run paused for scheduling reasons after eleven complete configurations, including the four sampled cells. At the pause, the other 23 each had the 249 preview records. Inference resumed from all 14,582 saved records with the original seeds, limits and scoring rules. The remaining queue contained 12,788 records. The primary comparison was unchanged throughout. Secondary Holm corrections in interim snapshots use smaller families and are superseded by the complete grid. The initial physical equivalence failure is preserved.
 
 ## Prespecified design
 

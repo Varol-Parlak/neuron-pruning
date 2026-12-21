@@ -1,4 +1,4 @@
-"""Plot complete matched preview scores, including every random seed."""
+"""Plot matched preview or full grid scores, including every random seed."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -11,7 +11,7 @@ RATIOS = (1, 5, 10, 20, 30, 50)
 SERIES = [("magnitude",42),("activation",42),("random",42),("random",43),("random",44)]
 
 
-def plot(configs, output=None):
+def plot(configs, output=None, *, full=False):
     directory = output or ROOT/"figures/full"
     directory.mkdir(exist_ok=True,parents=True)
     def count(name,key):
@@ -25,7 +25,8 @@ def plot(configs, output=None):
                  color=ink,weight="bold")
         n = configs["baseline"]["metrics"]["strict"]["n"]
         baseline = count("baseline","strict")
-        fig.text(.035,.842,f"Exploratory subset of {n} prompts   •   Higher is better   •   Baseline passed {baseline} of {n}",
+        scope = "Full evaluation" if full else "Exploratory subset"
+        fig.text(.035,.842,f"{scope} of {n} prompts   •   Higher is better   •   Baseline passed {baseline} of {n}",
                  color=muted,fontsize=11)
         cmap = LinearSegmentedColormap.from_list("teal",["#f2f6f8","#94d4c8","#197e81","#0c344b"])
         matrix = np.array([[count(f"{method}-{ratio}-s{seed}","strict") for ratio in RATIOS]
@@ -45,7 +46,7 @@ def plot(configs, output=None):
         side.set_yticks(range(4),names)
         side.invert_yaxis()
         side.set_xlim(0,n+4)
-        side.set_xticks([0,12,24,36,48])
+        side.set_xticks(np.linspace(0,n,5,dtype=int))
         side.set_axisbelow(True)
         side.grid(axis="x",color="#e3eaf0",linewidth=.8)
         for i,v in enumerate(vals):
@@ -57,8 +58,11 @@ def plot(configs, output=None):
                 spine.set_visible(False)
         fig.text(.035,.098,"All 34 configurations use identical batches. Layer runs each remove 9,216 channels within one region.",
                  color=muted,fontsize=10)
-        fig.text(.035,.045,"The preview favors shorter prompts. The primary comparison uses the full set of 100 instruction prompts.",
+        note = ("Each cell counts passes across 50 IFEval prompts and 50 custom tasks. Random rows show independent pruning seeds."
+                if full else "The preview favors shorter prompts. The primary comparison uses the full set of 100 instruction prompts.")
+        fig.text(.035,.045,note,
                  color=muted,fontsize=10)
+        filename = "grid" if full else "preview"
         for ext in ("png","svg"):
-            fig.savefig(directory/("preview."+ext),dpi=150,metadata={"Date":None} if ext=="svg" else None)
+            fig.savefig(directory/(filename+"."+ext),dpi=150,metadata={"Date":None} if ext=="svg" else None)
         plt.close(fig)

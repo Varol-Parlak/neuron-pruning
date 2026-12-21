@@ -11,6 +11,29 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def audit_grid(grid, configs, snapshot):
+    requested = {tuple(spec) for spec in grid}
+    require(len(requested) == len(grid), "Duplicate specification")
+    seen = set()
+    for name, cfg in configs.items():
+        mask = cfg["mask"]
+        spec = tuple(mask[k] for k in ("method", "requested_pct", "seed", "region"))
+        method, pct, seed, region = spec
+        expected_name = f"layer-{region}" if region else ("baseline" if method=="baseline" else f"{method}-{pct}-s{seed}")
+        require(spec in requested and spec not in seen and name==mask["name"]==expected_name,
+                f"Unexpected or duplicate intervention {name}")
+        seen.add(spec)
+        ns = mask["per_layer"]
+        require(len(ns)==28 and sum(ns)==mask["removed"], f"Wrong channel counts for {name}")
+        if region:
+            start,end = {"early":(0,9),"middle":(9,19),"late":(19,28)}[region]
+            require(sum(ns)==sum(ns[start:end])==9216 and max(ns[start:end])-min(ns[start:end])<=1,
+                    f"Wrong layer allocation for {name}")
+        else:
+            require(ns==[round(6144*pct/100)]*28, f"Wrong pruning ratio for {name}")
+    require(snapshot or seen==requested, "Incomplete grid")
+
+
 def audit(mode, *, snapshot=False):
     out = RESULTS / mode
     suite = read(BENCH / "manifest.json")["pilot" if mode == "pilot" else "main"]
@@ -22,6 +45,7 @@ def audit(mode, *, snapshot=False):
         require(check["zero_identical"] and check["restored_identical"], "Control check failed")
     expected = len(manifest["grid"])
     require(manifest["benchmark"] == suite["sha256"], "Split fingerprint mismatch")
+    audit_grid(manifest["grid"],result["configs"],snapshot)
     if snapshot:
         require(0 < len(result["configs"]) <= expected, "Invalid snapshot size")
     else:
@@ -35,8 +59,9 @@ def audit(mode, *, snapshot=False):
         require(cfg["complete"] and len(rows) == cfg["n"], f"{name} is incomplete")
         mask = read(out / "masks" / f"{name}.json")
         require(mask == cfg["mask"] and sum(mask["per_layer"]) == mask["removed"], f"{name} mask mismatch")
-        require(sum(x["n"] for x in read(out / "timing" / f"{name}.json")["tasks"].values()) == len(rows),
-                f"{name} timing mismatch")
+        measured = read(out / "timing" / f"{name}.json")["tasks"]
+        require({task:m["n"] for task,m in measured.items()} == suite["counts"], f"{name} timing mismatch")
+        require(Counter(r["task"] for r in rows) == suite["counts"], f"{name} task coverage mismatch")
         for r in rows:
             task = items[r["id"]]["task"]
             require(r["task"] == task and r["config"] == name, "Bad task or configuration")

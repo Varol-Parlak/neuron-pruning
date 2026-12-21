@@ -95,5 +95,42 @@
     "scope": "Grouped single-token SDPA using only cache blocks through the current position.",
     "reference": "GroupedDecoder",
     "implementation": "BlockDecoder"
+  },
+  {
+    "attention_exact": true,
+    "batch": 24,
+    "context": 512,
+    "enabled": true,
+    "reference_seconds": [
+      1.6753248000168242,
+      0.983056500001112,
+      1.4819227999832947,
+      1.9661307000205852,
+      1.6748789999983273
+    ],
+    "prefix_seconds": [
+      1.394687399995746,
+      0.9036187999881804,
+      1.4381979999889154,
+      1.9576170000073034,
+      1.394871600001352
+    ],
+    "token_ids_exact": true,
+    "compared_tokens": 4800,
+    "speedup": 1.0976614054454186,
+    "controls_exact": true,
+    "started_utc": "2026-12-21T14:46:29.844328+00:00",
+    "widths": [
+      128,
+      256,
+      384,
+      512
+    ],
+    "prior_records": 14582,
+    "prior_ids_hash": "373a67d374c331d7938671e6a25b3ffa282ce434473e050860bef1bba8c31378",
+    "code_sha256": "03925918ca35a301321a3dbea4f0d5b41d5ab87fe06122d302d58c1632bf0bfb",
+    "scope": "Grouped single-token SDPA using only cache blocks through the current position.",
+    "reference": "GroupedDecoder",
+    "implementation": "BlockDecoder"
   }
 ]
