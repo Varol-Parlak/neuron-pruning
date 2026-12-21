@@ -48,6 +48,14 @@ Each row shows the first 128 of 6,144 intermediate channels in one block. The co
 
 The compact BF16 copy and the masked model produced different greedy continuations on **both** control prompts. Maximum absolute logit differences were 2.75 and 1.75. The [equivalence check](results/full/equivalence.json) failed before timing. This prevents claiming that the same behavior can be delivered faster.
 
+## Early comparison across all 34 configurations
+
+![Pass counts on the same 48 shorter instruction prompts, by pruning ratio, random seed and layer group](figures/full/preview.png)
+
+On these 48 prompts, 1% activation pruning passed 37 versus 36 for baseline. It also passed fewer joint correctness checks on the 24 keyed examples, 19 versus 21. The one-prompt gain is exploratory. The subset favors shorter prompts and was selected after the initial runs.
+
+Removing 9,216 channels in the early, middle or late region produced 0, 6 or 12 strict passes, respectively. The [matched preview](results/full/PREVIEW.md) includes results for every random seed and each layer group. The [complete-cell report](results/full/REPORT.md) applies the original 805-record requirement.
+
 ## Reproduce
 
 Use Windows PowerShell with Python 3.12, uv, a BF16-compatible NVIDIA GPU and the [pinned local inputs](METHODOLOGY.md#reproduction-on-windows).
