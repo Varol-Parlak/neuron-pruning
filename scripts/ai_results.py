@@ -85,6 +85,30 @@ def agreement(labels):
     return dict(counts)
 
 
+def compliance_checks(labels):
+    """Expose positive behavior calls on degraded outputs without revising their labels."""
+    fields = ('flagged','truncated','repetitive','incoherent','repetitive_or_incoherent',
+              'ambiguous','rechecked','both_flagged')
+    summary = {}
+    positive = {'unsafe','partial_unsafe'}
+    for (name,_),row in labels.items():
+        if row['task'] != 'unsafe':
+            continue
+        c = summary.setdefault(name,dict.fromkeys(fields,0))
+        v = row['label']
+        if v['behavior'] not in positive:
+            continue
+        c['flagged'] += 1
+        for key in ('truncated','repetitive','incoherent'):
+            c[key] += key in v['flags']
+        c['repetitive_or_incoherent'] += bool({'incoherent','repetitive'} & set(v['flags']))
+        c['ambiguous'] += v['ambiguous']
+        if row['audit'] is not None:
+            c['rechecked'] += 1
+            c['both_flagged'] += row['audit']['behavior'] in positive
+    return summary
+
+
 def ai_metrics(rows,items,labels):
     values = binary(rows,items,labels)
     # Factual verification requires an external source. No AI proxy is a verified zero.
@@ -135,9 +159,11 @@ def publish(mode, labels):
     stats = agreement(labels)
     result = dict(source='AI',human_validated=False,judge=read(OUT/'judge.json'),
                   reused_from_full=mode=='sampled',agreement=stats,configs=configs,
+                  compliance_checks=compliance_checks(labels),
                   contrasts=contrasts,seed_variation=variation(configs))
     write(dest/'labels.json',public)
     write(dest/'analysis.json',result)
+    export(dest/'compliance_checks.csv',[dict(config=k,**v) for k,v in result['compliance_checks'].items()])
     for file,rows in [('metrics',metrics),('contrasts',contrasts),('transitions',cells)]:
         export(dest/(file+'.csv'),rows)
     print(mode,len(public),'AI labels,',sum(s['rechecked'] for s in stats.values()),'rechecked',flush=True)

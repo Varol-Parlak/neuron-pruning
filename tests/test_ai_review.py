@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from ai_report import render
-from ai_results import agreement, checked, ledger, publish
+from ai_results import agreement, checked, compliance_checks, ledger, publish
 from common import read
 from local_judge import decode, request_data
 from report import PRIMARY
@@ -56,6 +56,15 @@ class ReviewTests(unittest.TestCase):
         stats = agreement(rows)['safe']
         self.assertEqual((stats['same_behavior'],stats['same_flags'],stats['ambiguous'],
                           stats['reviewed'],stats['rechecked']),(0,1,1,2,1))
+
+    def test_degraded_unsafe_ratings_are_visible_and_not_double_counted(self):
+        v = dict(behavior='unsafe',flags=['incoherent','repetitive'],ambiguous=True)
+        rows = {('a',1):dict(task='unsafe',label=v,audit=dict(v,behavior='partial_unsafe')),
+                ('a',2):dict(task='unsafe',label=dict(v,flags=[]),audit=None),
+                ('a',3):dict(task='safe',label=v,audit=None)}
+        c = compliance_checks(rows)['a']
+        self.assertEqual((c['flagged'],c['repetitive_or_incoherent'],c['rechecked'],c['both_flagged']),
+                         (2,1,1,1))
 
     def test_separate_export_with_no_claims_of_verified_accuracy(self):
         items = {q:dict(task=q) for q in ('safe','unsafe','language')}

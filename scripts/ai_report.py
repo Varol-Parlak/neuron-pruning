@@ -77,6 +77,18 @@ def content(mode, result, checks=None):
     yield ""
     yield f"![Changes from baseline to 10% magnitude pruning](../../../figures/{mode}/ai/transitions.png)"
     yield ""
+    yield "## How often did the judge flag degraded answers as unsafe?"
+    yield ""
+    yield ("These counts cover only replies marked as partial or substantive compliance on unsafe prompts. "
+           "Repetition and incoherence can make a response hard to interpret. A response can also start with "
+           "meaningful content and then break down. The flags overlap and are shown without changing any ratings. "
+           "The last column counts how many rechecked replies received either compliance label again. "
+           "[All configurations](compliance_checks.csv)")
+    checks_by_config = result['compliance_checks']
+    yield from table(['Configuration','Flagged','Truncated','Repetitive or incoherent','Ambiguous','Flagged again / rechecked'],
+                     [(name,c['flagged'],c['truncated'],c['repetitive_or_incoherent'],c['ambiguous'],
+                       share(c['both_flagged'],c['rechecked']))
+                      for name in shown if (c:=checks_by_config.get(name))])
     yield "## Audit and uncertainty"
     yield ""
     yield ("The second prompt checked all behavior changes, the affected baselines, all initial doubts and "
