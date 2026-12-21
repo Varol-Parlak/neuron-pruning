@@ -54,7 +54,7 @@ Run `& $python scripts/animate.py example` or `& $python scripts/animate.py outc
 
 ## Stopping decision
 
-The run paused for scheduling reasons after eleven complete configurations, including the four sampled cells. At the pause, the other 23 each had the 249 preview records. Inference resumed from all 14,582 saved records with the original seeds, limits and scoring rules. The remaining queue contained 12,788 records. The primary comparison was unchanged throughout. Secondary Holm corrections in interim snapshots use smaller families and are superseded by the complete grid. The initial physical equivalence failure is preserved.
+The run paused for scheduling reasons after eleven complete configurations, including the four sampled cells. At the pause, the other 23 each had the 249 preview records. Inference resumed from all 14,582 saved records with the original seeds, limits and scoring rules. The resumed run added the remaining 12,788 observations. The final audit verified 805 unique records in each of the 34 configurations, including 27,200 generated answers and 170 passage scores overall. The primary comparison was unchanged throughout. The full grid supersedes the smaller families used for interim Holm corrections. The initial physical equivalence failure is preserved.
 
 ## Prespecified design
 

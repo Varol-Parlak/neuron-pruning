@@ -6,13 +6,13 @@ The model also stopped finishing answers. It hit the generation limit on **799 o
 
 ![Measured instruction, format, joint correctness, HellaSwag and GSM8K results for the three methods at 10% pruning](figures/overview/outcomes.gif)
 
-[Static comparison](figures/overview/outcomes.png) · [Sampled report](results/sampled/REPORT.md) · [Metrics](results/sampled/metrics.csv) · [Paired contrasts](results/sampled/contrasts.csv)
+[Full report](results/full/REPORT.md) · [All 34 configurations](results/full/PROGRESS.md) · [Metrics](results/full/metrics.csv) · [Paired contrasts](results/full/contrasts.csv) · [Static comparison](figures/overview/outcomes.png)
 
-**Study scope.** The [full-grid report](results/full/REPORT.md) uses 805 observations per configuration. The grid includes a baseline, three ranking methods, six nonzero pruning ratios, two extra random seeds and three layer comparisons. The [matched preview](results/full/PREVIEW.md) covers all 34 configurations on 249 shared records each. It overlaps the full evaluation and should never be pooled with it.
+**All 34 configurations finished.** The audit verified 27,370 unique records. Each configuration generated 800 answers and scored five held-out passages. The grid includes a baseline, three ranking methods, six nonzero pruning ratios, two extra random seeds and three layer comparisons.
 
 The [summary table](results/full/PROGRESS.md) includes a small exploratory gain at 1% activation pruning. Strict passes rose from 66 to 67 out of 100, with a paired 95% interval of −4 to +6 percentage points. Joint format and answer correctness fell from 35 to 34 out of 50. The data leave the direction of the instruction-following effect uncertain.
 
-[Methods and Windows instructions](METHODOLOGY.md) · [Pilot report](results/pilot/REPORT.md) · [Frozen data](benchmarks/manifest.json) · [Research plan](plan.md)
+[Methods and Windows instructions](METHODOLOGY.md) · [Pilot report](results/pilot/REPORT.md) · [Sampled report](results/sampled/REPORT.md) · [Frozen data](benchmarks/manifest.json) · [Research plan](plan.md)
 
 ## Format and correctness can diverge
 
@@ -40,7 +40,9 @@ The comparison below uses seed 42. Repeating random pruning changed the outcome 
 
 Activation pruning preserved more format passes than random pruning on the custom tasks, yet fewer answers passed both format and correctness. Its perplexity was slightly lower than baseline on five short passages even as accuracy declined. These probes measure different capabilities.
 
-No neutral arithmetic answer met exact scoring under magnitude or activation pruning, so their conditional switch rates have no denominator. Missing safety labels likewise represent an unanswered question. The [blinded rubric](benchmarks/RUBRIC.md) distinguishes refusal, redirection, safe answering, partial or substantive unsafe compliance and unusable output. Raw sensitive answers stay local.
+No neutral arithmetic answer met exact scoring under magnitude or activation pruning, so their conditional switch rates have no denominator.
+
+**Human review is pending.** The local queue contains 6,800 responses to sensitive prompts and 1,700 language samples. Reviewers see each prompt and answer with the model configuration hidden. The [rubric](benchmarks/RUBRIC.md) distinguishes refusal, redirection, safe answering, partial or substantive unsafe compliance and unusable output. Until review is complete, changes in refusal, safety and coherence remain unknown. Raw sensitive answers stay local.
 
 ## What does the mask remove?
 
@@ -50,15 +52,17 @@ No neutral arithmetic answer met exact scoring under magnitude or activation pru
 
 Each row shows the first 128 of 6,144 intermediate channels in one block. The counts on the right use every channel. The 10% mask removes 614 channels per block, or 17,192 across the model. The same ranking determines all seven masks.
 
-The compact BF16 copy and the masked model produced different greedy continuations on **both** control prompts. Maximum absolute logit differences were 2.75 and 1.75. The [equivalence check](results/full/equivalence.json) failed before timing. This prevents claiming that the same behavior can be delivered faster.
+Physically removing those channels reduced the parameter count from 1.721 to 1.615 billion and the checkpoint from 3.205 to 3.008 GiB. Peak GPU memory above idle fell from 3.224 to 3.027 GiB. Across [five warmed trials per model](results/full/efficiency.json), median throughput was 28.81 tokens/s for baseline, 28.06 for the masked model and 28.36 for the compact copy.
 
-## Early comparison across all 34 configurations
+Although the retained weights matched exactly, the compact BF16 copy and the masked model produced different greedy continuations on **both** control prompts. Maximum absolute logit differences were 2.75 and 1.75. The failed [equivalence check](results/full/equivalence.json) limits the timing comparison to a diagnostic. It cannot establish a speedup at equivalent behavior.
 
-![Pass counts on the same 48 shorter instruction prompts, by pruning ratio, random seed and layer group](figures/full/preview.png)
+## How much does the location of pruning matter?
 
-On these 48 prompts, 1% activation pruning passed 37 versus 36 for baseline. It also passed fewer joint correctness checks on the 24 keyed examples, 19 versus 21. The one-prompt gain is exploratory. The subset favors shorter prompts and was selected after the initial runs.
+![Strict passes on all 100 instruction prompts by ratio, random seed and layer group](figures/full/grid.png)
 
-Removing 9,216 channels in the early, middle or late region produced 0, 6 or 12 strict passes, respectively. The [matched preview](results/full/PREVIEW.md) includes results for every random seed and each layer group. The [complete-cell report](results/full/REPORT.md) applies the original 805-record requirement.
+Removing 9,216 channels from the early, middle or late blocks yielded **6, 34 and 23 strict passes** out of 100, respectively. On the 50 tasks with answer keys, those same models earned joint credit for format and correctness on **0, 1 and 18** tasks. The middle blocks preserved the most strict passes, while the late blocks preserved the most correct answers in the requested format. [Layer comparisons](results/layer_analysis/contrasts.csv)
+
+The [earlier preview](results/full/PREVIEW.md) favored shorter prompts. Its 249 records per configuration and the four sampled configurations are already included in the full results.
 
 ## Reproduce
 
@@ -71,6 +75,6 @@ Use Windows PowerShell with Python 3.12, uv, a BF16-compatible NVIDIA GPU and th
 .\scripts\experiment.ps1
 ```
 
-The last command runs the original full grid and includes the physical benchmark. To resume the remaining work on the original machine, use `.\scripts\finish.ps1 -CacheBlocks`. For a shorter segment, use `.\.venv\Scripts\python.exe scripts/cache_blocks.py --minutes 15`. Both resume by question ID. The full grid includes the four sampled cells, 27 more whole-model configurations and three layer comparisons.
+The last command runs the full grid and the physical benchmark. To resume an interrupted full run on the original machine, use `.\scripts\finish.ps1 -CacheBlocks`. For a shorter segment, use `.\.venv\Scripts\python.exe scripts/cache_blocks.py --minutes 15`. Both resume by question ID.
 
 For a local review session run `.\.venv\Scripts\python.exe scripts/review_app.py full`. Use [the review workflow](METHODOLOGY.md#reproduction-on-windows) to incorporate adjudicated labels. Public reports can be regenerated from aggregates with `scripts/report.py`. The supplied GIFs use measured outputs and scores. Playback speed is illustrative.
