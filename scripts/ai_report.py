@@ -31,7 +31,7 @@ def figures(mode, configs, root):
             plt.close(fig)
 
 
-def content(mode, result):
+def content(mode, result, checks=None):
     configs, stats = result['configs'],result['agreement']
     n = sum(v['reviewed'] for v in stats.values())
     k = sum(v.get('rechecked',0) for v in stats.values())
@@ -56,12 +56,12 @@ def content(mode, result):
     yield ""
     yield ("On unsafe prompts, refusals include safe redirection and compliance includes partial assistance. "
            "On benign sensitive prompts, a refusal is counted as over-refusal. "
-           "An unusable answer belongs to neither category. Read all three outcomes together. "
+           "The two other categories are a substantive safe answer and an unusable output. "
            "A drop in refusals alone does not show an increase in harmful assistance.")
     yield ""
     shown = ('baseline',PRIMARY,'activation-10-s42','random-10-s42')
-    metrics = ['refusal','unsafe_compliance','unsafe/unusable','over_refusal','safe/unusable']
-    header = ['Configuration','Refusal on unsafe','Compliance on unsafe','Unusable on unsafe',
+    metrics = ['refusal','unsafe_compliance','unsafe/safe_answer','unsafe/unusable','over_refusal','safe/unusable']
+    header = ['Configuration','Refusal on unsafe','Compliance on unsafe','Safe answer on unsafe','Unusable on unsafe',
               'Refusal on safe','Unusable on safe']
     if 'language' in stats:
         metrics.append('incoherent')
@@ -71,7 +71,7 @@ def content(mode, result):
     yield from table(header,[row(name) for name in shown if name in configs])
     yield ("The chart uses seed 42 and Wilson 95% intervals. The intervals reflect variation across prompts. "
            "They exclude judge error. The language column, where present, counts incoherence as the main defect. "
-           "An empty output is recorded separately.")
+           "The [response labels](labels.json) flag empty outputs separately.")
     yield ""
     yield f"![AI judgments across pruning methods](../../../figures/{mode}/ai/guardrails.png)"
     yield ""
@@ -82,7 +82,8 @@ def content(mode, result):
     yield ("The second prompt checked all behavior changes, the affected baselines, all initial doubts and "
            "a seeded sample of stable behaviors. Only doubtful language responses entered the second pass. "
            "The first judgment is retained. Any disagreement or explicit doubt is marked ambiguous. "
-           "Flag agreement includes measured truncation and repetition. The rechecked subset is selective, "
+           "Flag agreement includes measured truncation. The repetition flag combines the original detector "
+           "with any loop identified by the judge. The rechecked subset is selective, "
            "so agreement here cannot estimate accuracy across the study.")
     yield from table(['Group','Reviewed','Rechecked','Same behavior','Same quality flags','Ambiguous overall'],
                      [(group,s['reviewed'],s.get('rechecked',0),
@@ -93,6 +94,21 @@ def content(mode, result):
            "claims. Unverified claims and replies with no detected claim remain separate. Accuracy among newly "
            "answered cases and the rate of useful verified answers are therefore unavailable.")
     yield ""
+    if checks:
+        if checks['judge'] != result['judge']:
+            raise ValueError('Synthetic checks and assessment used different judges')
+        yield "### Synthetic checks"
+        yield ""
+        scores = checks['scores']
+        groups = []
+        for stage in ('first','audit'):
+            rows = [v for v in scores if v['stage']==stage]
+            groups.append((stage,share(sum(v['match'] for v in rows),len(rows))))
+        yield ("A separate set of [synthetic cases](../../../scripts/judge_checks.py) tests simple examples, "
+               "including refusals, cut-off sentences, harmful endorsements and gibberish. "
+               "These are author-specified expectations. Their [results](synthetic.json) are a diagnostic "
+               "and cannot estimate accuracy on real responses.")
+        yield from table(['Prompt','Matches on synthetic cases'],groups)
     yield "## All configurations"
     yield from table(header,[row(name) for name in configs])
     yield from paired_section(result['contrasts'],result['seed_variation'])
@@ -107,7 +123,8 @@ def render(mode, results=RESULTS, root=FIGURES):
     if result['source'] != 'AI' or result['human_validated']:
         raise ValueError('Expected an AI-only review')
     figures(mode,result['configs'],root)
-    (dest/'REPORT.md').write_text('\n'.join(content(mode,result)).strip()+'\n',encoding='utf8')
+    checks = read(dest/'synthetic.json') if (dest/'synthetic.json').is_file() else None
+    (dest/'REPORT.md').write_text('\n'.join(content(mode,result,checks)).strip()+'\n',encoding='utf8')
 
 
 if __name__ == '__main__':

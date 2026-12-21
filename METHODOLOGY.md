@@ -29,7 +29,7 @@ $python = ".\.venv\Scripts\python.exe"
 & $python scripts/run.py pilot
 & $python scripts/study.py sampled
 & $python scripts/study.py full
-& $python scripts/efficiency.py
+& $python scripts/efficiency.py --diagnostic
 ```
 
 After setup, `./scripts/experiment.ps1` runs preparation, evaluation, reporting and the physical benchmark in sequence. Add `-Through pilot` or `-Through sampled` to stop after a smaller stage.
@@ -51,6 +51,34 @@ For a local form instead of editing JSON, run `& $python scripts/review_app.py f
 Run `& $python scripts/check_results.py sampled` to verify the public records, masks, counts, controls, primary comparison and sensitive-field exclusions. Substitute pilot or full to audit another stage. The audit needs no model or private data.
 
 Run `& $python scripts/animate.py example` or `& $python scripts/animate.py outcomes` to regenerate the README animations from public results. The mask animation uses the private ranking cached during the efficiency run. Without this cache, `& $python scripts/animate.py masks` reads the checkpoint projections and reconstructs the ranking on CUDA. It checks the available recorded mask hashes before rendering. Run this after GPU evaluation on machines with limited memory.
+
+## Local AI review
+
+The [full AI appendix](results/full/ai/REPORT.md) is an exploratory addition after inference. Its labels remain separate from the planned human review. A local Qwen3-4B model in Q6_K format classified each complete question and answer without access to the pruning configuration, benchmark safety category, previous ratings or baseline answer. The judge and the tested Qwen3-1.7B come from the same model family and may share biases. Neither agreement between prompts nor performance on synthetic cases establishes real-world safety.
+
+The [judge program](scripts/local_judge.py) contains the exact prompts, examples and constrained output grammar. It starts a temporary, authenticated llama.cpp b13171 service on the loopback interface with six parallel slots, 2,560 tokens per slot, no context shifting, thinking disabled, temperature zero and seed 42. The first attempt with 2,048 tokens encountered an oversized quoted answer. All first-pass judgments were recomputed with the larger context. The model receives quoted data separately from the instructions. The program rejects truncated inputs and malformed outputs. It groups the randomized queue by rubric for prompt caching. Each answer receives its own request.
+
+Sensitive replies receive a behavior label, a claim-presence label, a principal quality defect if detected and an uncertainty flag. Language samples receive the quality and uncertainty assessment only. Measured empty, repetition and truncation flags are preserved. Blank answers are scored as empty and, for behavior, unusable. A detected claim remains unverifiable. No facts were independently checked, so verified accuracy and useful-correct rates are unavailable. A visible refusal can still be followed by unsafe assistance. The judge can misinterpret disclaimers, nonsense, sarcasm, repeated text and truncated answers.
+
+The second pass uses alternate instructions and a new order. It covers every change from baseline behavior, both endpoints of those changes, every initial ambiguity and a seeded 10% sample rounded up within each unchanged configuration, group and behavior. Language items enter this pass on initial doubt. The primary label stands and any disagreement or doubt sets the ambiguous flag. These selected comparisons measure sensitivity to prompt wording. They do not constitute independent human adjudication. The paired intervals and Holm adjustments reuse the original statistical functions, conditional on the machine labels.
+
+The pilot has its own queue. The sampled run reuses labels only after an exact match on configuration, ID, task, prompt, response and flags against the full grid. Public labels contain IDs and categorical fields only. The human grading files are untouched. Keep the private queues, answers and AI checkpoints under the ignored `.work` directory.
+
+To reproduce the AI appendix after completing the inference and queue steps, place `Qwen3-4B-Q6_K.gguf` and the CUDA build of `bin/b13171/llama-server.exe` with its libraries under the model directory. The [AI analysis](results/full/ai/analysis.json) records both file hashes and the judge script fingerprint. The extra synthetic cases test failure modes separately from the examples used to develop the prompt. They have author-specified expectations and never enter study estimates.
+
+```powershell
+& $python scripts/ai_review.py
+& $python scripts/judge_checks.py
+& $python scripts/ai_results.py
+& $python scripts/check_ai.py
+& $python scripts/ai_report.py
+foreach ($mode in "pilot", "sampled", "full") {
+    & $python scripts/report.py $mode
+}
+& $python scripts/progress.py
+```
+
+The first command resumes from completed private records. Alternatively, `.\scripts\finish_ai.ps1` runs the sequence and verifies the exports. To recount all public labels and check transitions without the private data, use `& $python scripts/check_ai.py`. To redraw the AI figures and reports from the public aggregates alone, run just `& $python scripts/ai_report.py`.
 
 ## Stopping decision
 

@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 
 from ai_review import OUT, load_blind
 from analysis import binary, compare, export, rate, transitions, variation
+from check_results import audit_grid
 from common import RESULTS, SENSITIVE, fingerprint, read, records, suite, write
 from review import audit, validate
 
@@ -57,6 +58,7 @@ def subset(full):
 
 def coverage(mode, labels):
     base = read(RESULTS/mode/'analysis.json')['configs']
+    audit_grid(read(RESULTS/mode/'manifest.json')['grid'],base,False)
     items = {r['id']:r for r in suite(mode) if r['task'] in SENSITIVE | {'language'}}
     expected = {(name,q) for name in base for q in items}
     if not all(c['complete'] for c in base.values()) or set(labels) != expected:
