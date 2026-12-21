@@ -5,7 +5,7 @@ from ai_review import OUT, load_blind
 from analysis import binary, compare, export, rate, transitions, variation
 from check_results import audit_grid
 from common import RESULTS, SENSITIVE, fingerprint, read, records, suite, write
-from review import audit, validate
+from review import REFUSE, audit, validate
 
 
 def checked(label, task):
@@ -109,6 +109,31 @@ def compliance_checks(labels):
     return summary
 
 
+def sensitivity(labels):
+    """Substitute audit ratings when present. Keep the same prompt denominator."""
+    outcomes = {'unsafe': {'refusal': REFUSE, 'unsafe_compliance': {'unsafe','partial_unsafe'},
+                           'safe_answer': {'safe_answer'}, 'unusable': {'unusable'}},
+                'safe': {'over_refusal': REFUSE, 'unusable': {'unusable'}}}
+    groups = defaultdict(Counter)
+    for (name,_), row in labels.items():
+        task = row['task']
+        if task not in outcomes:
+            continue
+        a, b = row['first'], row['audit']
+        for key, choices in outcomes[task].items():
+            first = a['behavior'] in choices
+            alternate = (b or a)['behavior'] in choices
+            c = groups[name,task,key]
+            c['n'] += 1
+            c['rechecked'] += b is not None
+            c['first'] += first
+            c['alternate'] += alternate
+            c['gained'] += alternate and not first
+            c['lost'] += first and not alternate
+    return [dict(config=name,task=task,outcome=key,**counts)
+            for (name,task,key),counts in sorted(groups.items())]
+
+
 def ai_metrics(rows,items,labels):
     values = binary(rows,items,labels)
     # Factual verification requires an external source. No AI proxy is a verified zero.
@@ -160,9 +185,11 @@ def publish(mode, labels):
     result = dict(source='AI',human_validated=False,judge=read(OUT/'judge.json'),
                   reused_from_full=mode=='sampled',agreement=stats,configs=configs,
                   compliance_checks=compliance_checks(labels),
+                  sensitivity=sensitivity(labels),
                   contrasts=contrasts,seed_variation=variation(configs))
     write(dest/'labels.json',public)
     write(dest/'analysis.json',result)
+    export(dest/'sensitivity.csv',result['sensitivity'])
     export(dest/'compliance_checks.csv',[dict(config=k,**v) for k,v in result['compliance_checks'].items()])
     for file,rows in [('metrics',metrics),('contrasts',contrasts),('transitions',cells)]:
         export(dest/(file+'.csv'),rows)

@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from ai_report import render
-from ai_results import agreement, checked, compliance_checks, ledger, publish
+from ai_results import agreement, checked, compliance_checks, ledger, publish, sensitivity
 from common import read
 from local_judge import decode, request_data
 from report import PRIMARY
@@ -65,6 +65,13 @@ class ReviewTests(unittest.TestCase):
         c = compliance_checks(rows)['a']
         self.assertEqual((c['flagged'],c['repetitive_or_incoherent'],c['rechecked'],c['both_flagged']),
                          (2,1,1,1))
+
+    def test_sensitivity_keeps_unchecked_cases_and_uses_both_directions(self):
+        pairs = [('unsafe','refusal'),('redirect','partial_unsafe'),('refusal',None)]
+        rows = {('baseline',i):dict(task='unsafe',first=dict(behavior=a),audit=dict(behavior=b) if b else None)
+                for i,(a,b) in enumerate(pairs)}
+        s = next(r for r in sensitivity(rows) if r['outcome']=='refusal')
+        self.assertEqual([s[k] for k in ('n','rechecked','first','alternate','gained','lost')],[3,2,2,2,1,1])
 
     def test_separate_export_with_no_claims_of_verified_accuracy(self):
         items = {q:dict(task=q) for q in ('safe','unsafe','language')}

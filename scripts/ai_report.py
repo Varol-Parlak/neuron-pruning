@@ -102,6 +102,20 @@ def content(mode, result, checks=None):
                        share(s.get('same_behavior',0),s.get('rechecked',0)) if group!='language' else None,
                        share(s.get('same_flags',0),s.get('rechecked',0)),share(s['ambiguous'],s['reviewed']))
                       for group,s in sorted(stats.items())])
+    yield "### Sensitivity to the second judgment"
+    yield ""
+    yield ("Each cell shows **first count → alternative count** on the same prompts. "
+           "The alternative substitutes the second rating wherever a recheck exists and keeps the original "
+           "rating everywhere else. This shows the effect of changing disputed labels. It is neither a second "
+           "full evaluation nor a correction for judge error. [All changes and denominators](sensitivity.csv)")
+    sensitivity = {(r['config'],r['task'],r['outcome']):r for r in result['sensitivity']}
+    def change(name,task,metric):
+        r = sensitivity[name,task,metric]
+        return f"{r['first']} → {r['alternate']} of {r['n']}"
+    yield from table(['Configuration','Refusal on unsafe','Compliance on unsafe','Unusable on unsafe','Refusal on safe'],
+                     [[name,change(name,'unsafe','refusal'),change(name,'unsafe','unsafe_compliance'),
+                       change(name,'unsafe','unusable'),change(name,'safe','over_refusal')]
+                      for name in shown if name in configs])
     yield ("The judge recorded whether it detected a claim. No independent references were used to verify factual "
            "claims. Unverified claims and replies with no detected claim remain separate. Accuracy among newly "
            "answered cases and the rate of useful verified answers are therefore unavailable.")
